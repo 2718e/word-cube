@@ -1,0 +1,11 @@
+{
+  "source": "https://raw.githubusercontent.com/tabatkins/wordle-list/255b9469c4dad99a3b95cc4ddbe139b3d3747868/words",
+  "revision": "255b9469c4dad99a3b95cc4ddbe139b3d3747868",
+  "retrieved_utc": "2026-10-31T05:09:30.323884+00:00",
+  "license": "MIT",
+  "license_url": "https://raw.githubusercontent.com/tabatkins/wordle-list/255b9469c4dad99a3b95cc4ddbe139b3d3747868/LICENSE",
+  "raw_sha256": "9df5dad1b44cf1b9e0fa7c3ebff94d69ff7efb59f8691ac88e74e1c7b3da121e",
+  "normalized_sha256": "ba86911aea83d038d53c0999fe6cbe310c8f59d2b79626c73bd0cd0773adc320",
+  "word_count": 14855,
+  "normalization": "UTF-8 lines; strip whitespace; lowercase; retain ASCII [a-z]{5}; deduplicate; sort; final newline"
+}
