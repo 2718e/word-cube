@@ -1,0 +1,50 @@
+Encoding: compressed; elapsed: 28.34s
+OPTIMAL: 44 cells, 12 word lines
+z=0 (front)
+schav
+k...i
+e...b
+e...e
+varix
+
+z=1 (interior)
+a...e
+.....
+.....
+.....
+e...e
+
+z=2 (interior)
+b...r
+.....
+.....
+.....
+n...r
+
+z=3 (interior)
+h...t
+.....
+.....
+.....
+d...o
+
+z=4 (back)
+adieu
+h...n
+u...f
+r...i
+unbox
+
+Words (axis, starting coordinate):
+x (0, 0, 0): schav
+x (0, 0, 4): adieu
+x (0, 4, 0): varix
+x (0, 4, 4): unbox
+y (0, 0, 0): skeev
+y (0, 0, 4): ahuru
+y (4, 0, 0): vibex
+y (4, 0, 4): unfix
+z (0, 0, 0): sabha
+z (0, 4, 0): vendu
+z (4, 0, 0): vertu
+z (4, 4, 0): xerox

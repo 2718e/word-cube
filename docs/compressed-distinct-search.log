@@ -1,0 +1,75 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: random_seed: 1 max_time_in_seconds: 30 log_search_progress: true num_search_workers: 4
+
+Initial satisfaction model '': (model_fingerprint: 0x89c75cbe2a508e50)
+#Variables: 162 (162 primary variables)
+  - 81 in [0,25]
+  - 81 in [0,14854]
+#kAllDiff: 1
+#kLinear2: 54
+#kTable: 27
+
+Starting presolve at 0.05s
+  7.64e-05s  0.00e+00d  [DetectDominanceRelations] 
+  1.95e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  5.83e-06s  0.00e+00d  [ExtractEncodingFromLinear] 
+  4.85e-02s  0.00e+00d  [DetectDuplicateColumns] 
+  4.14e-02s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 1'181'332 nodes and 2'096'685 arcs.
+[Symmetry] Graph too large. Skipping. You can use symmetry_level:3 or more to force it.
+  3.21e+01s  1.28e-07d  [Probe] 
+  6.11e-03s  0.00e+00d  [MaxClique] 
+  5.37e-02s  0.00e+00d  [TransformClausesToExactlyOne] 
+  6.87e-06s  0.00e+00d  [MergeNoOverlap] 
+  9.04e-07s  0.00e+00d  [MergeNoOverlap2D] 
+130680 affine relations still in the model.
+
+Presolve summary:
+  - 130680 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 54 times.
+  - rule 'affine: new relation' was applied 130'680 times.
+  - rule 'exactly_one: size two' was applied 130'680 times.
+  - rule 'new_bool: integer encoding' was applied 262'062 times.
+  - rule 'presolve: 54 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 1 time.
+  - rule 'table: expanded positive constraint' was applied 27 times.
+  - rule 'table: reduce variable domain' was applied 54 times.
+  - rule 'table: reused literals' was applied 27 times.
+  - rule 'variables: add encoding constraint' was applied 262'062 times.
+
+Presolved satisfaction model '': (model_fingerprint: 0xce77fe681fa77453)
+#Variables: 262'170 (129'411 primary variables)
+  - 262'062 Booleans in [0,1]
+  - 27 in [0][16,17][23][41,42][44][49][52,54][58] ... 839,14840][14842,14843][14845,14846][14848,14854]
+  - 27 in [0,25]
+  - 27 in [0,14854]
+  - 27 in [15,16][22][40,41][43][48][51,53][57][60 ... 838,14839][14841,14842][14844,14845][14847,14854]
+#kAllDiff: 1
+#kExactlyOne: 2'133 (#literals: 524'826)
+#kLinear1: 524'124 (#enforced: 524'124)
+#kLinear2: 130'734
+Stopped after presolve.
+PresolvedNumVariables: 262170
+PresolvedNumConstraints: 656992
+PresolvedNumTerms: 1834569
+CpSolverResponse summary:
+status: UNKNOWN
+objective: NA
+best_bound: NA
+integers: 0
+booleans: 0
+conflicts: 0
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
+lp_iterations: 0
+walltime: 37.7014
+usertime: 37.7014
+deterministic_time: 1.28e-07
+gap_integral: 0
+
+Encoding: compressed; elapsed: 37.77s
+UNKNOWN: 81 cells, 27 word lines
+Search ended without a solution; this does not prove impossibility.

@@ -1,0 +1,1 @@
+"""Word cube puzzle generation."""

@@ -1,0 +1,50 @@
+Encoding: composer; elapsed: 0.13s
+FEASIBLE: 44 cells, 12 word lines
+z=0 (front)
+accra
+c...b
+c...a
+h...k
+abaya
+
+z=1 (interior)
+c...b
+.....
+.....
+.....
+b...a
+
+z=2 (interior)
+a...a
+.....
+.....
+.....
+o...h
+
+z=3 (interior)
+r...c
+.....
+.....
+.....
+m...e
+
+z=4 (back)
+abura
+b...b
+u...a
+n...n
+abbed
+
+Words (axis, starting coordinate):
+x (0, 0, 0): accra
+x (0, 0, 4): abura
+x (0, 4, 0): abaya
+x (0, 4, 4): abbed
+y (0, 0, 0): accha
+y (0, 0, 4): abuna
+y (4, 0, 0): abaka
+y (4, 0, 4): aband
+z (0, 0, 0): acara
+z (0, 4, 0): aboma
+z (4, 0, 0): abaca
+z (4, 4, 0): aahed

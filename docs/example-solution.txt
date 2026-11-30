@@ -1,0 +1,64 @@
+OPTIMAL: 81 cells, 27 word lines
+z=0 (front)
+ayaya
+y.y.y
+ayaya
+y.y.y
+ayaya
+
+z=1 (interior)
+b.l.l
+.....
+l.b.b
+.....
+l.b.b
+
+z=2 (interior)
+mucic
+u.t.t
+ctene
+i.n.n
+ctene
+
+z=3 (interior)
+h.e.e
+.....
+e.n.n
+.....
+e.n.n
+
+z=4 (back)
+oyama
+y.g.g
+aggag
+m.a.a
+aggag
+
+Words (axis, starting coordinate):
+x (0, 0, 0): ayaya
+x (0, 0, 2): mucic
+x (0, 0, 4): oyama
+x (0, 2, 0): ayaya
+x (0, 2, 2): ctene
+x (0, 2, 4): aggag
+x (0, 4, 0): ayaya
+x (0, 4, 2): ctene
+x (0, 4, 4): aggag
+y (0, 0, 0): ayaya
+y (0, 0, 2): mucic
+y (0, 0, 4): oyama
+y (2, 0, 0): ayaya
+y (2, 0, 2): ctene
+y (2, 0, 4): aggag
+y (4, 0, 0): ayaya
+y (4, 0, 2): ctene
+y (4, 0, 4): aggag
+z (0, 0, 0): abmho
+z (0, 2, 0): alcea
+z (0, 4, 0): alcea
+z (2, 0, 0): alcea
+z (2, 2, 0): abeng
+z (2, 4, 0): abeng
+z (4, 0, 0): alcea
+z (4, 2, 0): abeng
+z (4, 4, 0): abeng

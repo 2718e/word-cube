@@ -1,0 +1,3 @@
+def solve(
+    words: list[str], slots: list[list[int]], distinct: bool, seconds: float
+) -> tuple[str, str | None]: ...

@@ -1,0 +1,65 @@
+Encoding: compressed; elapsed: 5.84s
+OPTIMAL: 81 cells, 27 word lines
+z=0 (front)
+saith
+c.c.i
+ortho
+b.a.i
+eales
+
+z=1 (interior)
+a.n.a
+.....
+m.e.s
+.....
+l.a.c
+
+z=2 (interior)
+lions
+o.g.e
+bamas
+e.i.s
+dacha
+
+z=3 (interior)
+a.r.t
+.....
+e.p.i
+.....
+i.c.l
+
+z=4 (back)
+sable
+a.a.c
+ratha
+a.t.r
+noyed
+
+Words (axis, starting coordinate):
+x (0, 0, 0): saith
+x (0, 0, 2): lions
+x (0, 0, 4): sable
+x (0, 2, 0): ortho
+x (0, 2, 2): bamas
+x (0, 2, 4): ratha
+x (0, 4, 0): eales
+x (0, 4, 2): dacha
+x (0, 4, 4): noyed
+y (0, 0, 0): scobe
+y (0, 0, 2): lobed
+y (0, 0, 4): saran
+y (2, 0, 0): ictal
+y (2, 0, 2): ogmic
+y (2, 0, 4): batty
+y (4, 0, 0): hiois
+y (4, 0, 2): sessa
+y (4, 0, 4): ecard
+z (0, 0, 0): salas
+z (0, 2, 0): omber
+z (0, 4, 0): eldin
+z (2, 0, 0): inorb
+z (2, 2, 0): tempt
+z (2, 4, 0): laccy
+z (4, 0, 0): haste
+z (4, 2, 0): ossia
+z (4, 4, 0): scald

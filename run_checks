@@ -2,13 +2,15 @@
 set -eu
 cd -- "$(dirname -- "$0")"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-agent-container"
-uv run python - <<'PYTHON'
-import sys
-import unittest
-
-suite = unittest.defaultTestLoader.discover("tests")
-if suite.countTestCases() == 0:
-    print("No tests discovered; no task tests have been supplied.", flush=True)
-result = unittest.TextTestRunner(verbosity=2).run(suite)
-sys.exit(0 if result.wasSuccessful() else 1)
-PYTHON
+# Rustup installs into ~/.cargo/bin; use it when not already on PATH.
+if ! command -v cargo >/dev/null 2>&1 && [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
+uv sync --locked
+cargo fmt --manifest-path rust/Cargo.toml --check
+cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path rust/Cargo.toml
+uv run --locked ruff format --check .
+uv run --locked ruff check .
+uv run --locked ty check
+uv run --locked pytest
