@@ -1,15 +1,19 @@
 """Translate coordinates to Composer's shared letter IDs and call Rust once."""
 
+import random
+
 from .. import _native
 from ..model import Cube, Solution
 
 
 def solve(
-    cube: Cube, words: list[str], *, distinct: bool, time_limit: float
+    cube: Cube, words: list[str], *, distinct: bool, time_limit: float, seed: int
 ) -> tuple[str, Solution | None]:
     ids = {cell: i for i, cell in enumerate(cube.cells)}
     slots = [[ids[cell] for cell in line.cells] for line in cube.lines]
-    status, letters = _native.solve(sorted(set(words)), slots, distinct, time_limit)
+    candidates = sorted(set(words))
+    random.Random(seed).shuffle(candidates)
+    status, letters = _native.solve(candidates, slots, distinct, time_limit)
     if letters is None:
         return status, None
     solution = Solution(dict(zip(cube.cells, letters, strict=True)))

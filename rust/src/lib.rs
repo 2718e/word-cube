@@ -6,6 +6,7 @@ mod solver;
 
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use std::collections::HashSet;
 use std::time::{Duration, Instant};
 
 #[pyfunction]
@@ -33,8 +34,8 @@ fn solve(
         ));
     }
     let mut words = words;
-    words.sort();
-    words.dedup();
+    let mut seen = HashSet::new();
+    words.retain(|word| seen.insert(word.clone()));
     if distinct && words.len() < slots.len() {
         return Ok(("INFEASIBLE".into(), None));
     }

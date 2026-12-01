@@ -138,3 +138,18 @@ def test_native_timeout_and_validation():
     assert (status, letters) == ("UNKNOWN", None)
     with pytest.raises(ValueError):
         _native.solve(["bad"], [[0]], True, 1)
+
+
+def test_composer_seed_randomizes_candidate_order():
+    from src.solvers.composer import solve as solve_composer
+
+    cube = Cube.from_cells((x, 0, 0) for x in range(5))
+    words = ["apple", "bacon", "candy", "dream", "eagle", "flame"]
+    first = solve_composer(cube, words, distinct=True, time_limit=5, seed=1)
+    repeat = solve_composer(
+        cube, list(reversed(words)), distinct=True, time_limit=5, seed=1
+    )
+    other = solve_composer(cube, words, distinct=True, time_limit=5, seed=3)
+    assert first == repeat
+    assert first[0] == other[0] == "FEASIBLE"
+    assert first[1] != other[1]

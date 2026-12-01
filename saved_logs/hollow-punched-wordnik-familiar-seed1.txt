@@ -1,0 +1,62 @@
+Encoding: composer; elapsed: 0.76s
+FEASIBLE: 74 cells, 24 word lines
+z=0 (front)
+dawns
+e.h.o
+climb
+a.f.e
+fifer
+
+z=1 (interior)
+u.h.e
+.....
+r...a
+.....
+a.i.o
+
+z=2 (interior)
+clout
+r...a
+e...l
+e...u
+kulak
+
+z=3 (interior)
+a.r.u
+.....
+e...t
+.....
+i.e.e
+
+z=4 (back)
+tulip
+i.o.r
+libri
+e.e.o
+rider
+
+Words (axis, starting coordinate):
+x (0, 0, 0): dawns
+x (0, 0, 2): clout
+x (0, 0, 4): tulip
+x (0, 2, 0): climb
+x (0, 2, 4): libri
+x (0, 4, 0): fifer
+x (0, 4, 2): kulak
+x (0, 4, 4): rider
+y (0, 0, 0): decaf
+y (0, 0, 2): creek
+y (0, 0, 4): tiler
+y (2, 0, 0): whiff
+y (2, 0, 4): lobed
+y (4, 0, 0): sober
+y (4, 0, 2): taluk
+y (4, 0, 4): prior
+z (0, 0, 0): ducat
+z (0, 2, 0): creel
+z (0, 4, 0): fakir
+z (2, 0, 0): whorl
+z (2, 4, 0): filed
+z (4, 0, 0): setup
+z (4, 2, 0): balti
+z (4, 4, 0): roker

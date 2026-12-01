@@ -1,0 +1,21 @@
+{
+  "source": "https://raw.githubusercontent.com/wordnik/wordlist/46e6215d0f90356afe9c8ba4be347e7e98cb425c/wordlist-20210729.txt",
+  "revision": "46e6215d0f90356afe9c8ba4be347e7e98cb425c",
+  "retrieved_utc": "2026-12-01T08:59:35.689858+00:00",
+  "license": "MIT",
+  "license_url": "https://raw.githubusercontent.com/wordnik/wordlist/46e6215d0f90356afe9c8ba4be347e7e98cb425c/LICENSE",
+  "raw_sha256": "bfd1b4eb4ade1ba81e84c7e24248b9a1aecec9d9baa427453b367a83e30e0451",
+  "normalized_sha256": "2f3df71fb745ec50271848d018ed8d79975a73559a27f3e5852773ad6ca593a8",
+  "word_count": 11846,
+  "normalization": "UTF-8 lines; strip whitespace; extract quoted five ASCII letters; lowercase; deduplicate; sort; final newline",
+  "frequency": {
+    "source": "wordfreq 3.1.1, English, zipf_frequency default wordlist",
+    "data_license": "CC BY-SA 4.0",
+    "source_url": "https://github.com/rspeer/wordfreq",
+    "requested_drop_percent": 50,
+    "cutoff_zipf_inclusive": 1.82,
+    "ties": "retain all words at cutoff",
+    "word_count": 5940,
+    "sha256": "8db37c9f044b58a92364732cc8f0f295d31a0659a7766c06cba6869fb0fc0167"
+  }
+}

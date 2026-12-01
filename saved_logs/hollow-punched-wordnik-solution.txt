@@ -1,0 +1,62 @@
+Encoding: composer; elapsed: 0.10s
+FEASIBLE: 74 cells, 24 word lines
+z=0 (front)
+ayaya
+j.b.b
+uvula
+g.n.y
+agama
+
+z=1 (interior)
+e.b.b
+.....
+l...b
+.....
+i.e.a
+
+z=2 (interior)
+chola
+h...b
+a...a
+n...s
+aargh
+
+z=3 (interior)
+i.m.k
+.....
+m...c
+.....
+i.i.e
+
+z=4 (back)
+asana
+r.b.b
+anana
+b.s.n
+abend
+
+Words (axis, starting coordinate):
+x (0, 0, 0): ayaya
+x (0, 0, 2): chola
+x (0, 0, 4): asana
+x (0, 2, 0): uvula
+x (0, 2, 4): anana
+x (0, 4, 0): agama
+x (0, 4, 2): aargh
+x (0, 4, 4): abend
+y (0, 0, 0): ajuga
+y (0, 0, 2): chana
+y (0, 0, 4): araba
+y (2, 0, 0): abuna
+y (2, 0, 4): abase
+y (4, 0, 0): abaya
+y (4, 0, 2): abash
+y (4, 0, 4): aband
+z (0, 0, 0): aecia
+z (0, 2, 0): ulama
+z (0, 4, 0): aiaia
+z (2, 0, 0): aboma
+z (2, 4, 0): aerie
+z (4, 0, 0): abaka
+z (4, 2, 0): abaca
+z (4, 4, 0): aahed

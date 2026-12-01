@@ -1,0 +1,3 @@
+Encoding: composer; elapsed: 60.03s
+UNKNOWN: 74 cells, 24 word lines
+Search ended without a solution; this does not prove impossibility.

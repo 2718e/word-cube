@@ -31,7 +31,9 @@ def solve(
     if encoding == "composer":
         from .composer import solve as solve_composer
 
-        return solve_composer(cube, words, distinct=distinct, time_limit=time_limit)
+        return solve_composer(
+            cube, words, distinct=distinct, time_limit=time_limit, seed=seed
+        )
     compiled = (compressed if encoding == "compressed" else original).build(
         cube, sorted(set(words)), distinct
     )
