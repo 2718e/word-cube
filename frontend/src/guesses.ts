@@ -1,5 +1,5 @@
 import { puzzle } from "./puzzle";
-import type { Face } from "./view";
+import { normals, type Face } from "./view";
 
 export type Position = [number, number, number];
 export type Slot = { id: string; cells: Position[] };
@@ -86,4 +86,144 @@ export function parseGuesses(raw: string | null): Guess[] {
   } catch {
     return [];
   }
+}
+
+const solution = new Map(
+  puzzle.cells.map((cell) => [cellKey(cell.position), cell.letter]),
+);
+export type Feedback = "correct" | "present" | "absent";
+export function feedback(word: string, slot: Slot): Feedback[] {
+  const answer = slot.cells.map((position) => solution.get(cellKey(position))!);
+  const remaining = [...answer];
+  const result: Feedback[] = answer.map((letter, i) => {
+    if (letter !== word[i]) return "absent";
+    remaining[i] = "";
+    return "correct";
+  });
+  result.forEach((status, i) => {
+    if (status === "correct") return;
+    const index = remaining.indexOf(word[i]);
+    if (index >= 0) {
+      result[i] = "present";
+      remaining[index] = "";
+    }
+  });
+  return result;
+}
+export function yellowCells(guesses: Guess[]): Map<string, string[]> {
+  const result = new Map<string, string[]>();
+  for (const guess of guesses)
+    for (const slot of guess.slots) {
+      feedback(guess.word, slot).forEach((status, i) => {
+        if (status !== "present") return;
+        const key = cellKey(slot.cells[i]);
+        const letters = (result.get(key) ?? []).filter(
+          (letter) => letter !== guess.word[i],
+        );
+        result.set(key, [...letters, guess.word[i]].slice(-4));
+      });
+    }
+  return result;
+}
+// Only guesses whose word lies in this face's plane can contribute yellow letters.
+// Filter before applying the four-letter limit, so other faces cannot evict them.
+export function yellowFaceCells(
+  guesses: Guess[],
+  face: Face,
+): Map<string, string[]> {
+  return yellowCells(
+    guesses.map((guess) => ({
+      ...guess,
+      slots: guess.slots.filter((slot) => {
+        const axis = slot.cells[0].findIndex(
+          (value, i) => value !== slot.cells[4][i],
+        );
+        return axis >= 0 && normals[face][axis] === 0;
+      }),
+    })),
+  );
+}
+
+// Keep physical axes so direction dots remain meaningful on shared cube faces.
+export function yellowAxes(guesses: Guess[]): Map<string, Set<number>> {
+  const result = new Map<string, Set<number>>();
+  for (const guess of guesses)
+    for (const slot of guess.slots) {
+      const axis = slot.cells[0].findIndex(
+        (value, i) => value !== slot.cells[4][i],
+      );
+      feedback(guess.word, slot).forEach((status, i) => {
+        if (status !== "present") return;
+        const key = `${cellKey(slot.cells[i])}:${guess.word[i]}`;
+        const axes = result.get(key) ?? new Set<number>();
+        axes.add(axis);
+        result.set(key, axes);
+      });
+    }
+  return result;
+}
+export const slotKey = (slot: Slot) => slot.cells.map(cellKey).sort().join(";");
+const allSlots = [
+  ...new Map(
+    (["Front", "Right", "Back", "Left", "Top", "Bottom"] as Face[])
+      .flatMap((face) =>
+        (["horizontal", "vertical"] as Direction[]).flatMap((direction) =>
+          faceSlots(face, direction),
+        ),
+      )
+      .map((slot) => [slotKey(slot), slot]),
+  ).values(),
+];
+export function completedSlots(guesses: Guess[]): Slot[] {
+  const correct = correctCells(guesses);
+  return allSlots.filter((slot) =>
+    slot.cells.every((position) => correct.has(cellKey(position))),
+  );
+}
+export function missCount(guesses: Guess[]): number {
+  let misses = 0;
+  let completed = 0;
+  guesses.forEach((_, index) => {
+    const next = completedSlots(guesses.slice(0, index + 1)).length;
+    if (next === completed) misses++;
+    completed = next;
+  });
+  return misses;
+}
+export function slotHistory(
+  guesses: Guess[],
+  slot: Slot,
+): { word: string; feedback: Feedback[] }[] {
+  return guesses.flatMap((guess) => {
+    const match = guess.slots.find(
+      (candidate) => slotKey(candidate) === slotKey(slot),
+    );
+    if (!match) return [];
+    const word =
+      cellKey(match.cells[0]) === cellKey(slot.cells[0])
+        ? guess.word
+        : [...guess.word].reverse().join("");
+    return [{ word, feedback: feedback(word, slot) }];
+  });
+}
+
+// A letter is excluded only when every current word has an observed all-grey
+// occurrence, and no occurrence in that word was green or yellow.
+export function excludedLetters(guesses: Guess[], slots: Slot[]): Set<string> {
+  const excluded = slots.map((slot) => {
+    const absent = new Set<string>();
+    const present = new Set<string>();
+    for (const entry of slotHistory(guesses, slot)) {
+      [...entry.word].forEach((letter, i) => {
+        if (entry.feedback[i] === "absent") absent.add(letter);
+        else present.add(letter);
+      });
+    }
+    return new Set([...absent].filter((letter) => !present.has(letter)));
+  });
+  return new Set(
+    [...(excluded[0] ?? [])].filter((letter) =>
+      excluded.every((set) => set.has(letter)),
+    ),
+  );
 }
