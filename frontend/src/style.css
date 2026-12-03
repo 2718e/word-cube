@@ -77,6 +77,7 @@ header button {
 }
 
 #clear {
+  margin-left: auto;
   color: #69caff;
   font-size: 13px;
 }
@@ -227,4 +228,141 @@ dialog button {
     padding-top: 6px;
     gap: 4px;
   }
+}
+
+.keyboard-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 6px;
+}
+
+.keyboard-toolbar #direction,
+.keyboard-toolbar #mixed-feedback {
+  margin: 0;
+  border: 1px solid #557184;
+  border-radius: 5px;
+  background: #101820;
+  height: 40px;
+  font-size: 28px;
+  min-width: 44px;
+}
+
+#misses {
+  margin-left: auto;
+  font-size: 14px;
+  color: #bbb;
+}
+
+#history-rows {
+  max-height: 55vh;
+  overflow-y: auto;
+  margin-bottom: 18px;
+}
+
+.history-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.history-cell {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #666;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.history-cell.correct {
+  color: #c5ffda;
+  border-color: #57ff8b;
+  background: #16472a;
+}
+
+.history-cell.present {
+  color: #fff0b0;
+  border-color: #ffda57;
+  background: #51451b;
+}
+
+.mix-icon {
+  display: block;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+}
+
+.mix-icon b {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 7px;
+  left: 7px;
+  border-radius: 50%;
+  background: #57ff8b;
+}
+
+.mix-icon i {
+  display: none;
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffda57;
+}
+
+[aria-pressed="true"] .mix-icon i {
+  display: block;
+}
+
+.mix-icon i:nth-child(1) {
+  top: 1px;
+  left: 1px;
+}
+
+.mix-icon i:nth-child(2) {
+  top: 1px;
+  right: 1px;
+}
+
+.mix-icon i:nth-child(3) {
+  bottom: 1px;
+  left: 1px;
+}
+
+.mix-icon i:nth-child(4) {
+  bottom: 1px;
+  right: 1px;
+}
+
+.keyboard-toolbar button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.key-row button.excluded {
+  color: #9c3434;
+}
+
+.animation-setting {
+  display: block;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.animation-setting output {
+  float: right;
+}
+
+.animation-setting input {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
 }
