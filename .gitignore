@@ -7,3 +7,5 @@ __pycache__/
 /target/
 /rust/target/
 *.so
+/frontend/node_modules/
+/frontend/dist/
