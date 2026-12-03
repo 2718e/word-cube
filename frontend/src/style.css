@@ -70,8 +70,13 @@ header button {
   font-weight: 400;
 }
 
-#clear {
+#direction {
   margin-left: auto;
+  color: #69caff;
+  font-size: 12px;
+}
+
+#clear {
   color: #69caff;
   font-size: 13px;
 }
@@ -88,30 +93,6 @@ main {
   min-height: 0;
   position: relative;
   display: flex;
-}
-
-.faces {
-  flex: 0 0 56px;
-  padding: 4px 0 4px 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  z-index: 1;
-}
-
-.faces button {
-  border: 1px solid #444;
-  border-radius: 5px;
-  background: #0b0b0b;
-  font-size: 10px;
-  min-height: 42px;
-  padding: 4px;
-}
-
-.faces button[aria-pressed="true"] {
-  border-color: #ddd;
-  background: #242424;
 }
 
 #cube {
@@ -236,14 +217,6 @@ dialog button {
     flex-basis: 44px;
     padding-top: 0;
     padding-bottom: 0;
-  }
-
-  .faces {
-    gap: 3px;
-  }
-
-  .faces button {
-    min-height: 32px;
   }
 
   .key-row button {
