@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "method": "Individual subjective semantic judgments using the specified familiarity rubric; existing first 200 rows preserved and remaining 800 annotated in consecutive chunks of 100.",
+  "input_file": "03.txt",
+  "input_sha256": "f2108dfd3dd050248d6e9fcf2f6c2948633412d5f50a17c251015c767a1f7bf8",
+  "input_count": 1000,
+  "output_file": "03.csv",
+  "output_sha256": "e58573e585c0619f9c34b1823ff13dc8217ceeefe3002b79f2cf1234954dc763",
+  "output_count": 1000,
+  "complete": true,
+  "limitations": [
+    "Subjective estimates, not calibrated survey results.",
+    "Estimates reflect a hypothetical population and regional and specialist knowledge varies."
+  ],
+  "validation": "Exact ordered input coverage, unique words, correct header, valid probabilities in [0,1], and p_1sd >= p_avg verified."
+}

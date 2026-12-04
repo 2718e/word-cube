@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.1-terra",
+  "settings": {
+    "reasoning_effort": "low"
+  },
+  "input": "data/word-review/batches/12.txt",
+  "output": "data/word-review/batches/12.csv",
+  "input_sha256": "32cb0f7af6beb5d6cdbda44845e769a2826c802b1852b3f13dcf41e17c65bd72",
+  "output_sha256": "606b8720b082f8757b0d05692941498486af877be7cf03dc0142e0d5c580de89",
+  "input_count": 846,
+  "output_count": 846,
+  "unique_word_count": 846,
+  "method": "Independently judged each word using semantic lexical recognition for the populations and anchors in docs/word-list/llm-instructions.md. Explicit word and probability rows were persisted successively in chunks of 100, with a final chunk of 46. No frequency data or external lexical sources were used.",
+  "limitations": [
+    "Subjective model estimates, not calibrated survey measurements; regional, educational and individual variation is uncertain.",
+    "Coarse probability levels were used for individual judgments; small differences between estimates should not be interpreted as precise measurements.",
+    "Rare, technical, archaic and regional meanings may be unfamiliar to the model, making their estimates particularly uncertain."
+  ],
+  "validation": {
+    "exact_input_order_and_coverage": true,
+    "unique": true,
+    "probabilities_in_range": true,
+    "p_1sd_gte_p_avg": true
+  }
+}

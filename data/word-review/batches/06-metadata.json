@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "method": "Independent semantic lexical-recognition judgments using the supplied rubric; explicit word and probability rows were written and persisted in successive chunks of 100.",
+  "input": "data/word-review/batches/06.txt",
+  "output": "data/word-review/batches/06.csv",
+  "input_sha256": "b6e5b552a6cef184577de0d3dbea642ee8233dc61f08fe26b3526c84f0d46023",
+  "output_sha256": "656a51792ab050d98f16161e5eb0804a28e80a9665aeb639e505ea417805b8fe",
+  "input_count": 1000,
+  "output_count": 1000,
+  "unique_word_count": 1000,
+  "limitations": [
+    "Subjective model estimates, not calibrated survey results.",
+    "Coarse probability levels are used despite individual judgment of each word; regional, educational, and specialist recognition varies.",
+    "Rare and ambiguous words are especially uncertain."
+  ]
+}

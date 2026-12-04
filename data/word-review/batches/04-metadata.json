@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "input": "04.txt",
+  "output": "04.csv",
+  "input_sha256": "96cbc017fe21f2923ed499c2bb1920b3507f2205de0566624aa0398782dde081",
+  "output_sha256": "aa9568711b37f43907462e241b53d001545c1d0b92cc4bbf1bfa03e3c75adc01",
+  "input_count": 1000,
+  "output_count": 1000,
+  "method": "Independent semantic recognition estimates for each word under docs/word-list/llm-instructions.md, manually judged in successive persisted chunks of 247, 256, 298, and 199 words. Probabilities use coarsened levels chosen individually.",
+  "limitations": "Subjective model estimates, not calibrated survey measurements; regional, educational and specialist vocabulary recognition is uncertain. Coarsened probability levels do not imply survey precision.",
+  "validation": {
+    "header_exact": true,
+    "rows_in_exact_input_order": true,
+    "exact_input_coverage": true,
+    "input_unique": true,
+    "output_unique": true,
+    "uppercase_ascii_five_letter_words": true,
+    "numeric_probabilities_in_range_and_p_1sd_at_least_p_avg": true,
+    "missing": 0,
+    "extra": 0,
+    "duplicates": 0
+  }
+}

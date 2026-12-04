@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "input": "data/word-review/batches/08.txt",
+  "output": "data/word-review/batches/08.csv",
+  "input_sha256": "54643bee26c01a270b5c1695a9ab20ccb58f85496f5972859dfad7924c719bff",
+  "output_sha256": "dd96c4a39e8544c3ae2275fee03d1ca23247ef7f0259dd95cd2063c898f934f2",
+  "input_count": 1000,
+  "output_count": 1000,
+  "method": "Independently judged each word for semantic lexical recognition using the supplied rubric; wrote explicit word and probability pairs in ten successive 100-word chunks, checking each chunk against the input slice before appending.",
+  "limitations": [
+    "Subjective model estimates, not calibrated survey measurements; regional, educational and specialist variation is uncertain.",
+    "Coarse probability levels were used for individually judged words; values do not imply precise measurement.",
+    "Rare and obscure senses are especially uncertain; estimates reflect the model\u2019s own lexical knowledge without external frequency sources."
+  ],
+  "validation": "Exact ordered coverage, uniqueness, header, uppercase ASCII words, finite probabilities in [0,1], and p_1sd >= p_avg verified."
+}
