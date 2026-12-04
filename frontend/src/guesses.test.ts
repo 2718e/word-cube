@@ -222,3 +222,48 @@ it("retains eight recent misplaced letters for expansion while tiles keep four",
     yellowFaceCells(attempts, "Front", 8).get("0,0,0")!.length,
   ).toBeGreaterThan(4);
 });
+
+it("preserves the existing permissive storage policy while rejecting malformed shapes", () => {
+  // IDs and ordered coordinates remain authoritative; this refactor does not
+  // require a known slot ID, unique cells, or dictionary membership.
+  const good = {
+    word: "ZZZZZ",
+    slots: [
+      { id: "custom", cells: Array.from({ length: 5 }, () => [0, 0, 0]) },
+    ],
+  };
+  const invalid = [
+    { ...good, word: "dawns" },
+    { ...good, slots: [] },
+    { ...good, slots: [null] },
+    { ...good, slots: [{ id: 1, cells: good.slots[0].cells }] },
+    ...[[0, 0], [0.5, 0, 0], ["0", 0, 0], [5, 0, 0], [1, 1, 1], null].map(
+      (position) => ({
+        ...good,
+        slots: [{ id: "bad", cells: Array(5).fill(position) }],
+      }),
+    ),
+  ];
+  expect(parseGuesses(JSON.stringify([...invalid, good]))).toEqual([good]);
+});
+
+it("keeps puzzle-specific rules and storage independent between sessions", async () => {
+  const { createGuessRules } = await import("./guesses");
+  const alternate = structuredClone(puzzle);
+  alternate.id = `${puzzle.id}-alternate`;
+  alternate.cells.forEach((cell) => {
+    cell.letter = "Z";
+  });
+  alternate.slots[0].cells.reverse();
+  const original = createGuessRules(puzzle);
+  const other = createGuessRules(alternate);
+  const originalSlot = original.faceSlots("Front")[0];
+  expect(other.storageKey).not.toBe(original.storageKey);
+  expect(other.feedback("ZZZZZ", originalSlot)).toEqual(
+    Array(5).fill("correct"),
+  );
+  expect(original.feedback("ZZZZZ", originalSlot)).toContain("absent");
+  expect(other.faceSlots("Front")[0].cells).toEqual(
+    [...originalSlot.cells].reverse(),
+  );
+});

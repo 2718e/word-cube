@@ -1,4 +1,5 @@
 import puzzles from "./puzzles.json";
+export type Puzzle = (typeof puzzles)[number];
 export const puzzle = puzzles[0];
 export const faces = [
   "Front",
