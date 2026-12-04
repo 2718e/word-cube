@@ -1,7 +1,8 @@
 import { expect, it } from "vitest";
 import * as THREE from "three";
 import { faces, puzzle } from "./puzzle";
-import { cellKey, faceSlots, parseGuesses, slotKey } from "./guesses";
+import { cellKey, faceSlots, slotKey } from "./guesses";
+import { decodeGuesses } from "./guess-storage";
 import {
   dragRotation,
   faceOrientation,
@@ -65,7 +66,7 @@ it("maps drawn horizontal and vertical letters to saved cells on every face and 
           });
         });
         const guess = { word: "ABCDE", slots };
-        expect(parseGuesses(JSON.stringify([guess]))).toEqual([guess]);
+        expect(decodeGuesses(JSON.stringify([guess]), puzzle)).toEqual([guess]);
       }
 });
 

@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { createGuessRules, faceSlots } from "../guesses";
+import { createPuzzleEvaluator, faceSlots } from "../guesses";
 import { puzzle } from "../puzzle";
 import { deriveFeedback as derive, feedbackChanged } from "./feedback-model";
 
 const deriveFeedback = (guesses: Parameters<typeof derive>[0]) =>
-  derive(guesses, createGuessRules(puzzle));
+  derive(guesses, createPuzzleEvaluator(puzzle));
 
 it("keeps shared-cell feedback distinct from feedback visible on each face", () => {
   const model = deriveFeedback([

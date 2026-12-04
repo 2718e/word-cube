@@ -1,7 +1,7 @@
 import { faces } from "../puzzle";
-import type { Guess, GuessRules } from "../guesses";
-export function deriveFeedback(guesses: Guess[], rules: GuessRules) {
-  const { correctCells, yellowCells, yellowAxes, yellowFaceCells } = rules;
+import type { Guess, PuzzleEvaluator } from "../guesses";
+export function deriveFeedback(guesses: Guess[], evaluator: PuzzleEvaluator) {
+  const { correctCells, yellowCells, yellowAxes, yellowFaceCells } = evaluator;
   return {
     correct: correctCells(guesses),
     yellow: yellowCells(guesses),

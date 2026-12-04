@@ -1,11 +1,12 @@
 import { editGuess, type Puzzle } from "./puzzle";
 import {
-  createGuessRules,
+  createPuzzleEvaluator,
   slotKey,
   type Guess,
   type Direction,
   type Slot,
 } from "./guesses";
+import { createGuessStorage } from "./guess-storage";
 import { isValidWord } from "./words";
 import { createCube, type Cube } from "./cube/cube";
 import { mountLayout } from "./ui/layout";
@@ -13,10 +14,8 @@ import { createKeyboard } from "./ui/keyboard";
 import { createDialogs } from "./ui/dialogs";
 import { showExpandedTile } from "./ui/expanded-tile";
 export function startApp(root: HTMLElement, puzzle: Puzzle) {
-  const rules = createGuessRules(puzzle);
+  const evaluator = createPuzzleEvaluator(puzzle);
   const {
-    parseGuesses,
-    storageKey,
     completedSlots,
     excludedLetters,
     missCount,
@@ -24,15 +23,11 @@ export function startApp(root: HTMLElement, puzzle: Puzzle) {
     yellowFaceCells,
     yellowAxes,
     slotHistory,
-  } = rules;
+  } = evaluator;
   const lifecycle = new AbortController();
   const host = mountLayout(root, puzzle);
-  let guesses: Guess[] = [];
-  try {
-    guesses = parseGuesses(localStorage.getItem(storageKey));
-  } catch {
-    /* Storage may be unavailable. */
-  }
+  const storage = createGuessStorage(puzzle);
+  let guesses: Guess[] = storage.load();
   let draft = "";
   let direction: Direction = "horizontal";
   let cube: Cube | undefined;
@@ -45,11 +40,7 @@ export function startApp(root: HTMLElement, puzzle: Puzzle) {
       if (!cube) return;
       cube.reset();
       guesses = [];
-      try {
-        localStorage.removeItem(storageKey);
-      } catch {
-        /* Storage may be unavailable. */
-      }
+      storage.clear();
       input("Escape");
       cube.setGuesses(guesses);
       keyboard.setMisses(missCount(guesses));
@@ -84,12 +75,7 @@ export function startApp(root: HTMLElement, puzzle: Puzzle) {
     const previous = [...guesses];
     const before = new Set(completedSlots(guesses).map(slotKey));
     guesses.push({ word: draft, slots: cube.selectedSlots() });
-    let saved = true;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(guesses));
-    } catch {
-      saved = false;
-    }
+    const saved = storage.save(guesses);
     cube.applyGuess(
       guesses,
       previous,
@@ -110,7 +96,7 @@ export function startApp(root: HTMLElement, puzzle: Puzzle) {
     keyboard.setExcluded(excludedLetters(guesses, slots));
   }
   try {
-    cube = createCube(host, puzzle, rules, {
+    cube = createCube(host, puzzle, evaluator, {
       onSelection: updateSelection,
       onHistory: (slot) => dialogs.showHistory(slotHistory(guesses, slot)),
       onCell(key, face) {

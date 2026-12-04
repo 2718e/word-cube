@@ -1,0 +1,71 @@
+# Frontend architecture
+
+This describes the current design, not a permanent constraint. Later decisions
+can change these boundaries and choices; update this document alongside those
+changes. Separate decision records are unnecessary at the current project size.
+
+## Module ownership
+
+`main.ts` loads styles and starts `app.ts`. The app owns guesses, draft input,
+submission and coordination. `guess-storage.ts` owns persistence, JSON decoding
+and validation of saved guesses. `ui/layout.ts` composes the page;
+`ui/keyboard.ts`, `ui/dialogs.ts` and `ui/expanded-tile.ts` own their DOM behavior.
+Menu, help and history stay together because they are small and share dialog
+lifecycle behavior. Components communicate through explicit inputs and callbacks.
+
+`cube/cube.ts` composes the Three.js scene and exposes its public operations.
+`cube/feedback-model.ts` derives feedback and detects changes without DOM or Three.js
+objects. `cube/feedback-renderer.ts` creates the visible feedback, while
+`cube/draft-renderer.ts` owns temporary typed letters. `cube/markers.ts` owns lane
+markers and history-dot visibility, `cube/interaction.ts` owns gestures and hit
+testing, and `cube/animation.ts` owns scheduling, transitions and celebrations.
+The extra draft and marker modules keep those independent resource lifetimes out
+of the cube coordinator.
+
+`createPuzzleEvaluator(puzzle)` binds gameplay evaluation to a puzzle.
+The app creates one evaluator instance and passes it to cube collaborators. Existing
+named guess-helper exports retain the default-puzzle API for compatibility.
+`startApp` returns a disposer for listeners, rendering work and scene resources;
+Vite hot replacement uses it. Puzzle selection itself is deferred. Plain
+TypeScript remains sufficient for the current controls and a future selector.
+
+The evaluation algorithms are shared across puzzles, but feedback needs solution
+letters and slot mapping needs ordered puzzle slots. Binding that input once
+avoids components depending on a globally selected puzzle; gameplay rules do not
+vary per puzzle.
+
+`createGuessStorage(puzzle)` exposes typed `load`, `save` and `clear` operations.
+Raw JSON and `unknown` values stay inside the storage decoder; the app and
+puzzle evaluator receive `Guess[]`. Validation checks both the saved structure
+and membership in the selected puzzle's cells. Malformed JSON yields an empty
+history; malformed entries are discarded while valid entries are retained.
+Existing keys, JSON format and acceptance policy remain unchanged. Storage access
+failures yield an empty history on load and a failure result on save or clear;
+the app uses the save result for its existing accessibility announcement.
+
+Guess history remains authoritative. Feedback is still recalculated from history.
+Performance instrumentation and visual changes are deferred. The
+separate feedback derivation, scene application and animation functions provide
+natural instrumentation points when richer visuals warrant measurements.
+
+## Maintaining these boundaries
+
+`frontend/AGENTS.md` points contributors to this document and records working
+instructions. The proposed lint additions in `frontend/eslint.config.mjs` reject
+cube imports of DOM UI components, UI imports of cube implementations, cube access
+to storage and document-wide control queries, and DOM/Three.js dependencies in the
+feedback model. These are concrete guardrails, not a complete architecture checker:
+indirect imports, aliased globals and inappropriate state ownership still need
+review.
+
+Review changes by asking who owns each mutable value and resource, whether a
+component can be understood through its inputs and callbacks, and whether pure
+calculations have become coupled to rendering. A future review skill could use
+those questions without requiring prescribed filenames. No review skill is added
+in this refactor.
+
+ESLint's `complexity`, `max-depth` and `max-nested-callbacks` rules could flag growing
+functions or deeply nested parsing/rendering code. They are not enabled here:
+thresholds should be calibrated against examples we actually want to change, and
+line-count limits can reward mechanical splitting. Prefer named concepts and early
+returns where they clarify intent; use human review to assess coherent ownership.

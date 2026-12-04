@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type { Puzzle } from "../puzzle";
 import {
   cellKey,
-  type GuessRules,
+  type PuzzleEvaluator,
   type Guess,
   type Direction,
   type Slot,
@@ -18,14 +18,14 @@ import { bindInteraction } from "./interaction";
 export function createCube(
   host: HTMLDivElement,
   puzzle: Puzzle,
-  rules: GuessRules,
+  evaluator: PuzzleEvaluator,
   options: {
     onSelection: (slots: Slot[]) => void;
     onHistory: (slot: Slot) => void;
     onCell: (key: string, face: Face) => HTMLElement;
   },
 ) {
-  const { faceSlots } = rules;
+  const { faceSlots } = evaluator;
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     powerPreference: "low-power",
@@ -63,7 +63,7 @@ export function createCube(
   let activeFrame = { face: "Front" as Face, turn: 0 };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const feedback = createFeedbackRenderer(cube, edges, blockLines);
-  const markers = createMarkers(cube, camera, mesh, reduceMotion, rules);
+  const markers = createMarkers(cube, camera, mesh, reduceMotion, evaluator);
   const currentFrame = () =>
     draft ? activeFrame : guessFrame(cube.quaternion);
   const animation = createAnimation({
@@ -85,7 +85,7 @@ export function createCube(
   const { schedule } = animation;
   const draftRenderer = createDraftRenderer(
     cube,
-    rules,
+    evaluator,
     schedule,
     animation.transition,
   );
@@ -122,9 +122,9 @@ export function createCube(
     guesses = next;
     animation.finishTransitions();
     feedback.reveal(
-      deriveFeedback(guesses, rules),
+      deriveFeedback(guesses, evaluator),
       showMixed,
-      previous ? deriveFeedback(previous, rules) : undefined,
+      previous ? deriveFeedback(previous, evaluator) : undefined,
     );
     schedule();
   }
@@ -146,7 +146,7 @@ export function createCube(
     setMixedFeedback(enabled: boolean) {
       showMixed = enabled;
       animation.finishTransitions();
-      feedback.reveal(deriveFeedback(guesses, rules), showMixed);
+      feedback.reveal(deriveFeedback(guesses, evaluator), showMixed);
       schedule();
     },
     setAnimationDuration: animation.setDuration,

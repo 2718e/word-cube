@@ -38,54 +38,7 @@ Direct HTTP access over Tailscale works for layout testing. Phone service worker
 
 Tap a block face to enlarge that tile’s feedback. Expanded tiles always include any correct letter and up to eight recent distinct yellow letters for that face, independent of the mixed-feedback toggle. Yellow letters retain their direction dots. Up to four keep the normal tile layout (corner positions around a correct letter); five through seven yellow letters use regular polygon layouts; eight use the perimeter of a square. Normal cube tiles retain their four-letter limit. The next pointer or keyboard interaction dismisses the enlargement; a dismissal tap does not immediately reopen it.
 
-## Frontend module ownership
+## Architecture
 
-`main.ts` loads styles and starts `app.ts`. The app owns guesses, draft input,
-submission, persistence and coordination. `ui/layout.ts` composes the page;
-`ui/keyboard.ts`, `ui/dialogs.ts` and `ui/expanded-tile.ts` own their DOM behavior.
-Menu, help and history stay together because they are small and share dialog
-lifecycle behavior. Components communicate through explicit inputs and callbacks.
-
-`cube/cube.ts` composes the Three.js scene and exposes its public operations.
-`cube/feedback-model.ts` derives feedback and detects changes without DOM or Three.js
-objects. `cube/feedback-renderer.ts` creates the visible feedback, while
-`cube/draft-renderer.ts` owns temporary typed letters. `cube/markers.ts` owns lane
-markers and history-dot visibility, `cube/interaction.ts` owns gestures and hit
-testing, and `cube/animation.ts` owns scheduling, transitions and celebrations.
-The extra draft and marker modules keep those independent resource lifetimes out
-of the cube coordinator.
-
-`createGuessRules(puzzle)` binds guess interpretation and storage keys to a puzzle.
-The app creates one rules instance and passes it to cube collaborators. Existing
-named guess-helper exports retain the default-puzzle API for compatibility.
-`startApp` returns a disposer for listeners, rendering work and scene resources;
-Vite hot replacement uses it. Puzzle selection itself is deferred. Plain
-TypeScript remains sufficient for the current controls and a future selector.
-
-Guess history remains authoritative. Feedback is still recalculated from history,
-and the existing stored-guess acceptance policy is unchanged. The parser now names
-its position, slot and guess checks locally, without introducing a validation
-subsystem. Performance instrumentation and visual changes are deferred. The
-separate feedback derivation, scene application and animation functions provide
-natural instrumentation points when richer visuals warrant measurements.
-
-### Maintaining these boundaries
-
-`frontend/AGENTS.md` records the ownership rules for future edits. ESLint rejects
-cube imports of DOM UI components, UI imports of cube implementations, cube access
-to storage and document-wide control queries, and DOM/Three.js dependencies in the
-feedback model. These are concrete guardrails, not a complete architecture checker:
-indirect imports, aliased globals and inappropriate state ownership still need
-review.
-
-Review changes by asking who owns each mutable value and resource, whether a
-component can be understood through its inputs and callbacks, and whether pure
-calculations have become coupled to rendering. A future review skill could use
-those questions without requiring prescribed filenames. No review skill is added
-in this refactor.
-
-ESLint's `complexity`, `max-depth` and `max-nested-callbacks` rules could flag growing
-functions or deeply nested parsing/rendering code. They are not enabled here:
-thresholds should be calibrated against examples we actually want to change, and
-line-count limits can reward mechanical splitting. Prefer named concepts and early
-returns where they clarify intent; use human review to assess coherent ownership.
+See [Frontend architecture](frontend/architecture.md) for module ownership,
+dependencies and the current design choices.

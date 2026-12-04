@@ -1,16 +1,16 @@
 import * as THREE from "three";
 import { faceOrientation, type guessFrame } from "../rotation";
-import { type GuessRules, type Direction } from "../guesses";
+import { type PuzzleEvaluator, type Direction } from "../guesses";
 import { normals } from "../view";
 import { isValidWord } from "../words";
 import type { createAnimation } from "./animation";
 export function createDraftRenderer(
   cube: THREE.Group,
-  rules: GuessRules,
+  evaluator: PuzzleEvaluator,
   schedule: () => void,
   transition: ReturnType<typeof createAnimation>["transition"],
 ) {
-  const { faceSlots } = rules;
+  const { faceSlots } = evaluator;
   const letters = new THREE.Group();
   cube.add(letters);
   const blue = new THREE.LineBasicMaterial({

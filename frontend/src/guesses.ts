@@ -7,8 +7,7 @@ export type Guess = { word: string; slots: Slot[] };
 export type Direction = "horizontal" | "vertical";
 export type Feedback = "correct" | "present" | "absent";
 
-export function createGuessRules(puzzle: Puzzle) {
-  const storageKey = `wordcube:guesses:v1:${puzzle.id}`;
+export function createPuzzleEvaluator(puzzle: Puzzle) {
   const cellKey = (position: readonly number[]) => position.join(",");
 
   // Ordered cell lists keep attempts independent of future multi-face/vertical layouts.
@@ -68,41 +67,6 @@ export function createGuessRules(puzzle: Puzzle) {
             correct.set(key, guess.word[index]);
         });
     return correct;
-  }
-
-  function parseGuesses(raw: string | null): Guess[] {
-    try {
-      const value: unknown = JSON.parse(raw ?? "[]");
-      if (!Array.isArray(value)) return [];
-      const cells = new Set(puzzle.cells.map((cell) => cellKey(cell.position)));
-      // These predicates describe the existing storage format, not stricter game rules.
-      function isStoredPosition(position: unknown): position is Position {
-        if (!Array.isArray(position) || position.length !== 3) return false;
-        const inBounds = position.every(
-          (n) => Number.isInteger(n) && n >= 0 && n <= 4,
-        );
-        return inBounds && cells.has(cellKey(position));
-      }
-      function isStoredSlot(value: unknown): value is Slot {
-        if (!value || typeof value !== "object") return false;
-        const slot = value as Record<string, unknown>;
-        if (typeof slot.id !== "string" || !Array.isArray(slot.cells))
-          return false;
-        return slot.cells.length === 5 && slot.cells.every(isStoredPosition);
-      }
-      function isStoredGuess(value: unknown): value is Guess {
-        if (!value || typeof value !== "object") return false;
-        const guess = value as Record<string, unknown>;
-        if (typeof guess.word !== "string" || !/^[A-Z]{5}$/.test(guess.word))
-          return false;
-        if (!Array.isArray(guess.slots) || guess.slots.length === 0)
-          return false;
-        return guess.slots.every(isStoredSlot);
-      }
-      return value.filter(isStoredGuess);
-    } catch {
-      return [];
-    }
   }
 
   const solution = new Map(
@@ -238,11 +202,9 @@ export function createGuessRules(puzzle: Puzzle) {
     );
   }
   return {
-    storageKey,
     cellKey,
     faceSlots,
     correctCells,
-    parseGuesses,
     feedback,
     yellowCells,
     yellowFaceCells,
@@ -255,14 +217,12 @@ export function createGuessRules(puzzle: Puzzle) {
   };
 }
 
-export type GuessRules = ReturnType<typeof createGuessRules>;
+export type PuzzleEvaluator = ReturnType<typeof createPuzzleEvaluator>;
 // Preserve the existing default-puzzle API for standalone helpers and tests.
 export const {
-  storageKey,
   cellKey,
   faceSlots,
   correctCells,
-  parseGuesses,
   feedback,
   yellowCells,
   yellowFaceCells,
@@ -272,4 +232,4 @@ export const {
   missCount,
   slotHistory,
   excludedLetters,
-} = createGuessRules(defaultPuzzle);
+} = createPuzzleEvaluator(defaultPuzzle);

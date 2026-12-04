@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { faces } from "../puzzle";
 import { faceOrientation, type guessFrame } from "../rotation";
 import {
-  type GuessRules,
+  type PuzzleEvaluator,
   slotKey,
   type Slot,
   type Guess,
@@ -14,9 +14,9 @@ export function createMarkers(
   camera: THREE.Camera,
   mesh: THREE.InstancedMesh,
   reduceMotion: MediaQueryList,
-  rules: GuessRules,
+  evaluator: PuzzleEvaluator,
 ) {
-  const { faceSlots } = rules;
+  const { faceSlots } = evaluator;
   const markers: {
     face: (typeof faces)[number];
     slot: Slot;

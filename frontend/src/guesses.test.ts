@@ -13,7 +13,6 @@ import {
   cellKey,
   correctCells,
   faceSlots,
-  parseGuesses,
 } from "./guesses";
 
 it("maps all six faces to three complete ordered rows", () => {
@@ -41,10 +40,9 @@ it("maps all six faces to three complete ordered rows", () => {
   expect(faceSlots("Bottom")[0].cells[0]).toEqual([0, 4, 0]);
 });
 
-it("round trips attempts and retains only exact matches across shared cells", () => {
+it("retains only exact matches across shared cells", () => {
   const guesses = [{ word: "DAWNS", slots: faceSlots("Front") }];
-  const restored = parseGuesses(JSON.stringify(guesses));
-  expect(restored).toEqual(guesses);
+  const restored = guesses;
   const correct = correctCells(restored);
   expect(correct.get("0,0,0")).toBe("D");
   expect(correct.get("4,0,0")).toBe("S");
@@ -54,23 +52,6 @@ it("round trips attempts and retains only exact matches across shared cells", ()
       "0,0,0",
     ),
   ).toBe("D");
-});
-
-it("discards damaged storage without losing valid attempts", () => {
-  expect(parseGuesses("broken")).toEqual([]);
-  expect(parseGuesses(null)).toEqual([]);
-  expect(parseGuesses('{"slots":[]}')).toEqual([]);
-  const good = { word: "DAWNS", slots: faceSlots("Front") };
-  expect(
-    parseGuesses(
-      JSON.stringify([
-        null,
-        {},
-        good,
-        { ...good, slots: [{ id: "bad", cells: [[9, 9, 9]] }] },
-      ]),
-    ),
-  ).toEqual([good]);
 });
 
 it("uses duplicate-aware yellow feedback and keeps the latest four distinct letters", () => {
@@ -223,42 +204,17 @@ it("retains eight recent misplaced letters for expansion while tiles keep four",
   ).toBeGreaterThan(4);
 });
 
-it("preserves the existing permissive storage policy while rejecting malformed shapes", () => {
-  // IDs and ordered coordinates remain authoritative; this refactor does not
-  // require a known slot ID, unique cells, or dictionary membership.
-  const good = {
-    word: "ZZZZZ",
-    slots: [
-      { id: "custom", cells: Array.from({ length: 5 }, () => [0, 0, 0]) },
-    ],
-  };
-  const invalid = [
-    { ...good, word: "dawns" },
-    { ...good, slots: [] },
-    { ...good, slots: [null] },
-    { ...good, slots: [{ id: 1, cells: good.slots[0].cells }] },
-    ...[[0, 0], [0.5, 0, 0], ["0", 0, 0], [5, 0, 0], [1, 1, 1], null].map(
-      (position) => ({
-        ...good,
-        slots: [{ id: "bad", cells: Array(5).fill(position) }],
-      }),
-    ),
-  ];
-  expect(parseGuesses(JSON.stringify([...invalid, good]))).toEqual([good]);
-});
-
-it("keeps puzzle-specific rules and storage independent between sessions", async () => {
-  const { createGuessRules } = await import("./guesses");
+it("keeps puzzle-specific evaluation independent between sessions", async () => {
+  const { createPuzzleEvaluator } = await import("./guesses");
   const alternate = structuredClone(puzzle);
   alternate.id = `${puzzle.id}-alternate`;
   alternate.cells.forEach((cell) => {
     cell.letter = "Z";
   });
   alternate.slots[0].cells.reverse();
-  const original = createGuessRules(puzzle);
-  const other = createGuessRules(alternate);
+  const original = createPuzzleEvaluator(puzzle);
+  const other = createPuzzleEvaluator(alternate);
   const originalSlot = original.faceSlots("Front")[0];
-  expect(other.storageKey).not.toBe(original.storageKey);
   expect(other.feedback("ZZZZZ", originalSlot)).toEqual(
     Array(5).fill("correct"),
   );
