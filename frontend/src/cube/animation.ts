@@ -1,0 +1,212 @@
+import * as THREE from "three";
+import { cellKey, type Slot } from "../guesses";
+export function createAnimation(options: {
+  cube: THREE.Group;
+  blockLines: Map<string, THREE.LineSegments>;
+  glyphs: Map<string, THREE.Mesh[]>;
+  reduceMotion: MediaQueryList;
+  update: (now: number, delta: number) => void;
+  draw: () => void;
+  needsFrame: () => boolean;
+}) {
+  const { cube, blockLines, glyphs, reduceMotion } = options;
+  let animationSeconds = 0.6;
+  let frame = 0;
+  let disposed = false;
+  const lifecycle = new AbortController();
+  let lastTick = 0;
+  const transitions: {
+    start: number;
+    duration: number;
+    update: (progress: number) => void;
+    finish: () => void;
+  }[] = [];
+  function transition(
+    update: (progress: number) => void,
+    finish = () => {},
+    duration = animationSeconds * 1000,
+  ) {
+    if (reduceMotion.matches) {
+      update(1);
+      finish();
+      return;
+    }
+    transitions.push({
+      start: performance.now(),
+      duration,
+      update,
+      finish,
+    });
+    update(0);
+    schedule();
+  }
+  function finishTransitions() {
+    for (const effect of transitions) {
+      effect.update(1);
+      effect.finish();
+    }
+    transitions.length = 0;
+  }
+  const celebrations: {
+    start: number;
+    slot: Slot;
+    particles: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
+    velocities: THREE.Vector3[];
+  }[] = [];
+  function celebrate(slots: Slot[]) {
+    if (reduceMotion.matches) return;
+    for (const slot of slots) {
+      const positions: number[] = [],
+        colors: number[] = [],
+        velocities: THREE.Vector3[] = [];
+      for (const position of slot.cells)
+        for (let i = 0; i < 16; i++) {
+          const origin = blockLines.get(cellKey(position))!.position;
+          positions.push(origin.x, origin.y, origin.z);
+          colors.push(...(i % 2 ? [0.1, 0.65, 1] : [0.2, 1, 0.5]));
+          velocities.push(
+            new THREE.Vector3(
+              Math.random() - 0.5,
+              Math.random() - 0.3,
+              Math.random() - 0.5,
+            ).multiplyScalar(2.5),
+          );
+        }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(positions, 3),
+      );
+      geometry.setAttribute(
+        "color",
+        new THREE.Float32BufferAttribute(colors, 3),
+      );
+      const particles = new THREE.Points(
+        geometry,
+        new THREE.PointsMaterial({
+          size: 0.15,
+          vertexColors: true,
+          transparent: true,
+          depthTest: false,
+        }),
+      );
+      cube.add(particles);
+      celebrations.push({
+        start: performance.now(),
+        slot,
+        particles,
+        velocities,
+      });
+    }
+    schedule();
+  }
+
+  function tick(now: number) {
+    frame = 0;
+    const delta = Math.min(0.05, (now - lastTick) / 1000 || 1 / 60);
+    lastTick = now;
+    options.update(now, delta);
+    for (const effect of [...transitions]) {
+      const progress = reduceMotion.matches
+        ? 1
+        : Math.max(0, Math.min(1, (now - effect.start) / effect.duration));
+      effect.update(progress);
+      if (progress === 1) {
+        effect.finish();
+        transitions.splice(transitions.indexOf(effect), 1);
+      }
+    }
+    for (const meshes of glyphs.values())
+      for (const glyph of meshes)
+        glyph.position.y = glyph.userData.baseY as number;
+    for (const effect of [...celebrations]) {
+      const age = (now - effect.start) / 1000;
+      effect.slot.cells.forEach((position, i) => {
+        const bounce = Math.sin(
+          Math.min(1, Math.max(0, (age - i * 0.1) / 0.4)) * Math.PI,
+        );
+        for (const glyph of glyphs.get(cellKey(position)) ?? [])
+          glyph.position.y += bounce * 0.12;
+      });
+      const positions = effect.particles.geometry.getAttribute("position");
+      effect.velocities.forEach((velocity, i) => {
+        const origin = blockLines.get(
+          cellKey(effect.slot.cells[Math.floor(i / 16)]),
+        )!.position;
+        const particleAge = age;
+        if (particleAge < 0 || particleAge > 2.8) {
+          positions.setXYZ(i, 10000, 10000, 10000);
+          return;
+        }
+        positions.setXYZ(
+          i,
+          origin.x + velocity.x * particleAge,
+          origin.y + velocity.y * particleAge - particleAge * particleAge * 0.7,
+          origin.z + velocity.z * particleAge,
+        );
+        const brightness = Math.max(0, 1 - particleAge / 2.8);
+        effect.particles.geometry
+          .getAttribute("color")
+          .setXYZ(
+            i,
+            (i % 2 ? 0.1 : 0.2) * brightness,
+            (i % 2 ? 0.65 : 1) * brightness,
+            (i % 2 ? 1 : 0.5) * brightness,
+          );
+      });
+      positions.needsUpdate = true;
+      effect.particles.geometry.getAttribute("color").needsUpdate = true;
+      if (age >= 2.8 || reduceMotion.matches) {
+        cube.remove(effect.particles);
+        effect.particles.geometry.dispose();
+        effect.particles.material.dispose();
+        celebrations.splice(celebrations.indexOf(effect), 1);
+      }
+    }
+
+    options.draw();
+    if (transitions.length || celebrations.length || options.needsFrame())
+      schedule();
+  }
+  function schedule() {
+    if (!disposed && !frame) frame = requestAnimationFrame(tick);
+  }
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else schedule();
+    },
+    { signal: lifecycle.signal },
+  );
+  reduceMotion.addEventListener("change", schedule, {
+    signal: lifecycle.signal,
+  });
+  function reset() {
+    finishTransitions();
+    for (const effect of celebrations) {
+      cube.remove(effect.particles);
+      effect.particles.geometry.dispose();
+      effect.particles.material.dispose();
+    }
+    celebrations.length = 0;
+  }
+  return {
+    schedule,
+    transition,
+    finishTransitions,
+    celebrate,
+    dispose() {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      lifecycle.abort();
+      reset();
+    },
+    setDuration(seconds: number) {
+      animationSeconds = seconds;
+    },
+    reset,
+  };
+}

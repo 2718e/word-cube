@@ -37,3 +37,8 @@ Direct HTTP access over Tailscale works for layout testing. Phone service worker
 `puzzles.json` now contains `slots`: IDs and ordered five-cell coordinate lists. Their order defines each word independently of how a face appears on screen. The bundled puzzle retains the generator’s positive-axis word order. Reverse an individual slot’s cell list to reverse that word; face mapping, draft placement, start markers, and history follow the definition. Submitted guesses retain their own ordered coordinates, so existing saved guesses remain readable.
 
 Tap a block face to enlarge that tile’s feedback. Expanded tiles always include any correct letter and up to eight recent distinct yellow letters for that face, independent of the mixed-feedback toggle. Yellow letters retain their direction dots. Up to four keep the normal tile layout (corner positions around a correct letter); five through seven yellow letters use regular polygon layouts; eight use the perimeter of a square. Normal cube tiles retain their four-letter limit. The next pointer or keyboard interaction dismisses the enlargement; a dismissal tap does not immediately reopen it.
+
+## Architecture
+
+See [Frontend architecture](frontend/architecture.md) for module ownership,
+dependencies and the current design choices.
