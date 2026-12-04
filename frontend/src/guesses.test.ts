@@ -36,7 +36,7 @@ it("maps all six faces to three complete ordered rows", () => {
     [3, 0, 0],
     [4, 0, 0],
   ]);
-  expect(faceSlots("Back")[0].cells[0]).toEqual([4, 0, 4]);
+  expect(faceSlots("Back")[0].cells[0]).toEqual([0, 0, 4]);
   expect(faceSlots("Top")[0].cells[0]).toEqual([0, 0, 4]);
   expect(faceSlots("Bottom")[0].cells[0]).toEqual([0, 4, 0]);
 });
@@ -174,4 +174,51 @@ it("hides yellow letters on faces perpendicular to their source word", () => {
   expect(yellowFaceCells(guesses, "Top").get("0,0,0")).toEqual(["A"]);
   expect(yellowFaceCells(guesses, "Left").has("0,0,0")).toBe(false);
   expect(yellowFaceCells(guesses, "Right").size).toBe(0);
+});
+
+it("honours independently reversed puzzle lanes on shared faces", () => {
+  const defined = puzzle.slots.find(
+    (slot) => slot.id === faceSlots("Front")[1].id,
+  )!;
+  const original = defined.cells;
+  try {
+    defined.cells = [...original].reverse();
+    expect(faceSlots("Front")[1].cells).toEqual([...original].reverse());
+    expect(faceSlots("Front")[0].cells[0]).toEqual([0, 0, 0]);
+    const guess = { word: "BMILC", slots: [faceSlots("Front")[1]] };
+    expect([...correctCells([guess]).keys()].sort()).toEqual(
+      original.map(cellKey).sort(),
+    );
+    expect(
+      slotHistory([guess], {
+        id: "old",
+        cells: original as [number, number, number][],
+      })[0].word,
+    ).toBe("CLIMB");
+  } finally {
+    defined.cells = original;
+  }
+});
+
+it("retains eight recent misplaced letters for expansion while tiles keep four", () => {
+  const slots = [
+    faceSlots("Front")[0],
+    faceSlots("Front", "vertical")[0],
+    faceSlots("Top", "vertical")[0],
+  ];
+  const letters = new Map(
+    puzzle.cells.map((cell) => [cellKey(cell.position), cell.letter]),
+  );
+  const attempts = slots.flatMap((slot) =>
+    slot.cells.slice(1).map((position) => ({
+      word: letters.get(cellKey(position))! + "XXXX",
+      slots: [slot],
+    })),
+  );
+  const all = yellowCells(attempts, 8).get("0,0,0")!;
+  expect(all).toHaveLength(8);
+  expect(yellowCells(attempts).get("0,0,0")).toEqual(all.slice(-4));
+  expect(
+    yellowFaceCells(attempts, "Front", 8).get("0,0,0")!.length,
+  ).toBeGreaterThan(4);
 });

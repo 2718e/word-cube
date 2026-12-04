@@ -170,6 +170,7 @@ dialog::backdrop {
 }
 
 dialog h1 {
+  padding-right: 20px;
   font-size: 24px;
 }
 
@@ -365,4 +366,75 @@ dialog button {
   display: block;
   width: 100%;
   margin: 12px 0;
+}
+
+.help-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  font-size: 17px;
+}
+
+dialog .dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+}
+
+.expanded-tile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(280px, 75vw, 65vh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #07100df5;
+  border: 2px solid #8db9a0;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #57ff8b33;
+  pointer-events: none;
+}
+
+.expanded-tile b {
+  color: #c5ffda;
+  text-shadow: 0 0 18px #57ff8b;
+  font-size: 72px;
+}
+
+.expanded-tile span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fff0b0;
+  text-shadow: 0 0 14px #ffda57;
+  font-size: 32px;
+}
+
+.letter-direction {
+  position: absolute;
+  width: 0.09em;
+  height: 0.09em;
+  border-radius: 50%;
+  background: #ffda57;
+  box-shadow: 0 0 5px #ffda57;
+}
+
+.letter-direction.horizontal {
+  left: calc(50% + 0.39em);
+  top: calc(50% - 0.045em);
+}
+
+.letter-direction.vertical {
+  left: calc(50% - 0.045em);
+  top: calc(50% + 0.52em);
 }

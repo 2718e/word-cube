@@ -26,18 +26,24 @@ import {
   type Direction,
 } from "./guesses";
 import { isValidWord } from "./words";
-import { normals } from "./view";
+import { normals, feedbackPosition } from "./view";
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-<header><button id="menu" aria-label="Open menu" aria-haspopup="dialog">☰</button><span class="brand">word<span>cube</span></span><button id="clear" disabled>Clear</button></header>
+<header><button id="menu" aria-label="Open menu" aria-haspopup="dialog">☰</button><span class="brand">word<span>cube</span></span><button id="clear" disabled>Clear</button><button id="help" aria-label="Help" aria-haspopup="dialog"><span class="help-icon">?</span></button></header>
 <main><section class="stage" aria-label="Puzzle cube"><div id="cube" aria-label="Drag to rotate the hollow cube"></div></section>
 <div class="keyboard" aria-label="On-screen keyboard"><div class="keyboard-toolbar"><button id="direction" aria-label="Guess direction: horizontal. Switch to vertical">↔</button><button id="mixed-feedback" aria-label="Show misplaced letters around correct letters" aria-pressed="false"><span class="mix-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span></button><span id="misses" role="status">Misses: 0</span></div>${["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].map((row, i) => `<div class="key-row">${i === 2 ? '<button class="wide" id="submit" data-key="Enter" disabled aria-label="Submit guess">Enter</button>' : ""}${[...row].map((k) => `<button data-key="${k}">${k}</button>`).join("")}${i === 2 ? '<button class="wide" data-key="Backspace" aria-label="Delete letter">⌫</button>' : ""}</div>`).join("")}</div><span id="draft-status" class="sr-only" role="status"></span></main>
-<dialog><h1>Word cube</h1><p>${puzzle.name} · Puzzle 001</p><p>Drag to rotate the cube. Twist with two fingers to rotate it in the screen plane. Blue edge notches show where words start.</p><p>Start typing to anchor a guess to the nearest face and orientation. Rotation stays available. Use the direction button to switch between three horizontal rows and three vertical columns, even while typing. Enter applies your word to those slots. Correct positions glow green and remain revealed on shared blocks. Yellow blocks show misplaced letters, up to the four most recent. Hold a blue start edge to see its guess history. Each guess costs one miss unless it completes a new row or column. Submitted guesses are saved in this browser.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button><p id="offline-status">Offline support available after installation.</p><button id="close-menu">Close</button></dialog><dialog id="history"><h1>Guess history</h1><div id="history-rows"></div><button id="close-history">Close</button></dialog>`;
-const dialog = document.querySelector("dialog")!;
+<dialog id="help-dialog"><button class="dialog-close" aria-label="Close help">×</button><h1>How to play</h1><p>Drag to rotate the cube. Twist with two fingers to rotate it in the screen plane. Blue triangles mark the start and reading direction of each word, as defined by the puzzle.</p><p>Type to anchor a guess to the nearest face. The glowing triangles show which three rows or columns receive your guess. Switch rows and columns with the direction button. Words can read in either direction on each lane.</p><p>Green letters are correct. Yellow letters belong elsewhere in that word. Each guess costs one miss unless it completes a new word. Hazy purple dots appear behind triangles for words with past guesses. Tap a dot to see its guess history. Tap a block face to enlarge its feedback and see up to eight yellow letters. Any subsequent interaction dismisses it.</p><p>Submitted guesses are saved in this browser.</p></dialog><dialog id="settings"><button class="dialog-close" aria-label="Close menu">×</button><h1>Word cube</h1><p>${puzzle.name} · Puzzle 001</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button><p id="offline-status">Offline support available after installation.</p></dialog><dialog id="history"><button class="dialog-close" aria-label="Close history">×</button><h1>Guess history</h1><div id="history-rows"></div></dialog>`;
+const dialog = document.querySelector<HTMLDialogElement>("#settings")!;
 const historyDialog = document.querySelector<HTMLDialogElement>("#history")!;
+const helpDialog = document.querySelector<HTMLDialogElement>("#help-dialog")!;
 document
-  .querySelector("#close-history")!
-  .addEventListener("click", () => historyDialog.close());
+  .querySelector("#help")!
+  .addEventListener("click", () => helpDialog.showModal());
+document
+  .querySelectorAll<HTMLButtonElement>(".dialog-close")
+  .forEach((button) =>
+    button.addEventListener("click", () => button.closest("dialog")!.close()),
+  );
 const clear = document.querySelector<HTMLButtonElement>("#clear")!;
 let direction: Direction = "horizontal";
 const directionButton =
@@ -76,6 +82,7 @@ window.addEventListener("keydown", (e) => {
   if (
     dialog.open ||
     historyDialog.open ||
+    helpDialog.open ||
     e.ctrlKey ||
     e.metaKey ||
     e.altKey ||
@@ -96,9 +103,6 @@ window.addEventListener("keydown", (e) => {
 document
   .querySelector("#menu")!
   .addEventListener("click", () => dialog.showModal());
-document
-  .querySelector("#close-menu")!
-  .addEventListener("click", () => dialog.close());
 const host = document.querySelector<HTMLDivElement>("#cube")!;
 try {
   const renderer = new THREE.WebGLRenderer({
@@ -303,19 +307,6 @@ try {
             }
           }
           const mixed = green && showMixed && relevantYellow.length > 0;
-          const layout = (
-            count: number,
-            index: number,
-            corners = false,
-          ): [number, number] => {
-            if (corners)
-              return [34 + (index % 2) * 188, 34 + Math.floor(index / 2) * 188];
-            if (count === 1) return [128, 128];
-            if (count === 2) return [64 + index * 120, 128];
-            if (count === 3)
-              return index === 0 ? [128, 62] : [64 + (index - 1) * 120, 184];
-            return [64 + (index % 2) * 120, 68 + Math.floor(index / 2) * 120];
-          };
           const texture = new THREE.CanvasTexture(canvas);
           function renderLetters() {
             ctx.clearRect(0, 0, 256, 256);
@@ -326,7 +317,7 @@ try {
               isGreen: boolean,
               corners = false,
             ) => {
-              const [x, y] = layout(list.length, i, corners);
+              const [x, y] = feedbackPosition(list.length, i, corners);
               paint(
                 letter,
                 x,
@@ -360,64 +351,146 @@ try {
     document.querySelector("#misses")!.textContent =
       `Misses: ${missCount(guesses)}`;
   }
-  // Start markers belong to each face, so they turn and occlude with the cube.
-  const markerGeometry = new THREE.PlaneGeometry(0.94, 0.94);
-  const markerMaterials = new Map<string, THREE.MeshBasicMaterial>();
-  function markerMaterial(horizontal: boolean, vertical: boolean) {
-    const key = `${horizontal}:${vertical}`;
-    if (markerMaterials.has(key)) return markerMaterials.get(key)!;
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 256;
-    const ctx = canvas.getContext("2d")!;
-    ctx.strokeStyle = "#53c6ff";
-    ctx.shadowColor = "#009dff";
-    ctx.shadowBlur = 12;
-    ctx.lineWidth = 3;
-    ctx.lineJoin = "round";
-    function edge() {
-      ctx.beginPath();
-      ctx.moveTo(12, 12);
-      ctx.lineTo(12, 108);
-      ctx.lineTo(30, 128);
-      ctx.lineTo(12, 148);
-      ctx.lineTo(12, 244);
-      ctx.stroke();
-      ctx.stroke();
-    }
-    if (horizontal) edge();
-    if (vertical) {
-      ctx.save();
-      ctx.translate(256, 0);
-      ctx.rotate(Math.PI / 2);
-      edge();
-      ctx.restore();
-    }
-    const material = new THREE.MeshBasicMaterial({
-      map: new THREE.CanvasTexture(canvas),
-      transparent: true,
-      depthWrite: false,
-    });
-    markerMaterials.set(key, material);
-    return material;
-  }
+  const markers: {
+    face: (typeof faces)[number];
+    slot: Slot;
+    triangle: THREE.Mesh<THREE.ShapeGeometry, THREE.MeshBasicMaterial>;
+    outline: THREE.LineLoop;
+    glow: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+    dot: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  }[] = [];
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = glowCanvas.height = 128;
+  const glowContext = glowCanvas.getContext("2d")!;
+  glowContext.shadowColor = "#26aeff";
+  glowContext.shadowBlur = 18;
+  glowContext.fillStyle = "#79d7ff";
+  glowContext.beginPath();
+  glowContext.moveTo(66, 64);
+  glowContext.lineTo(48, 46);
+  glowContext.lineTo(48, 82);
+  glowContext.closePath();
+  glowContext.fill();
+  const glowTexture = new THREE.CanvasTexture(glowCanvas);
+  const hazeCanvas = document.createElement("canvas");
+  hazeCanvas.width = hazeCanvas.height = 128;
+  const hazeContext = hazeCanvas.getContext("2d")!;
+  const haze = hazeContext.createRadialGradient(64, 64, 0, 64, 64, 64);
+  haze.addColorStop(0, "rgba(190, 140, 255, 0.85)");
+  haze.addColorStop(0.35, "rgba(174, 110, 255, 0.5)");
+  haze.addColorStop(1, "rgba(174, 110, 255, 0)");
+  hazeContext.fillStyle = haze;
+  hazeContext.fillRect(0, 0, 128, 128);
+  const hazeTexture = new THREE.CanvasTexture(hazeCanvas);
   for (const face of faces) {
-    const markers = new THREE.Group();
-    markers.quaternion.copy(faceOrientation(face));
-    markers.position.copy(
-      new THREE.Vector3(...normals[face]).multiplyScalar(2.478),
-    );
-    for (const row of [0, 2, 4])
-      for (const column of [0, 2, 4]) {
-        if (row !== 0 && column !== 0) continue;
-        const marker = new THREE.Mesh(
-          markerGeometry,
-          markerMaterial(column === 0, row === 0),
+    const orientation = faceOrientation(face);
+    const inverse = orientation.clone().invert();
+    for (const slot of [...faceSlots(face), ...faceSlots(face, "vertical")]) {
+      const local = (p: number[]) =>
+        new THREE.Vector3(p[0] - 2, 2 - p[1], 2 - p[2]).applyQuaternion(
+          inverse,
         );
-        marker.position.set(column - 2, 2 - row, 0);
-        markers.add(marker);
-      }
-    cube.add(markers);
+      const start = local(slot.cells[0]);
+      const along = local(slot.cells[1]).sub(start).normalize();
+      const shape = new THREE.Shape();
+      shape.moveTo(0.01, 0);
+      shape.lineTo(-0.09, 0.1);
+      shape.lineTo(-0.09, -0.1);
+      shape.closePath();
+      const triangle = new THREE.Mesh(
+        new THREE.ShapeGeometry(shape),
+        new THREE.MeshBasicMaterial({ color: 0x53c6ff }),
+      );
+      const group = new THREE.Group();
+      group.quaternion.copy(orientation);
+      triangle.position.copy(start).addScaledVector(along, -0.38);
+      triangle.position.z = 2.48;
+      triangle.rotation.z = Math.atan2(along.y, along.x);
+      group.add(triangle);
+      const outline = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(0.01, 0, 0),
+          new THREE.Vector3(-0.09, 0.1, 0),
+          new THREE.Vector3(-0.09, -0.1, 0),
+        ]),
+        new THREE.LineBasicMaterial({ color: 0x53c6ff }),
+      );
+      outline.position.copy(triangle.position);
+      outline.rotation.copy(triangle.rotation);
+      group.add(outline);
+      const glow = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.7, 0.7),
+        new THREE.MeshBasicMaterial({
+          map: glowTexture,
+          transparent: true,
+          depthWrite: false,
+          opacity: 0,
+        }),
+      );
+      glow.position.copy(triangle.position);
+      glow.position.z += 0.002;
+      glow.rotation.copy(triangle.rotation);
+      group.add(glow);
+      const dot = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.38, 0.38),
+        new THREE.MeshBasicMaterial({
+          map: hazeTexture,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+        }),
+      );
+      dot.position.copy(start).addScaledVector(along, -0.72);
+      dot.position.z = 2.48;
+      group.add(dot);
+      cube.add(group);
+      markers.push({ face, slot, triangle, outline, glow, dot });
+    }
   }
+  const markerRay = new THREE.Raycaster();
+  function updateMarkers() {
+    cube.updateMatrixWorld(true);
+    const current = draft ? activeFrame : guessFrame(cube.quaternion);
+    const selected = new Set(
+      faceSlots(current.face, direction, current.turn).map(slotKey),
+    );
+    const towardCamera = camera.position
+      .clone()
+      .applyQuaternion(cube.quaternion.clone().invert());
+    const historySlots = new Set(
+      guesses.flatMap((guess) => guess.slots.map(slotKey)),
+    );
+    for (const marker of markers) {
+      const active =
+        marker.face === current.face && selected.has(slotKey(marker.slot));
+      marker.triangle.visible = active;
+      marker.outline.visible = !active;
+      marker.glow.material.opacity = active ? 0.9 : 0;
+      marker.triangle.scale.setScalar(active ? 1.12 : 1);
+      const normal = new THREE.Vector3(...normals[marker.face]);
+      const world = marker.dot.getWorldPosition(new THREE.Vector3());
+      markerRay.set(
+        camera.position,
+        world.clone().sub(camera.position).normalize(),
+      );
+      const visible =
+        historySlots.has(slotKey(marker.slot)) &&
+        normal.dot(towardCamera) > 2.48 &&
+        markerRay.intersectObject(mesh).length === 0;
+      const target = visible ? 0.75 : 0;
+      marker.dot.material.opacity = reduceMotion.matches
+        ? target
+        : THREE.MathUtils.damp(
+            marker.dot.material.opacity,
+            target,
+            16,
+            markerDelta,
+          );
+      marker.dot.visible = visible && marker.dot.material.opacity > 0.01;
+    }
+  }
+  let markerDelta = 1 / 60;
+  let lastTick = 0;
   const letters = new THREE.Group();
   cube.add(letters);
   const blue = new THREE.LineBasicMaterial({
@@ -488,6 +561,9 @@ try {
   }
   function tick(now: number) {
     frame = 0;
+    markerDelta = Math.min(0.05, (now - lastTick) / 1000 || 1 / 60);
+    lastTick = now;
+    updateMarkers();
     for (const effect of [...transitions]) {
       const progress = reduceMotion.matches
         ? 1
@@ -550,6 +626,11 @@ try {
     }
     draw();
     if (
+      markers.some(
+        (marker) =>
+          marker.dot.material.opacity > 0.01 &&
+          marker.dot.material.opacity < 0.74,
+      ) ||
       transitions.length ||
       celebrations.length ||
       (draft && !reduceMotion.matches)
@@ -586,14 +667,15 @@ try {
     letters.position.copy(
       new THREE.Vector3(...normals[face]).multiplyScalar(2.53),
     );
-    for (const row of [0, 2, 4]) {
+    for (const slot of faceSlots(face, direction, turn)) {
       [...word].forEach((letter, i) => {
         const block = new THREE.Mesh(tileGeometry, tileMaterial);
-        block.position.set(
-          direction === "horizontal" ? i - 2 : row - 2,
-          direction === "horizontal" ? 2 - row : 2 - i,
-          0,
-        );
+        const position = slot.cells[i];
+        block.position
+          .set(position[0] - 2, 2 - position[1], 2 - position[2])
+          .sub(letters.position)
+          .applyQuaternion(letters.quaternion.clone().invert());
+        block.position.z = 0;
         letters.add(block);
         const outline = new THREE.LineSegments(tileEdges, blue);
         outline.position.copy(block.position);
@@ -738,64 +820,117 @@ try {
   });
   const pointers = new Map<number, THREE.Vector2>();
   const canvas = renderer.domElement;
-  let hold: ReturnType<typeof setTimeout> | undefined;
-  const holdOrigin = new THREE.Vector2();
-  function cancelHold() {
-    clearTimeout(hold);
-    hold = undefined;
+  const tapOrigin = new THREE.Vector2();
+  let tapPointer: number | undefined;
+  let expanded: HTMLDivElement | undefined;
+  let dismissedPointer: number | undefined;
+  function dismissExpanded(event: Event) {
+    if (expanded && event instanceof PointerEvent)
+      dismissedPointer = event.pointerId;
+    expanded?.remove();
+    expanded = undefined;
   }
-  function historySlot(event: PointerEvent): Slot | undefined {
-    const face = guessFrame(cube.quaternion).face;
+  document.addEventListener("pointerdown", dismissExpanded, true);
+  document.addEventListener("keydown", dismissExpanded, true);
+  document.addEventListener("wheel", dismissExpanded, {
+    capture: true,
+    passive: true,
+  });
+  function tap(event: PointerEvent) {
     const bounds = canvas.getBoundingClientRect();
     const ray = new THREE.Raycaster();
     ray.setFromCamera(
       new THREE.Vector2(
         ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
-        (-(event.clientY - bounds.top) / bounds.height) * 2 + 1,
+        -((event.clientY - bounds.top) / bounds.height) * 2 + 1,
       ),
       camera,
     );
     cube.updateMatrixWorld(true);
-    const localRay = ray.ray
-      .clone()
-      .applyMatrix4(new THREE.Matrix4().copy(cube.matrixWorld).invert());
-    const normal = new THREE.Vector3(...normals[face]);
-    const hit = localRay.intersectPlane(
-      new THREE.Plane(normal, -2.478),
-      new THREE.Vector3(),
+    const dots = markers.filter(
+      (marker) => marker.dot.visible && marker.dot.material.opacity > 0.5,
     );
-    if (!hit) return;
-    hit
-      .addScaledVector(normal, -2.478)
-      .applyQuaternion(faceOrientation(face).invert());
-    const column = hit.x + 2,
-      row = 2 - hit.y;
-    for (const lane of [0, 2, 4]) {
-      if (Math.abs(column + 0.43) < 0.3 && Math.abs(row - lane) < 0.55)
-        return faceSlots(face)[lane / 2];
-      if (Math.abs(row + 0.43) < 0.3 && Math.abs(column - lane) < 0.55)
-        return faceSlots(face, "vertical")[lane / 2];
+    const dotHit = ray.intersectObjects(dots.map((marker) => marker.dot))[0];
+    if (dotHit) {
+      const marker = dots.find((candidate) => candidate.dot === dotHit.object)!;
+      const rows = slotHistory(guesses, marker.slot);
+      document.querySelector("#history-rows")!.innerHTML = rows.length
+        ? rows
+            .map(
+              (entry) =>
+                `<div class="history-row">${[...entry.word].map((letter, i) => `<span class="history-cell ${entry.feedback[i]}">${letter}</span>`).join("")}</div>`,
+            )
+            .join("")
+        : "<p>No guesses yet.</p>";
+      historyDialog.showModal();
+      return;
     }
+    const hit = ray.intersectObject(mesh)[0];
+    if (!hit || hit.instanceId === undefined || !hit.face) return;
+    const position = puzzle.cells[hit.instanceId].position;
+    const key = cellKey(position);
+    const face = faces.find(
+      (candidate) =>
+        new THREE.Vector3(...normals[candidate]).dot(hit.face!.normal) > 0.9,
+    )!;
+    const green = correctCells(guesses).get(key);
+    const yellow = yellowFaceCells(guesses, face, 8).get(key) ?? [];
+    expanded = document.createElement("div");
+    expanded.className = "expanded-tile";
+    expanded.setAttribute("role", "status");
+    expanded.setAttribute(
+      "aria-label",
+      `${face} block. Correct letter: ${green ?? "none"}. Misplaced letters: ${yellow.join(", ") || "none"}. Interact to dismiss.`,
+    );
+    if (green) {
+      const center = document.createElement("b");
+      center.textContent = green;
+      expanded.append(center);
+    }
+    yellow.forEach((letter, i) => {
+      const glyph = document.createElement("span");
+      glyph.textContent = letter;
+      const [x, y] = feedbackPosition(
+        yellow.length,
+        i,
+        !!green && yellow.length <= 4,
+      );
+      glyph.style.left = `${(x / 256) * 100}%`;
+      glyph.style.top = `${(y / 256) * 100}%`;
+      glyph.style.fontSize =
+        green && yellow.length <= 4
+          ? "24px"
+          : yellow.length === 1
+            ? "72px"
+            : yellow.length <= 4
+              ? "44px"
+              : "32px";
+      for (const axis of yellowAxes(guesses).get(`${key}:${letter}`) ?? []) {
+        const vector = new THREE.Vector3(
+          axis === 0 ? 1 : 0,
+          axis === 1 ? -1 : 0,
+          axis === 2 ? -1 : 0,
+        ).applyQuaternion(faceOrientation(face).invert());
+        const dot = document.createElement("i");
+        dot.className =
+          Math.abs(vector.x) > 0.5
+            ? "letter-direction horizontal"
+            : "letter-direction vertical";
+        glyph.append(dot);
+      }
+      expanded!.append(glyph);
+    });
+    if (!green && !yellow.length) expanded.textContent = "No revealed letters";
+    host.parentElement!.append(expanded);
   }
   canvas.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
-    cancelHold();
-    const slot = historySlot(event);
-    holdOrigin.set(event.clientX, event.clientY);
-    if (slot && pointers.size === 0)
-      hold = setTimeout(() => {
-        pointers.clear();
-        const rows = slotHistory(guesses, slot);
-        document.querySelector("#history-rows")!.innerHTML = rows.length
-          ? rows
-              .map(
-                (entry) =>
-                  `<div class="history-row">${[...entry.word].map((letter, i) => `<span class="history-cell ${entry.feedback[i]}">${letter}</span>`).join("")}</div>`,
-              )
-              .join("")
-          : "<p>No guesses yet.</p>";
-        historyDialog.showModal();
-      }, 500);
+    if (pointers.size === 0) {
+      tapPointer =
+        dismissedPointer === event.pointerId ? undefined : event.pointerId;
+      dismissedPointer = undefined;
+      tapOrigin.set(event.clientX, event.clientY);
+    } else tapPointer = undefined;
     canvas.setPointerCapture(event.pointerId);
     pointers.set(
       event.pointerId,
@@ -804,9 +939,9 @@ try {
   });
   canvas.addEventListener("pointermove", (event) => {
     if (
-      holdOrigin.distanceTo(new THREE.Vector2(event.clientX, event.clientY)) > 8
+      tapOrigin.distanceTo(new THREE.Vector2(event.clientX, event.clientY)) > 8
     )
-      cancelHold();
+      tapPointer = undefined;
     const previous = pointers.get(event.pointerId);
     if (!previous) return;
     const next = new THREE.Vector2(event.clientX, event.clientY);
@@ -837,7 +972,8 @@ try {
     "lostpointercapture",
   ] as const)
     canvas.addEventListener(name, (event) => {
-      cancelHold();
+      if (name === "pointerup" && tapPointer === event.pointerId) tap(event);
+      tapPointer = undefined;
       pointers.delete(event.pointerId);
     });
   document.querySelector("#reset")!.addEventListener("click", () => {
