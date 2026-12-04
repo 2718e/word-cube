@@ -14,29 +14,42 @@ export function faceSlots(
   direction: Direction = "horizontal",
   turn = 0,
 ): Slot[] {
-  return [0, 2, 4].map((lane) => ({
-    id: `${face}:${direction}:${turn}:${lane}`,
-    cells: [0, 1, 2, 3, 4].map((index): Position => {
-      let column = direction === "horizontal" ? index : lane;
-      let faceRow = direction === "horizontal" ? lane : index;
-      for (let i = 0; i < turn; i++) [column, faceRow] = [faceRow, 4 - column];
-      const row = faceRow;
-      switch (face) {
-        case "Front":
-          return [column, row, 0];
-        case "Right":
-          return [4, row, column];
-        case "Back":
-          return [4 - column, row, 4];
-        case "Left":
-          return [0, row, 4 - column];
-        case "Top":
-          return [column, 0, 4 - row];
-        case "Bottom":
-          return [column, 4, row];
-      }
-    }),
-  }));
+  return [0, 2, 4]
+    .map((lane) => ({
+      id: `${face}:${direction}:${turn}:${lane}`,
+      cells: [0, 1, 2, 3, 4].map((index): Position => {
+        let column = direction === "horizontal" ? index : lane;
+        let faceRow = direction === "horizontal" ? lane : index;
+        for (let i = 0; i < turn; i++)
+          [column, faceRow] = [faceRow, 4 - column];
+        const row = faceRow;
+        switch (face) {
+          case "Front":
+            return [column, row, 0];
+          case "Right":
+            return [4, row, column];
+          case "Back":
+            return [4 - column, row, 4];
+          case "Left":
+            return [0, row, 4 - column];
+          case "Top":
+            return [column, 0, 4 - row];
+          case "Bottom":
+            return [column, 4, row];
+        }
+      }),
+    }))
+    .map((slot) => {
+      const defined = puzzle.slots.find(
+        (candidate) => slotKey(candidate as Slot) === slotKey(slot),
+      );
+      return defined
+        ? {
+            id: defined.id,
+            cells: defined.cells.map((p) => [...p] as Position),
+          }
+        : slot;
+    });
 }
 
 export function correctCells(guesses: Guess[]): Map<string, string> {
@@ -110,7 +123,10 @@ export function feedback(word: string, slot: Slot): Feedback[] {
   });
   return result;
 }
-export function yellowCells(guesses: Guess[]): Map<string, string[]> {
+export function yellowCells(
+  guesses: Guess[],
+  limit = 4,
+): Map<string, string[]> {
   const result = new Map<string, string[]>();
   for (const guess of guesses)
     for (const slot of guess.slots) {
@@ -120,7 +136,7 @@ export function yellowCells(guesses: Guess[]): Map<string, string[]> {
         const letters = (result.get(key) ?? []).filter(
           (letter) => letter !== guess.word[i],
         );
-        result.set(key, [...letters, guess.word[i]].slice(-4));
+        result.set(key, [...letters, guess.word[i]].slice(-limit));
       });
     }
   return result;
@@ -130,6 +146,7 @@ export function yellowCells(guesses: Guess[]): Map<string, string[]> {
 export function yellowFaceCells(
   guesses: Guess[],
   face: Face,
+  limit = 4,
 ): Map<string, string[]> {
   return yellowCells(
     guesses.map((guess) => ({
@@ -141,6 +158,7 @@ export function yellowFaceCells(
         return axis >= 0 && normals[face][axis] === 0;
       }),
     })),
+    limit,
   );
 }
 
@@ -163,17 +181,7 @@ export function yellowAxes(guesses: Guess[]): Map<string, Set<number>> {
   return result;
 }
 export const slotKey = (slot: Slot) => slot.cells.map(cellKey).sort().join(";");
-const allSlots = [
-  ...new Map(
-    (["Front", "Right", "Back", "Left", "Top", "Bottom"] as Face[])
-      .flatMap((face) =>
-        (["horizontal", "vertical"] as Direction[]).flatMap((direction) =>
-          faceSlots(face, direction),
-        ),
-      )
-      .map((slot) => [slotKey(slot), slot]),
-  ).values(),
-];
+const allSlots = puzzle.slots as Slot[];
 export function completedSlots(guesses: Guess[]): Slot[] {
   const correct = correctCells(guesses);
   return allSlots.filter((slot) =>
