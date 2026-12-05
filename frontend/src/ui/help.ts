@@ -18,7 +18,7 @@ const topics = [
       P: { vertical: true },
       N: { horizontal: true, vertical: true },
     }),
-    "A yellow letter belongs elsewhere in a word through that square. A side dot means the horizontal word; a bottom dot means the vertical word. Both dots mean both words. Every guess checks all crossing words, regardless of its direction. No dot in a direction means that letter is not elsewhere in that word. Up to four recent yellow letters appear on a block, including around a green letter.",
+    "A yellow letter has an undiscovered correct position elsewhere in a word through that square, even if the same letter is already green here. A side dot means the horizontal word; a bottom dot means the vertical word. Both dots mean both words. Every guess checks all crossing words, regardless of its direction. A dot disappears once all other positions for that letter in its direction have been found. Up to four recent yellow letters appear on a block, including around a green letter.",
   ],
   [
     "Reading direction",

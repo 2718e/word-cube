@@ -95,38 +95,47 @@ export function createPuzzleEvaluator(puzzle: Puzzle) {
   // A clue describes membership in every word crossing this cell, independent
   // of the direction in which the letter was submitted. Precompute the axes
   // for each misplaced letter; history feedback still grades the submitted word.
-  const crossingAxes = new Map<string, Map<string, Set<number>>>();
+  const crossingTargets = new Map<
+    string,
+    Map<string, Map<number, Set<string>>>
+  >();
   for (const slot of puzzle.slots) {
     const axis = slot.cells[0].findIndex(
       (value, i) => value !== slot.cells[4][i],
     );
     if (axis < 0) continue;
-    const letters = new Set(
-      slot.cells.map((position) => solution.get(cellKey(position))!),
-    );
     for (const position of slot.cells) {
       const key = cellKey(position);
-      const byLetter = crossingAxes.get(key) ?? new Map<string, Set<number>>();
-      for (const letter of letters) {
-        if (solution.get(key) === letter) continue;
-        const axes = byLetter.get(letter) ?? new Set<number>();
-        axes.add(axis);
-        byLetter.set(letter, axes);
+      const byLetter = crossingTargets.get(key) ?? new Map();
+      for (const target of slot.cells) {
+        const targetKey = cellKey(target);
+        if (targetKey === key) continue;
+        const letter = solution.get(targetKey)!;
+        const byAxis = byLetter.get(letter) ?? new Map<number, Set<string>>();
+        const targets = byAxis.get(axis) ?? new Set<string>();
+        targets.add(targetKey);
+        byAxis.set(axis, targets);
+        byLetter.set(letter, byAxis);
       }
-      crossingAxes.set(key, byLetter);
+      crossingTargets.set(key, byLetter);
     }
   }
   function forEachClue(
     guesses: Guess[],
     visit: (key: string, letter: string, axes: Set<number>) => void,
   ) {
+    const correct = correctCells(guesses);
     for (const guess of guesses)
       for (const slot of guess.slots)
         slot.cells.forEach((position, i) => {
           const key = cellKey(position),
             letter = guess.word[i];
-          const axes = crossingAxes.get(key)?.get(letter);
-          if (axes?.size) visit(key, letter, axes);
+          const axes = new Set<number>();
+          for (const [axis, targets] of crossingTargets.get(key)?.get(letter) ??
+            [])
+            if ([...targets].some((target) => !correct.has(target)))
+              axes.add(axis);
+          if (axes.size) visit(key, letter, axes);
         });
   }
   function collectYellow(guesses: Guess[], limit: number, face?: Face) {

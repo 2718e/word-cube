@@ -267,3 +267,37 @@ it("keeps puzzle-specific evaluation independent between sessions", async () => 
     [...originalSlot.cells].reverse(),
   );
 });
+
+it("keeps duplicate clues beside green letters until every other occurrence is found", () => {
+  const slot = crossingPuzzle.slots[0];
+  const evaluator = createPuzzleEvaluator({
+    ...crossingPuzzle,
+    slots: [slot],
+    cells: slot.cells.map((position, i) => ({ position, letter: "CRAIC"[i] })),
+  });
+  const guesses = [{ word: "CARET", slots: [slot] }];
+  expect(evaluator.correctCells(guesses).get("0,2,0")).toBe("C");
+  expect([...evaluator.yellowCells(guesses)]).toEqual([
+    ["0,2,0", ["C"]],
+    ["1,2,0", ["A"]],
+    ["2,2,0", ["R"]],
+  ]);
+  guesses.push({ word: "CROCK", slots: [slot] });
+  expect(evaluator.yellowCells(guesses).has("2,2,0")).toBe(false);
+  expect(evaluator.yellowCells(guesses).get("3,2,0")).toEqual(["C"]);
+  guesses.push({ word: "CODEC", slots: [slot] });
+  expect([...evaluator.yellowCells(guesses)]).toEqual([["1,2,0", ["A"]]]);
+  expect(evaluator.yellowAxes(guesses).has("0,2,0:C")).toBe(false);
+});
+
+it("removes solved directional dots while keeping unresolved crossing clues", () => {
+  const evaluator = createPuzzleEvaluator(crossingPuzzle);
+  const [across, down] = crossingPuzzle.slots;
+  const guesses = [{ word: "XXNXX", slots: [across] }];
+  expect(evaluator.yellowAxes(guesses).get("2,2,0:N")).toEqual(new Set([0, 1]));
+  guesses.push({ word: "XXXNX", slots: [across] });
+  expect(evaluator.yellowAxes(guesses).get("2,2,0:N")).toEqual(new Set([1]));
+  guesses.push({ word: "XXXNX", slots: [down] });
+  expect(evaluator.yellowCells(guesses).has("2,2,0")).toBe(false);
+  expect(evaluator.yellowAxes(guesses).has("2,2,0:N")).toBe(false);
+});
