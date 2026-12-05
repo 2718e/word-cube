@@ -34,7 +34,11 @@ export function createFeedbackRenderer(
       glyphs.clear();
     }
     const { correct, yellow, axes, faceYellow } = current;
-    for (const key of new Set([...yellow.keys(), ...correct.keys()])) {
+    for (const key of new Set([
+      ...yellow.keys(),
+      ...correct.keys(),
+      ...(previous?.yellow.keys() ?? []),
+    ])) {
       const green = correct.has(key);
       const color = green ? "#57ff8b" : "#ffda57",
         line = blockLines.get(key)!;
@@ -45,6 +49,7 @@ export function createFeedbackRenderer(
       );
       if (existing) disposeFeedback(existing);
       glyphs.delete(key);
+      if (!green && !yellow.has(key)) continue;
       const blockFeedback = new THREE.Group();
       blockFeedback.userData.cellKey = key;
       solvedLetters.add(blockFeedback);

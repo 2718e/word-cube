@@ -18,17 +18,19 @@ const topics = [
       P: { vertical: true },
       N: { horizontal: true, vertical: true },
     }),
-    "A yellow letter belongs elsewhere in a word through that square. A side dot means the horizontal word; a bottom dot means the vertical word. Both dots mean both words. Every guess checks all crossing words, regardless of its direction. No dot in a direction means that letter is not elsewhere in that word. Up to four recent yellow letters appear on a block, including around a green letter.",
+    "A yellow letter indicates an undiscovered correct position elsewhere in a word through that square.",
+    "The dots show which word has the undiscovered position; A side dot means the horizontal word. a bottom dot means the vertical word. Both dots mean both words.",
+    "Only the 4 most recent yellow letters display on any given block face (you can tap to expand and see up to 8)",
   ],
   [
     "Reading direction",
-    `<span class="help-blue">▷</span>${wordIllustration("CRANE", true)}<span class="help-blue">◁</span>`,
-    "Blue triangles mark each word’s start and reading direction. Glowing triangles mark the three lanes receiving your guess. Follow each triangle: in Twists puzzles, different words may read in opposite directions.",
+    `${wordIllustration("SPLEH", true)}<span class="help-blue">◁</span>`,
+    "Blue triangles mark each word’s start and reading direction. Glowing triangles mark the lanes receiving your guess.",
   ],
   [
     "Green letters",
     wordIllustration("CRANE"),
-    "Green letters are in the correct cube positions. Shared blocks help solve crossing words. A word is complete when all five positions are green, even if several guesses revealed them.",
+    "Green letters are in the correct cube positions. Shared blocks help solve crossing words. A word is complete when all five positions are green.",
   ],
   [
     "Rotate the cube",
@@ -42,15 +44,15 @@ const topics = [
   ],
   [
     "Misses and finishing",
-    "Misses: 3 &nbsp; → &nbsp; ✨",
-    "A submitted guess costs one miss unless it completes at least one new word. There is no guess limit. Complete every word to finish the puzzle. Submitted guesses are saved in this browser.",
+    "",
+    "A submitted guess costs one miss unless it completes at least one new word. Challenge is to complete the puzzle with the fewest misses",
   ],
   [
     "Choose a puzzle",
     "☰ → Puzzle ▾",
-    "Open ☰ to choose a puzzle. Steady puzzles read left to right, top to bottom, and front to back. Twists puzzles vary each word’s direction. Each puzzle keeps its own saved progress. Reset puzzle clears progress for the current puzzle.",
+    "Open ☰ to choose a puzzle. 'Steady' puzzles read left to right, top to bottom, and front to back. 'Twists' puzzles vary each word’s direction.",
   ],
 ];
 export function helpMarkup() {
-  return `<div class="help-header"><h1 id="help-title">How to play</h1><button class="dialog-close" aria-label="Close help">×</button></div><div class="help-scroll"><nav class="help-nav" aria-label="Help topics">${topics.map(([title], i) => `<button data-help-section="help-topic-${i}">${i + 1}. ${title}</button>`).join("")}<button data-help-section="attributions">9. Attributions</button></nav><div class="help-sections">${topics.map(([title, illustration, text], i) => `<section id="help-topic-${i}" tabindex="-1"><h2>${i + 1}. ${title}</h2><div class="help-illustration" aria-hidden="true">${illustration}</div><p>${text}</p>${i === 1 ? crossingIllustration() : ""}</section>`).join("")}${attributionsMarkup()}</div></div><footer class="help-pagination"><button id="help-previous" aria-label="Previous help section" disabled>←</button><span id="help-position" aria-live="polite">Contents</span><button id="help-next" aria-label="Next help section">→</button></footer>`;
+  return `<div class="help-header"><h1 id="help-title">How to play</h1><button class="dialog-close" aria-label="Close help">×</button></div><div class="help-scroll"><nav class="help-nav" aria-label="Help topics">${topics.map(([title], i) => `<button data-help-section="help-topic-${i}">${i + 1}. ${title}</button>`).join("")}<button data-help-section="attributions">9. Attributions</button></nav><div class="help-sections">${topics.map(([title, illustration, ...paragraphs], i) => `<section id="help-topic-${i}" tabindex="-1"><h2>${i + 1}. ${title}</h2><div class="help-illustration" aria-hidden="true">${illustration}</div>${paragraphs.map((text) => `<p>${text}</p>`).join("")}${i === 1 ? crossingIllustration() : ""}</section>`).join("")}${attributionsMarkup()}</div></div><footer class="help-pagination"><button id="help-previous" aria-label="Previous help section" disabled>←</button><span id="help-position" aria-live="polite">Contents</span><button id="help-next" aria-label="Next help section">→</button></footer>`;
 }
