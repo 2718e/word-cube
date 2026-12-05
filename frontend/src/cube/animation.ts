@@ -1,7 +1,9 @@
+import { createPuzzleCelebration } from "./puzzle-celebration";
 import * as THREE from "three";
 import { cellKey, type Slot } from "../guesses";
 export function createAnimation(options: {
   cube: THREE.Group;
+  camera: THREE.PerspectiveCamera;
   blockLines: Map<string, THREE.LineSegments>;
   glyphs: Map<string, THREE.Mesh[]>;
   reduceMotion: MediaQueryList;
@@ -15,6 +17,17 @@ export function createAnimation(options: {
   let disposed = false;
   const lifecycle = new AbortController();
   let lastTick = 0;
+  let puzzleCelebration: ReturnType<typeof createPuzzleCelebration> | undefined;
+  function stopPuzzleCelebration() {
+    puzzleCelebration?.dispose();
+    puzzleCelebration = undefined;
+  }
+  function celebratePuzzle() {
+    stopPuzzleCelebration();
+    if (reduceMotion.matches) return;
+    puzzleCelebration = createPuzzleCelebration(cube, options.camera);
+    schedule();
+  }
   const transitions: {
     start: number;
     duration: number;
@@ -105,6 +118,11 @@ export function createAnimation(options: {
     frame = 0;
     const delta = Math.min(0.05, (now - lastTick) / 1000 || 1 / 60);
     lastTick = now;
+    if (
+      puzzleCelebration &&
+      (reduceMotion.matches || !puzzleCelebration.update(now))
+    )
+      stopPuzzleCelebration();
     options.update(now, delta);
     for (const effect of [...transitions]) {
       const progress = reduceMotion.matches
@@ -118,15 +136,18 @@ export function createAnimation(options: {
     }
     for (const meshes of glyphs.values())
       for (const glyph of meshes)
-        glyph.position.y = glyph.userData.baseY as number;
+        glyph.position.copy(glyph.userData.basePosition as THREE.Vector3);
     for (const effect of [...celebrations]) {
       const age = (now - effect.start) / 1000;
       effect.slot.cells.forEach((position, i) => {
-        const bounce = Math.sin(
-          Math.min(1, Math.max(0, (age - i * 0.1) / 0.4)) * Math.PI,
-        );
+        const progress = Math.min(1, Math.max(0, (age - i * 0.1) / 0.4));
+        const bounce =
+          progress === 0 || progress === 1 ? 0 : Math.sin(progress * Math.PI);
         for (const glyph of glyphs.get(cellKey(position)) ?? [])
-          glyph.position.y += bounce * 0.12;
+          glyph.position.addScaledVector(
+            new THREE.Vector3(0, 1, 0).applyQuaternion(glyph.quaternion),
+            bounce * 0.12,
+          );
       });
       const positions = effect.particles.geometry.getAttribute("position");
       effect.velocities.forEach((velocity, i) => {
@@ -165,7 +186,12 @@ export function createAnimation(options: {
     }
 
     options.draw();
-    if (transitions.length || celebrations.length || options.needsFrame())
+    if (
+      transitions.length ||
+      celebrations.length ||
+      puzzleCelebration ||
+      options.needsFrame()
+    )
       schedule();
   }
   function schedule() {
@@ -185,6 +211,7 @@ export function createAnimation(options: {
     signal: lifecycle.signal,
   });
   function reset() {
+    stopPuzzleCelebration();
     finishTransitions();
     for (const effect of celebrations) {
       cube.remove(effect.particles);
@@ -198,6 +225,7 @@ export function createAnimation(options: {
     transition,
     finishTransitions,
     celebrate,
+    celebratePuzzle,
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);

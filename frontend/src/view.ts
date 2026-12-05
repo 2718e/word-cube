@@ -23,7 +23,7 @@ export function feedbackPosition(
   corners = false,
 ): [number, number] {
   if (corners)
-    return [34 + (index % 2) * 188, 34 + Math.floor(index / 2) * 188];
+    return [40 + (index % 2) * 170, 40 + Math.floor(index / 2) * 170];
   if (count === 1) return [128, 128];
   if (count === 2) return [64 + index * 120, 128];
   if (count === 3)

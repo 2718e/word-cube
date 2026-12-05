@@ -59,7 +59,7 @@ export function createCube(
   let guesses: Guess[] = [];
   let draft = "";
   let direction: Direction = "horizontal";
-  let showMixed = false;
+  const showMixed = true;
   let activeFrame = { face: "Front" as Face, turn: 0 };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const feedback = createFeedbackRenderer(cube, edges, blockLines);
@@ -68,6 +68,7 @@ export function createCube(
     draft ? activeFrame : guessFrame(cube.quaternion);
   const animation = createAnimation({
     cube,
+    camera,
     blockLines,
     glyphs: feedback.glyphs,
     reduceMotion,
@@ -143,14 +144,24 @@ export function createCube(
       draftRenderer.fade();
       animation.celebrate(completed);
     },
-    setMixedFeedback(enabled: boolean) {
-      showMixed = enabled;
-      animation.finishTransitions();
-      feedback.reveal(deriveFeedback(guesses, evaluator), showMixed);
-      schedule();
+    celebratePuzzle: animation.celebratePuzzle,
+    celebrateWords() {
+      const visible = new Set(
+        faceSlots(currentFrame().face, "horizontal", currentFrame().turn)
+          .concat(
+            faceSlots(currentFrame().face, "vertical", currentFrame().turn),
+          )
+          .map(evaluator.slotKey),
+      );
+      animation.celebrate(
+        evaluator
+          .completedSlots(guesses)
+          .filter((slot) => visible.has(evaluator.slotKey(slot))),
+      );
     },
     setAnimationDuration: animation.setDuration,
     resetView() {
+      animation.reset();
       cube.quaternion.identity();
       schedule();
     },

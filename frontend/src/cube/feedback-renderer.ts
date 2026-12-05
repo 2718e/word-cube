@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { faces } from "../puzzle";
-import { normals, feedbackPosition } from "../view";
+import { normals } from "../view";
+import { clueDots, letterLayout, letterStyles } from "../letter-art";
 import { faceOrientation } from "../rotation";
 import { feedbackChanged, type FeedbackModel } from "./feedback-model";
 export function createFeedbackRenderer(
@@ -65,7 +66,6 @@ export function createFeedbackRenderer(
         if (line.position.dot(normal) !== 2) continue;
         const relevantYellow = faceYellow.get(face)!.get(key) ?? [];
         if (!green && !relevantYellow.length) continue;
-        const values = green ? [correct.get(key)!] : relevantYellow;
         const canvas = document.createElement("canvas");
         canvas.width = canvas.height = 256;
         const ctx = canvas.getContext("2d")!;
@@ -79,9 +79,10 @@ export function createFeedbackRenderer(
           isGreen: boolean,
         ) {
           ctx.font = `${isGreen || size > 100 ? "bold" : "normal"} ${size}px Arial`;
-          ctx.shadowColor = isGreen ? "#57ff8b" : "#ffda57";
-          ctx.shadowBlur = isGreen ? 24 : 12;
-          ctx.fillStyle = isGreen ? "#c5ffda" : "#fff0b0";
+          const style = letterStyles[isGreen ? "green" : "yellow"];
+          ctx.shadowColor = style.glow;
+          ctx.shadowBlur = style.blur;
+          ctx.fillStyle = style.ink;
           ctx.fillText(letter, x, y);
           if (isGreen) return;
           let horizontal = false,
@@ -97,40 +98,29 @@ export function createFeedbackRenderer(
           }
           ctx.fillStyle = "#ffda57";
           for (const [dx, dy, enabled] of [
-            [size * 0.39, 0, horizontal],
-            [0, size * 0.52, vertical],
+            [size * clueDots.horizontal, 0, horizontal],
+            [0, size * clueDots.vertical, vertical],
           ] as const) {
             if (!enabled) continue;
             ctx.beginPath();
-            ctx.arc(x + dx, y + dy, Math.max(3, size * 0.045), 0, Math.PI * 2);
+            ctx.arc(
+              x + dx,
+              y + dy,
+              Math.max(3, size * clueDots.radius),
+              0,
+              Math.PI * 2,
+            );
             ctx.fill();
           }
         }
-        const mixed = green && showMixed && relevantYellow.length > 0;
         const texture = new THREE.CanvasTexture(canvas);
         function renderLetters() {
           ctx.clearRect(0, 0, 256, 256);
-          const render = (
-            letter: string,
-            i: number,
-            list: string[],
-            isGreen: boolean,
-            corners = false,
-          ) => {
-            const [x, y] = feedbackPosition(list.length, i, corners);
-            paint(
-              letter,
-              x,
-              y,
-              corners ? 60 : mixed ? 152 : list.length > 1 ? 96 : 192,
-              isGreen,
-            );
-          };
-          values.forEach((letter, i) => render(letter, i, values, green));
-          if (mixed)
-            relevantYellow.forEach((letter, i, list) =>
-              render(letter, i, list, false, true),
-            );
+          for (const glyph of letterLayout(
+            correct.get(key),
+            green && !showMixed ? [] : relevantYellow,
+          ))
+            paint(glyph.letter, glyph.x, glyph.y, glyph.size, glyph.green);
           ctx.globalAlpha = 1;
           texture.needsUpdate = true;
         }
@@ -140,7 +130,7 @@ export function createFeedbackRenderer(
           new THREE.MeshBasicMaterial({ map: texture, transparent: true }),
         );
         glyph.position.copy(line.position).addScaledVector(normal, 0.471);
-        glyph.userData.baseY = glyph.position.y;
+        glyph.userData.basePosition = glyph.position.clone();
         glyph.quaternion.copy(faceOrientation(face));
         blockFeedback.add(glyph);
         glyphs.set(key, [...(glyphs.get(key) ?? []), glyph]);
