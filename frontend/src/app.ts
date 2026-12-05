@@ -41,6 +41,8 @@ export function startApp(
     onSelectPuzzle: (id) => onSelectPuzzle?.(id),
     onAnimationDuration: (seconds) => cube?.setAnimationDuration(seconds),
     onResetView: () => cube?.resetView(),
+    onTestWords: () => cube?.celebrateWords(),
+    onTestPuzzle: () => cube?.celebratePuzzle(),
     onResetPuzzle() {
       if (!cube) return;
       cube.reset();
@@ -60,7 +62,6 @@ export function startApp(
       keyboard.setDirection(direction, draft);
       cube.setDraft(draft, direction, false);
     },
-    onMixedFeedback: (enabled) => cube?.setMixedFeedback(enabled),
     isDialogOpen: dialogs.isOpen,
   });
   function input(key: string) {
@@ -86,12 +87,18 @@ export function startApp(
       previous,
       completedSlots(guesses).filter((slot) => !before.has(slotKey(slot))),
     );
+    const complete =
+      completedSlots(guesses).length === puzzle.slots.length &&
+      before.size < puzzle.slots.length;
+    if (complete) cube.celebratePuzzle();
     keyboard.setMisses(missCount(guesses));
     input("Escape");
     keyboard.setStatus(
       saved
-        ? "Guess applied to three slots and saved."
-        : "Guess applied. Browser storage is unavailable; progress will not survive refresh.",
+        ? complete
+          ? "Puzzle complete! Every word is solved. Progress saved."
+          : "Guess applied to three slots and saved."
+        : `${complete ? "Puzzle complete! Every word is solved. " : "Guess applied. "}Browser storage is unavailable; progress will not survive refresh.`,
     );
   }
   function updateSelection(slots: Slot[]) {
@@ -103,7 +110,18 @@ export function startApp(
   try {
     cube = createCube(host, puzzle, evaluator, {
       onSelection: updateSelection,
-      onHistory: (slot) => dialogs.showHistory(slotHistory(guesses, slot)),
+      onHistory: (slot) =>
+        dialogs.showHistory(
+          slotHistory(guesses, slot),
+          slot.cells
+            .map(
+              (position) =>
+                puzzle.cells.find(
+                  (cell) => cell.position.join(",") === position.join(","),
+                )!.letter,
+            )
+            .join(""),
+        ),
       onCell(key, face) {
         const yellow = yellowFaceCells(guesses, face, 8).get(key) ?? [];
         const axes = yellowAxes(guesses);

@@ -76,7 +76,7 @@ header button {
   font-size: 12px;
 }
 
-#clear {
+#debug {
   margin-left: auto;
   color: #69caff;
   font-size: 13px;
@@ -239,8 +239,7 @@ dialog button {
   padding: 0 6px;
 }
 
-.keyboard-toolbar #direction,
-.keyboard-toolbar #mixed-feedback {
+.keyboard-toolbar #direction {
   margin: 0;
   border: 1px solid #557184;
   border-radius: 5px;
@@ -288,57 +287,6 @@ dialog button {
   color: #fff0b0;
   border-color: #ffda57;
   background: #51451b;
-}
-
-.mix-icon {
-  display: block;
-  position: relative;
-  width: 28px;
-  height: 28px;
-  margin: auto;
-}
-
-.mix-icon b {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  top: 7px;
-  left: 7px;
-  border-radius: 50%;
-  background: #57ff8b;
-}
-
-.mix-icon i {
-  display: none;
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffda57;
-}
-
-[aria-pressed="true"] .mix-icon i {
-  display: block;
-}
-
-.mix-icon i:nth-child(1) {
-  top: 1px;
-  left: 1px;
-}
-
-.mix-icon i:nth-child(2) {
-  top: 1px;
-  right: 1px;
-}
-
-.mix-icon i:nth-child(3) {
-  bottom: 1px;
-  left: 1px;
-}
-
-.mix-icon i:nth-child(4) {
-  bottom: 1px;
-  right: 1px;
 }
 
 .keyboard-toolbar button {
@@ -437,4 +385,89 @@ dialog .dialog-close {
 .letter-direction.vertical {
   left: calc(50% - 0.045em);
   top: calc(50% + 0.52em);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#help {
+  margin-left: auto;
+}
+
+#help-dialog {
+  width: 620px;
+  max-width: 94vw;
+  max-height: 88dvh;
+  padding: 24px;
+}
+
+.help-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.help-nav button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.help-sections section {
+  padding: 24px 0;
+  border-bottom: 1px solid #444;
+  scroll-margin-top: 16px;
+}
+
+.help-sections h2 {
+  font-size: 20px;
+}
+
+.help-sections p {
+  font-size: 16px;
+  color: #ddd;
+}
+
+.help-illustration {
+  padding: 24px 12px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #07100d;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.help-yellow {
+  color: #ffda57;
+}
+
+.help-green {
+  color: #57ff8b;
+}
+
+.help-blue {
+  color: #69caff;
+}
+
+.help-purple {
+  color: #cc8dff;
+}
+
+#attributions a {
+  color: #69caff;
+}
+
+#attributions pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+#attributions details {
+  margin: 12px 0;
+}
+
+#debug-dialog button {
+  margin: 5px;
 }

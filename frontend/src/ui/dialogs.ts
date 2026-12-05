@@ -1,7 +1,8 @@
+import { helpMarkup } from "./help";
 import type { slotHistory } from "../guesses";
 import { puzzles, type Puzzle } from "../puzzle";
 export function dialogMarkup(puzzle: Puzzle) {
-  return `<dialog id="help-dialog"><button class="dialog-close" aria-label="Close help">×</button><h1>How to play</h1><p>Drag to rotate the cube. Twist with two fingers to rotate it in the screen plane. Blue triangles mark the start and reading direction of each word, as defined by the puzzle.</p><p>Type to anchor a guess to the nearest face. The glowing triangles show which three rows or columns receive your guess. Switch rows and columns with the direction button. Words can read in either direction on each lane.</p><p>Green letters are correct. Yellow letters belong elsewhere in that word. Each guess costs one miss unless it completes a new word. Hazy purple dots appear behind triangles for words with past guesses. Tap a dot to see its guess history. Tap a block face to enlarge its feedback and see up to eight yellow letters. Any subsequent interaction dismisses it.</p><p>Submitted guesses are saved in this browser.</p></dialog><dialog id="settings"><button class="dialog-close" aria-label="Close menu">×</button><h1>Word cube</h1><p>${puzzle.name}</p><label for="puzzle-select">Puzzle</label><select id="puzzle-select">${[
+  return `<dialog id="help-dialog" aria-labelledby="help-title"><button class="dialog-close" aria-label="Close help">×</button>${helpMarkup()}</dialog><dialog id="settings" aria-labelledby="settings-title"><button class="dialog-close" aria-label="Close menu">×</button><h1 id="settings-title">Word cube</h1><p>${puzzle.name}</p><label for="puzzle-select">Puzzle</label><select id="puzzle-select">${[
     ["consistent", "Consistent directions"],
     ["mixed", "Mixed directions"],
   ]
@@ -17,7 +18,7 @@ export function dialogMarkup(puzzle: Puzzle) {
     )
     .join(
       "",
-    )}</select><p>Consistent: left to right, top to bottom, front to back. Mixed: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button><p id="offline-status">Offline support available after installation.</p></dialog><dialog id="history"><button class="dialog-close" aria-label="Close history">×</button><h1>Guess history</h1><div id="history-rows"></div></dialog>`;
+    )}</select><p>Consistent: left to right, top to bottom, front to back. Mixed: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button><p id="offline-status">Offline support available after installation.</p></dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
 }
 export function createDialogs(
   root: HTMLElement,
@@ -26,12 +27,70 @@ export function createDialogs(
     onAnimationDuration: (seconds: number) => void;
     onResetView: () => void;
     onResetPuzzle: () => void;
+    onTestWords: () => void;
+    onTestPuzzle: () => void;
     signal: AbortSignal;
   },
 ) {
   const settings = root.querySelector<HTMLDialogElement>("#settings")!;
   const history = root.querySelector<HTMLDialogElement>("#history")!;
   const help = root.querySelector<HTMLDialogElement>("#help-dialog")!;
+  const debug = root.querySelector<HTMLDialogElement>("#debug-dialog")!;
+  const debugButton = root.querySelector<HTMLButtonElement>("#debug")!;
+  let cheat = false;
+  const listen = (selector: string, action: () => void) =>
+    root
+      .querySelector(selector)!
+      .addEventListener("click", action, { signal: actions.signal });
+  listen("#debug", () => debug.showModal());
+  listen("#debug-mode", () => {
+    debugButton.hidden = !debugButton.hidden;
+    const enabled = !debugButton.hidden;
+    const toggle = root.querySelector("#debug-mode")!;
+    toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.textContent = enabled ? "Disable debug mode" : "Enable debug mode";
+    if (!enabled) {
+      cheat = false;
+      updateCheat();
+    }
+  });
+  function updateCheat() {
+    const button = root.querySelector("#cheat")!;
+    button.setAttribute("aria-pressed", String(cheat));
+    button.textContent = `Cheat: ${cheat ? "on" : "off"}`;
+  }
+  listen("#cheat", () => {
+    cheat = !cheat;
+    updateCheat();
+  });
+  listen("#test-words", () => {
+    debug.close();
+    actions.onTestWords();
+  });
+  listen("#test-puzzle", () => {
+    debug.close();
+    actions.onTestPuzzle();
+  });
+  root
+    .querySelectorAll<HTMLButtonElement>("[data-help-section]")
+    .forEach((button) =>
+      button.addEventListener(
+        "click",
+        () => {
+          const section = root.querySelector<HTMLElement>(
+            `#${button.dataset.helpSection}`,
+          )!;
+          section.focus({ preventScroll: true });
+          section.scrollIntoView({ block: "start" });
+        },
+        { signal: actions.signal },
+      ),
+    );
+  actions.signal.addEventListener(
+    "abort",
+    () => root.querySelectorAll("dialog").forEach((dialog) => dialog.close()),
+    { once: true },
+  );
   root
     .querySelector("#menu")!
     .addEventListener("click", () => settings.showModal(), {
@@ -93,8 +152,10 @@ export function createDialogs(
       root.querySelector("#offline-status")!.textContent = "Available offline";
     });
   return {
-    isOpen: () => settings.open || history.open || help.open,
-    showHistory(rows: ReturnType<typeof slotHistory>) {
+    isOpen: () => settings.open || history.open || help.open || debug.open,
+    showHistory(rows: ReturnType<typeof slotHistory>, answer: string) {
+      root.querySelector("#history-rows")!.previousElementSibling!.textContent =
+        cheat ? `The word is: ${answer}` : "Guess history";
       root.querySelector("#history-rows")!.innerHTML = rows.length
         ? rows
             .map(

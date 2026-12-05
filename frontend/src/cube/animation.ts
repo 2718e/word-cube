@@ -1,3 +1,4 @@
+import { createPuzzleCelebration } from "./puzzle-celebration";
 import * as THREE from "three";
 import { cellKey, type Slot } from "../guesses";
 export function createAnimation(options: {
@@ -15,6 +16,17 @@ export function createAnimation(options: {
   let disposed = false;
   const lifecycle = new AbortController();
   let lastTick = 0;
+  let puzzleCelebration: ReturnType<typeof createPuzzleCelebration> | undefined;
+  function stopPuzzleCelebration() {
+    puzzleCelebration?.dispose();
+    puzzleCelebration = undefined;
+  }
+  function celebratePuzzle() {
+    stopPuzzleCelebration();
+    if (reduceMotion.matches) return;
+    puzzleCelebration = createPuzzleCelebration(cube);
+    schedule();
+  }
   const transitions: {
     start: number;
     duration: number;
@@ -105,6 +117,11 @@ export function createAnimation(options: {
     frame = 0;
     const delta = Math.min(0.05, (now - lastTick) / 1000 || 1 / 60);
     lastTick = now;
+    if (
+      puzzleCelebration &&
+      (reduceMotion.matches || !puzzleCelebration.update(now))
+    )
+      stopPuzzleCelebration();
     options.update(now, delta);
     for (const effect of [...transitions]) {
       const progress = reduceMotion.matches
@@ -165,7 +182,12 @@ export function createAnimation(options: {
     }
 
     options.draw();
-    if (transitions.length || celebrations.length || options.needsFrame())
+    if (
+      transitions.length ||
+      celebrations.length ||
+      puzzleCelebration ||
+      options.needsFrame()
+    )
       schedule();
   }
   function schedule() {
@@ -185,6 +207,7 @@ export function createAnimation(options: {
     signal: lifecycle.signal,
   });
   function reset() {
+    stopPuzzleCelebration();
     finishTransitions();
     for (const effect of celebrations) {
       cube.remove(effect.particles);
@@ -198,6 +221,7 @@ export function createAnimation(options: {
     transition,
     finishTransitions,
     celebrate,
+    celebratePuzzle,
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);

@@ -29,7 +29,7 @@ function setup(reduced = false) {
     frames.delete(entry[0]);
     entry[1](now);
   }
-  return { animation, frames, frame, draw };
+  return { animation, frames, frame, draw, reduceMotion };
 }
 
 afterEach(() => {
@@ -77,4 +77,34 @@ it("finishes transitions immediately for reduced motion without scheduling anima
   expect(finish).toHaveBeenCalledOnce();
   expect(frames.size).toBe(0);
   animation.dispose();
+});
+
+it("runs puzzle celebrations independently of the duration slider and cleans up", () => {
+  vi.spyOn(performance, "now").mockReturnValue(0);
+  const { animation, frames, frame } = setup();
+  animation.setDuration(0.2);
+  animation.celebratePuzzle();
+  frame(500);
+  expect(frames.size).toBe(1);
+  frame(5000);
+  expect(frames.size).toBe(1);
+  frame(7000);
+  expect(frames.size).toBe(0);
+  animation.celebratePuzzle();
+  animation.dispose();
+  expect(frames.size).toBe(0);
+});
+
+it("skips puzzle motion for reduced motion and cancels it when the preference changes", () => {
+  const reduced = setup(true);
+  reduced.animation.celebratePuzzle();
+  expect(reduced.frames.size).toBe(0);
+  reduced.animation.dispose();
+  const active = setup();
+  active.animation.celebratePuzzle();
+  Object.assign(active.reduceMotion, { matches: true });
+  active.reduceMotion.dispatchEvent(new Event("change"));
+  active.frame(100);
+  expect(active.frames.size).toBe(0);
+  active.animation.dispose();
 });

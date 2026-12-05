@@ -71,3 +71,24 @@ functions or deeply nested parsing/rendering code. They are not enabled here:
 thresholds should be calibrated against examples we actually want to change, and
 line-count limits can reward mechanical splitting. Prefer named concepts and early
 returns where they clarify intent; use human review to assess coherent ownership.
+
+## Alpha help and debug controls
+
+`ui/help.ts` builds illustrated, manually scrollable help sections and topic/next
+navigation. `ui/attributions.ts` is independently reusable and bundles the actual
+repository license notices and an adapted-vocabulary download. The vocabulary
+comes from pinned Wordnik words scored with wordfreq, then human curation; see
+`docs/word-list/pipeline.md`, `src/word_review.py` and `src/curate_words.py`.
+The attribution includes the historical Wordle list notice and Three.js license.
+
+Dialogs own the session-only debug and cheat toggles. The app supplies the answer
+for a selected history slot, and cube callbacks run debug animation previews.
+Disabling debug also disables cheats. Debug state is not persisted.
+
+The app detects the transition from incomplete to all slots complete, so loading
+saved solved progress does not replay the celebration. Cube animation owns a
+fixed five-second, two-turn spin and background fireworks with a fading tail;
+`cube/puzzle-celebration.ts` owns their GPU resources and restores orientation on
+cleanup. The duration slider does not affect it. Reduced-motion users receive
+the completion announcement without motion. Reset, disposal and preference
+changes release active effects. Yellow clues around green letters are always on.
