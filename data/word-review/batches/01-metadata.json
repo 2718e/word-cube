@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "method": "Independent subjective semantic judgments using the supplied familiarity rubric, in consecutive groups of 100. The first three chunks preserve pre-existing aligned probability tokens; subsequent chunks contain explicit word and probability rows.",
+  "input_file": "data/word-review/batches/01.txt",
+  "input_sha256": "bce75953ad34fc813bc5cdff282b3535a25c67f4f54ea36a3e9fafe10f2cad93",
+  "input_count": 1000,
+  "output_file": "data/word-review/batches/01.csv",
+  "output_sha256": "ce74dcd37a497a9ae1a7a5381cbdbb8d4bbb0e68656cb42674740f96f3c2f7c7",
+  "output_count": 1000,
+  "completed_chunk_count": 10,
+  "judged_word_count": 1000,
+  "chunks": [
+    {
+      "file": "data/word-review/batches/01-chunks/01.txt",
+      "count": 100,
+      "sha256": "5ff28601dd679fe66925fbdfc9e8c490da0c1d00a7e6361e605d5fbd1090d05f"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/02.txt",
+      "count": 100,
+      "sha256": "066c8a2e2cd1a217cf5c22ee4b14f3b1d59f69cde744aa7abc2b66e653a2e3a5"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/03.txt",
+      "count": 100,
+      "sha256": "7a83a914bca90e7fac0d7cf12b28ab01d1fe7b95fd27ab1058bf3a96dc4df96e"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/04.txt",
+      "count": 100,
+      "sha256": "a3dc2a050cf7aaac7336c22f3edc24782c57fc40cbd4f491b0940fdd4ca68552"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/05.txt",
+      "count": 100,
+      "sha256": "941cc9121f5cf5c4e2010cbfdc5521cbeb88ad4d919dffa05483f780e1f19182"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/06.txt",
+      "count": 100,
+      "sha256": "fc6b6d86d0ce2fc717cf215787ba05ed8eed26ac3241b28f99b984bad59a86e7"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/07.txt",
+      "count": 100,
+      "sha256": "0b603e9b59c1186d567569171f841497971ccf570e95532c181f519affa4c927"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/08.txt",
+      "count": 100,
+      "sha256": "450e6a2f8cc626762e1ad1909b8dc351a0dcfbfe5c751c56a595ba7a0f859a12"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/09.txt",
+      "count": 100,
+      "sha256": "239e683d9aace6be03bb19451e8e0902579a0feea40b04c1fe12eb56026a2a43"
+    },
+    {
+      "file": "data/word-review/batches/01-chunks/10.txt",
+      "count": 100,
+      "sha256": "86f32b65538b486d0d546a70d48bdb0bf9f3d9c8abb684e4b72651402b710ecb"
+    }
+  ],
+  "limitations": "Subjective, uncalibrated model estimates; probabilities are coarsened to two or three decimal places, with common rounded values."
+}

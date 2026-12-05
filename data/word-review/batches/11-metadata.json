@@ -1,0 +1,21 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "input": "data/word-review/batches/11.txt",
+  "output": "data/word-review/batches/11.csv",
+  "input_sha256": "b80185a650024305a80613ff24d793646da2fafc4c147606cebcd1d2cc6aa0f8",
+  "output_sha256": "d745938f7c8a5e2e234136c0081084ad5739ef096cbccfaa385e0d533a7df5ad",
+  "count": 1000,
+  "method": "Independent semantic lexical-recognition judgments under docs/word-list/llm-instructions.md, written as explicit word/probability rows in ten successive chunks of 100.",
+  "limitations": [
+    "Subjective, uncalibrated estimates rather than survey measurements.",
+    "Coarse repeated probability levels reflect uncertain judgments; regional and educational variation is approximated.",
+    "Rare and specialist senses are particularly uncertain."
+  ],
+  "validation": {
+    "exact_order_and_coverage": true,
+    "unique": true,
+    "probabilities_in_range": true,
+    "p_1sd_at_least_p_avg": true
+  }
+}

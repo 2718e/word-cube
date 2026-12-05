@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "input": "data/word-review/batches/09.txt",
+  "output": "data/word-review/batches/09.csv",
+  "input_sha256": "f838f0e4974cedd950be590e9bf4bf735e119174c328313c74a540e89788cebb",
+  "output_sha256": "cc17283e2f5a8702578d2373155cdd0447315d5c014b63be4c9613d54b2aed24",
+  "input_count": 1000,
+  "output_count": 1000,
+  "method": "Independently judged each word in input order against the semantic lexical-recognition rubric; wrote explicit word and two probability values in ten successive chunks of 100, then assembled and validated the CSV.",
+  "limitations": "Subjective model estimates, not calibrated survey measurements. Coarse probability levels and repeated values express uncertainty rather than measured precision. Regional, educational and specialist variation is approximated; obscure and dialect terms are particularly uncertain."
+}

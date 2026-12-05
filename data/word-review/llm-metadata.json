@@ -1,0 +1,96 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "instructions": "docs/word-list/llm-instructions.md",
+  "instructions_sha256": "b9ecb1ec8a176818d9f138f39715e55f436196b5d315a3190e7cfdb0ff85944e",
+  "input_sha256": "bf4960aee8c63b7cf53b7878f3aa0cb9a89172cf9e9abbef690ffeb0d06b8325",
+  "output_sha256": "afd7d8b6626ba537c0f4524dd298363d35902209624638a9936c021ed2eba615",
+  "count": 11846,
+  "batches": [
+    {
+      "input": "data/word-review/batches/01.txt",
+      "input_sha256": "bce75953ad34fc813bc5cdff282b3535a25c67f4f54ea36a3e9fafe10f2cad93",
+      "output": "data/word-review/batches/01.csv",
+      "output_sha256": "ce74dcd37a497a9ae1a7a5381cbdbb8d4bbb0e68656cb42674740f96f3c2f7c7",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/02.txt",
+      "input_sha256": "41af11cd7c3907cdf2556c5a2b5aeb22b602ec06c27cb9efabd041cd2b75707a",
+      "output": "data/word-review/batches/02.csv",
+      "output_sha256": "bf10b0489b0275514470df33f0cfaaed50738d723847a9544a09227929fc9d2f",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/03.txt",
+      "input_sha256": "f2108dfd3dd050248d6e9fcf2f6c2948633412d5f50a17c251015c767a1f7bf8",
+      "output": "data/word-review/batches/03.csv",
+      "output_sha256": "e58573e585c0619f9c34b1823ff13dc8217ceeefe3002b79f2cf1234954dc763",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/04.txt",
+      "input_sha256": "96cbc017fe21f2923ed499c2bb1920b3507f2205de0566624aa0398782dde081",
+      "output": "data/word-review/batches/04.csv",
+      "output_sha256": "aa9568711b37f43907462e241b53d001545c1d0b92cc4bbf1bfa03e3c75adc01",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/05.txt",
+      "input_sha256": "03d68258a9e5487d6318f6808dfca1b87757537ea15fc8c1740a213864deb880",
+      "output": "data/word-review/batches/05.csv",
+      "output_sha256": "36482f024508417fff14da700bed2c47f0c2aaa5b5846ce776b2165165fde848",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/06.txt",
+      "input_sha256": "b6e5b552a6cef184577de0d3dbea642ee8233dc61f08fe26b3526c84f0d46023",
+      "output": "data/word-review/batches/06.csv",
+      "output_sha256": "656a51792ab050d98f16161e5eb0804a28e80a9665aeb639e505ea417805b8fe",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/07.txt",
+      "input_sha256": "1afe6cfbec89d42cf7162676f086b034aacde0ef19e9144c8c3ee65d7a61e500",
+      "output": "data/word-review/batches/07.csv",
+      "output_sha256": "21ab15da5cf059cd5f30e3d3f6b1d6681f3a268e6d2ed0497785b3176c4bfd27",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/08.txt",
+      "input_sha256": "54643bee26c01a270b5c1695a9ab20ccb58f85496f5972859dfad7924c719bff",
+      "output": "data/word-review/batches/08.csv",
+      "output_sha256": "dd96c4a39e8544c3ae2275fee03d1ca23247ef7f0259dd95cd2063c898f934f2",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/09.txt",
+      "input_sha256": "f838f0e4974cedd950be590e9bf4bf735e119174c328313c74a540e89788cebb",
+      "output": "data/word-review/batches/09.csv",
+      "output_sha256": "cc17283e2f5a8702578d2373155cdd0447315d5c014b63be4c9613d54b2aed24",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/10.txt",
+      "input_sha256": "c87af620e9d7f8bfeab6907345bd336400a964b4988fc89f3cbd106827d97d05",
+      "output": "data/word-review/batches/10.csv",
+      "output_sha256": "0a78b3845042e895bc6c3f25a45d968cb18529cca9c8761388f0d74957429d46",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/11.txt",
+      "input_sha256": "b80185a650024305a80613ff24d793646da2fafc4c147606cebcd1d2cc6aa0f8",
+      "output": "data/word-review/batches/11.csv",
+      "output_sha256": "d745938f7c8a5e2e234136c0081084ad5739ef096cbccfaa385e0d533a7df5ad",
+      "count": 1000
+    },
+    {
+      "input": "data/word-review/batches/12.txt",
+      "input_sha256": "32cb0f7af6beb5d6cdbda44845e769a2826c802b1852b3f13dcf41e17c65bd72",
+      "output": "data/word-review/batches/12.csv",
+      "output_sha256": "606b8720b082f8757b0d05692941498486af877be7cf03dc0142e0d5c580de89",
+      "count": 846
+    }
+  ],
+  "limitations": "Subjective model estimates, not survey-calibrated; see individual batch metadata for scales and limitations."
+}

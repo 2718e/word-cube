@@ -1,0 +1,13 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "method": "Individually judged lexical familiarity from model language understanding under the supplied rubric, in 10 consecutive chunks of 100 words. Each word was assigned one of ten paired probability levels representing judgments for the two reader populations; no external frequency sources were consulted.",
+  "input": "data/word-review/batches/02.txt",
+  "output": "data/word-review/batches/02.csv",
+  "input_sha256": "41af11cd7c3907cdf2556c5a2b5aeb22b602ec06c27cb9efabd041cd2b75707a",
+  "output_sha256": "bf10b0489b0275514470df33f0cfaaed50738d723847a9544a09227929fc9d2f",
+  "input_count": 1000,
+  "output_count": 1000,
+  "chunk_size": 100,
+  "limitations": "Subjective, uncalibrated model estimates rather than survey measurements. Ten discrete paired levels limit precision and impose a fixed relationship between the two estimates; regional, educational, and sense-specific variation is approximated."
+}
