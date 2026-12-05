@@ -13,7 +13,11 @@ import { mountLayout } from "./ui/layout";
 import { createKeyboard } from "./ui/keyboard";
 import { createDialogs } from "./ui/dialogs";
 import { showExpandedTile } from "./ui/expanded-tile";
-export function startApp(root: HTMLElement, puzzle: Puzzle) {
+export function startApp(
+  root: HTMLElement,
+  puzzle: Puzzle,
+  onSelectPuzzle?: (id: string) => void,
+) {
   const evaluator = createPuzzleEvaluator(puzzle);
   const {
     completedSlots,
@@ -34,6 +38,7 @@ export function startApp(root: HTMLElement, puzzle: Puzzle) {
   let keyboardState = "";
   const dialogs = createDialogs(root, {
     signal: lifecycle.signal,
+    onSelectPuzzle: (id) => onSelectPuzzle?.(id),
     onAnimationDuration: (seconds) => cube?.setAnimationDuration(seconds),
     onResetView: () => cube?.resetView(),
     onResetPuzzle() {

@@ -20,7 +20,11 @@ function tailscaleHosts(): string[] {
 }
 
 export default defineConfig(({ command }) => ({
-  server: { allowedHosts: command === "serve" ? tailscaleHosts() : [] },
+  server: {
+    allowedHosts: command === "serve" ? tailscaleHosts() : [],
+    // Mounted VM filesystems can miss native watch events, leaving modules stale.
+    watch: { usePolling: true, interval: 300 },
+  },
 
   plugins: [
     VitePWA({

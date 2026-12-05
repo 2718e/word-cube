@@ -1,6 +1,9 @@
 import { expect, it } from "vitest";
-import { faces, puzzle } from "./puzzle";
-import {
+import { faces, type Puzzle } from "./puzzle";
+import legacy from "./fixtures/legacy-puzzle.json";
+const puzzle: Puzzle = { ...legacy[0], category: "consistent", seed: 0 };
+import { createPuzzleEvaluator, slotKey, cellKey } from "./guesses";
+const {
   feedback,
   yellowCells,
   yellowFaceCells,
@@ -8,12 +11,10 @@ import {
   excludedLetters,
   missCount,
   completedSlots,
-  slotKey,
   slotHistory,
-  cellKey,
   correctCells,
   faceSlots,
-} from "./guesses";
+} = createPuzzleEvaluator(puzzle);
 
 it("maps all six faces to three complete ordered rows", () => {
   const solution = new Map(

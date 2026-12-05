@@ -111,3 +111,15 @@ Run `UV_PROJECT_ENVIRONMENT=.venv-agent-container uv run python src/generate.py 
 The preparation script also creates `data/words-wordnik-familiar.txt` using English Zipf scores from wordfreq 3.1.1 (data licensed CC BY-SA 4.0; [source and attribution](https://github.com/rspeer/wordfreq)). The default `--drop-percent 50` retains all ties at the cutoff, yielding 5,940 words at a score of at least 1.82. The percentage is configurable; frequency is an imperfect proxy for familiarity and the cutoff still includes obscure words. The filtered list is derived from CC BY-SA data; review its terms before distribution.
 
 With the filtered list and seeded candidate order, hollow-punched distinct Composer searches produced UNKNOWN after 60 seconds for seed 0 and a fill in 0.76 seconds for seed 1. See [seed 0](hollow-punched-wordnik-familiar-solution.txt) and [seed 1](hollow-punched-wordnik-familiar-seed1.txt). The latter still includes less familiar words such as `taluk` and `creel`. These individual runs illustrate sensitivity to candidate order, not a performance benchmark. Wordfreq's attribution notice is included in `data/NOTICE.wordfreq`.
+
+## Frontend puzzle catalog
+
+Run `UV_PROJECT_ENVIRONMENT=.venv-agent-container uv run python -m src.build_puzzles`
+to generate three consistent-direction and three mixed-direction hollow-punched
+puzzles from `curated_wordlist.md` with Crossword Composer. The mixed search
+includes reversed vocabulary candidates so the solver can choose each lane's
+orientation. Exported slots are ordered in the answer's reading direction;
+duplicate decoded answers and duplicate fills are rejected. Consistent slots run
+along positive x, y and z. Each entry records its seed; output is replaced only
+when all six fills have been found. The catalog validation test checks vocabulary,
+unique answers, coverage and directions.
