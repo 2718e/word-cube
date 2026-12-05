@@ -5,6 +5,6 @@ export function mountLayout(root: HTMLElement, puzzle: Puzzle) {
   root.innerHTML = `
 <header><button id="menu" aria-label="Open menu" aria-haspopup="dialog">☰</button><span class="brand">word<span>cube</span></span><button id="clear" disabled>Clear</button><button id="help" aria-label="Help" aria-haspopup="dialog"><span class="help-icon">?</span></button></header>
 <main><section class="stage" aria-label="Puzzle cube"><div id="cube" aria-label="Drag to rotate the hollow cube"></div></section>
-${keyboardMarkup}</main>${dialogMarkup(puzzle.name)}`;
+${keyboardMarkup}</main>${dialogMarkup(puzzle)}`;
   return root.querySelector<HTMLDivElement>("#cube")!;
 }

@@ -26,8 +26,10 @@ of the cube coordinator.
 The app creates one evaluator instance and passes it to cube collaborators. Existing
 named guess-helper exports retain the default-puzzle API for compatibility.
 `startApp` returns a disposer for listeners, rendering work and scene resources;
-Vite hot replacement uses it. Puzzle selection itself is deferred. Plain
-TypeScript remains sufficient for the current controls and a future selector.
+Vite hot replacement uses it. `main.ts` owns puzzle selection and remembers the
+selected ID. The burger menu groups the catalog by direction category. Selecting a
+puzzle disposes the current app and mounts a new evaluator, scene and independently
+stored guess history. Plain TypeScript remains sufficient for these controls.
 
 The evaluation algorithms are shared across puzzles, but feedback needs solution
 letters and slot mapping needs ordered puzzle slots. Binding that input once

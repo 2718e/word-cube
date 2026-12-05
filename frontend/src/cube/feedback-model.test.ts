@@ -1,6 +1,9 @@
 import { expect, it } from "vitest";
-import { createPuzzleEvaluator, faceSlots } from "../guesses";
-import { puzzle } from "../puzzle";
+import { createPuzzleEvaluator } from "../guesses";
+import type { Puzzle } from "../puzzle";
+import legacy from "../fixtures/legacy-puzzle.json";
+const puzzle: Puzzle = { ...legacy[0], category: "consistent", seed: 0 };
+const { faceSlots } = createPuzzleEvaluator(puzzle);
 import { deriveFeedback as derive, feedbackChanged } from "./feedback-model";
 
 const deriveFeedback = (guesses: Parameters<typeof derive>[0]) =>
