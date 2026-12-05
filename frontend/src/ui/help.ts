@@ -1,33 +1,43 @@
 import { attributionsMarkup } from "./attributions";
+import {
+  crossingIllustration,
+  tileIllustration,
+  wordIllustration,
+  inspectIllustration,
+} from "./help-illustrations";
 const topics = [
   [
     "Enter a guess",
-    "⌨ → ▷ C R A N E",
-    "Type a five-letter word using your keyboard or the keys below the cube. The nearest face is selected when you start typing. Enter submits it to all three glowing lanes. Use ⌫ to delete letters; ↔ / ↕ switches rows and columns.",
+    wordIllustration("CRANE", true),
+    "Tap a five-letter word using the keys below the cube. The nearest face is selected when you start. Enter submits it to all three glowing lanes. Use ⌫ to delete letters; ↔ / ↕ switches rows and columns.",
   ],
   [
     "Yellow clues and dots",
-    "<span class='help-yellow'>A • &nbsp; E<br> &nbsp; •</span>",
-    "A yellow letter belongs elsewhere in that word. A dot beside it means a horizontal word; a dot below means a vertical word. Both dots mean both directions. Up to four recent yellow letters appear on a block, including around a green letter.",
+    tileIllustration("A", ["C", "P", "N"], {
+      C: { horizontal: true },
+      P: { vertical: true },
+      N: { horizontal: true, vertical: true },
+    }),
+    "A yellow letter belongs elsewhere in a word through that square. A side dot means the horizontal word; a bottom dot means the vertical word. Both dots mean both words. Every guess checks all crossing words, regardless of its direction. No dot in a direction means that letter is not elsewhere in that word. Up to four recent yellow letters appear on a block, including around a green letter.",
   ],
   [
     "Reading direction",
-    "<span class='help-blue'>▷ C R A N E ◁</span>",
-    "Blue triangles mark each word’s start and reading direction. Glowing triangles mark the three lanes receiving your guess. Follow each triangle: in mixed puzzles, different words may read in opposite directions.",
+    `<span class="help-blue">▷</span>${wordIllustration("CRANE", true)}<span class="help-blue">◁</span>`,
+    "Blue triangles mark each word’s start and reading direction. Glowing triangles mark the three lanes receiving your guess. Follow each triangle: in Twists puzzles, different words may read in opposite directions.",
   ],
   [
     "Green letters",
-    "<span class='help-green'>C R A N E</span>",
+    wordIllustration("CRANE"),
     "Green letters are in the correct cube positions. Shared blocks help solve crossing words. A word is complete when all five positions are green, even if several guesses revealed them.",
   ],
   [
     "Rotate the cube",
     "☝ ↔ ↕ &nbsp; ✌ ⟳",
-    "Drag with one finger or your mouse to turn the cube. Twist two fingers to rotate it in the screen plane. Open ☰ and choose Reset view to look straight at the front.",
+    "Drag with one finger to turn the cube. Twist two fingers to rotate it in the screen plane. Open ☰ and choose Reset view to look straight at the front.",
   ],
   [
     "Inspect clues",
-    "<span class='help-purple'>●</span> → Guess history &nbsp; ▣ → A",
+    inspectIllustration(),
     "Tap a hazy purple dot behind a triangle to read that word’s past guesses. Tap a block face to enlarge it and see up to eight yellow letters. Your next interaction dismisses the enlarged block.",
   ],
   [
@@ -38,9 +48,9 @@ const topics = [
   [
     "Choose a puzzle",
     "☰ → Puzzle ▾",
-    "Open ☰ to choose a puzzle. Consistent puzzles read left to right, top to bottom, and front to back. Mixed puzzles vary each word’s direction. Each puzzle keeps its own saved progress. Reset puzzle clears progress for the current puzzle.",
+    "Open ☰ to choose a puzzle. Steady puzzles read left to right, top to bottom, and front to back. Twists puzzles vary each word’s direction. Each puzzle keeps its own saved progress. Reset puzzle clears progress for the current puzzle.",
   ],
 ];
 export function helpMarkup() {
-  return `<h1 id="help-title">How to play</h1><nav class='help-nav' aria-label="Help topics">${topics.map(([title], i) => `<button data-help-section="help-topic-${i}">${i + 1}. ${title}</button>`).join("")}<button data-help-section="attributions">9. Attributions</button></nav><div class='help-sections'>${topics.map(([title, illustration, text], i) => `<section id="help-topic-${i}" tabindex="-1"><h2>${i + 1}. ${title}</h2><div class='help-illustration' aria-hidden="true">${illustration}</div><p>${text}</p><button data-help-section="${i === topics.length - 1 ? "attributions" : `help-topic-${i + 1}`}">Next: ${i === topics.length - 1 ? "Attributions" : topics[i + 1][0]} ↓</button></section>`).join("")}${attributionsMarkup()}</div>`;
+  return `<div class="help-header"><h1 id="help-title">How to play</h1><button class="dialog-close" aria-label="Close help">×</button></div><div class="help-scroll"><nav class="help-nav" aria-label="Help topics">${topics.map(([title], i) => `<button data-help-section="help-topic-${i}">${i + 1}. ${title}</button>`).join("")}<button data-help-section="attributions">9. Attributions</button></nav><div class="help-sections">${topics.map(([title, illustration, text], i) => `<section id="help-topic-${i}" tabindex="-1"><h2>${i + 1}. ${title}</h2><div class="help-illustration" aria-hidden="true">${illustration}</div><p>${text}</p>${i === 1 ? crossingIllustration() : ""}</section>`).join("")}${attributionsMarkup()}</div></div><footer class="help-pagination"><button id="help-previous" aria-label="Previous help section" disabled>←</button><span id="help-position" aria-live="polite">Contents</span><button id="help-next" aria-label="Next help section">→</button></footer>`;
 }

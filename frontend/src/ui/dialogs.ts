@@ -2,9 +2,9 @@ import { helpMarkup } from "./help";
 import type { slotHistory } from "../guesses";
 import { puzzles, type Puzzle } from "../puzzle";
 export function dialogMarkup(puzzle: Puzzle) {
-  return `<dialog id="help-dialog" aria-labelledby="help-title"><button class="dialog-close" aria-label="Close help">×</button>${helpMarkup()}</dialog><dialog id="settings" aria-labelledby="settings-title"><button class="dialog-close" aria-label="Close menu">×</button><h1 id="settings-title">Word cube</h1><p>${puzzle.name}</p><label for="puzzle-select">Puzzle</label><select id="puzzle-select">${[
-    ["consistent", "Consistent directions"],
-    ["mixed", "Mixed directions"],
+  return `<dialog id="help-dialog" aria-labelledby="help-title">${helpMarkup()}</dialog><dialog id="settings" aria-labelledby="settings-title"><button class="dialog-close" aria-label="Close menu">×</button><h1 id="settings-title">Word cube</h1><p>${puzzle.name}</p><label for="puzzle-select">Puzzle</label><select id="puzzle-select">${[
+    ["consistent", "Steady"],
+    ["mixed", "Twists"],
   ]
     .map(
       ([category, label]) =>
@@ -18,7 +18,7 @@ export function dialogMarkup(puzzle: Puzzle) {
     )
     .join(
       "",
-    )}</select><p>Consistent: left to right, top to bottom, front to back. Mixed: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button><p id="offline-status">Offline support available after installation.</p></dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
+    )}</select><p>Steady: left to right, top to bottom, front to back. Twists: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button></dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
 }
 export function createDialogs(
   root: HTMLElement,
@@ -71,17 +71,54 @@ export function createDialogs(
     debug.close();
     actions.onTestPuzzle();
   });
+  const helpScroll = help.querySelector<HTMLElement>(".help-scroll")!;
+  const sections = [
+    ...help.querySelectorAll<HTMLElement>(".help-sections > section"),
+  ];
+  const previousHelp = help.querySelector<HTMLButtonElement>("#help-previous")!;
+  const nextHelp = help.querySelector<HTMLButtonElement>("#help-next")!;
+  let helpIndex = -1;
+  function updateHelpNavigation() {
+    previousHelp.disabled = helpIndex <= 0;
+    nextHelp.disabled = helpIndex === sections.length - 1;
+    help.querySelector("#help-position")!.textContent =
+      helpIndex < 0
+        ? "Contents"
+        : `${helpIndex + 1} / ${sections.length} · ${sections[helpIndex].querySelector("h2")!.textContent!.replace(/^\d+\. /, "")}`;
+  }
+  function goToHelpSection(index: number) {
+    helpIndex = Math.max(0, Math.min(sections.length - 1, index));
+    const section = sections[helpIndex];
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+    updateHelpNavigation();
+  }
+  listen("#help-previous", () => goToHelpSection(helpIndex - 1));
+  listen("#help-next", () => goToHelpSection(helpIndex + 1));
+  helpScroll.addEventListener(
+    "scroll",
+    () => {
+      const top = helpScroll.getBoundingClientRect().top + 48;
+      helpIndex = sections.reduce(
+        (current, section, index) =>
+          section.getBoundingClientRect().top <= top ? index : current,
+        -1,
+      );
+      updateHelpNavigation();
+    },
+    { signal: actions.signal },
+  );
   root
     .querySelectorAll<HTMLButtonElement>("[data-help-section]")
     .forEach((button) =>
       button.addEventListener(
         "click",
         () => {
-          const section = root.querySelector<HTMLElement>(
-            `#${button.dataset.helpSection}`,
-          )!;
-          section.focus({ preventScroll: true });
-          section.scrollIntoView({ block: "start" });
+          goToHelpSection(
+            sections.findIndex(
+              (section) => section.id === button.dataset.helpSection,
+            ),
+          );
         },
         { signal: actions.signal },
       ),
@@ -146,11 +183,6 @@ export function createDialogs(
     },
     { signal: actions.signal },
   );
-  if ("serviceWorker" in navigator)
-    void navigator.serviceWorker.ready.then(() => {
-      if (actions.signal.aborted) return;
-      root.querySelector("#offline-status")!.textContent = "Available offline";
-    });
   return {
     isOpen: () => settings.open || history.open || help.open || debug.open,
     showHistory(rows: ReturnType<typeof slotHistory>, answer: string) {

@@ -92,58 +92,73 @@ export function createPuzzleEvaluator(puzzle: Puzzle) {
     });
     return result;
   }
-  function yellowCells(guesses: Guess[], limit = 4): Map<string, string[]> {
-    const result = new Map<string, string[]>();
-    for (const guess of guesses)
-      for (const slot of guess.slots) {
-        feedback(guess.word, slot).forEach((status, i) => {
-          if (status !== "present") return;
-          const key = cellKey(slot.cells[i]);
-          const letters = (result.get(key) ?? []).filter(
-            (letter) => letter !== guess.word[i],
-          );
-          result.set(key, [...letters, guess.word[i]].slice(-limit));
-        });
+  // A clue describes membership in every word crossing this cell, independent
+  // of the direction in which the letter was submitted. Precompute the axes
+  // for each misplaced letter; history feedback still grades the submitted word.
+  const crossingAxes = new Map<string, Map<string, Set<number>>>();
+  for (const slot of puzzle.slots) {
+    const axis = slot.cells[0].findIndex(
+      (value, i) => value !== slot.cells[4][i],
+    );
+    if (axis < 0) continue;
+    const letters = new Set(
+      slot.cells.map((position) => solution.get(cellKey(position))!),
+    );
+    for (const position of slot.cells) {
+      const key = cellKey(position);
+      const byLetter = crossingAxes.get(key) ?? new Map<string, Set<number>>();
+      for (const letter of letters) {
+        if (solution.get(key) === letter) continue;
+        const axes = byLetter.get(letter) ?? new Set<number>();
+        axes.add(axis);
+        byLetter.set(letter, axes);
       }
+      crossingAxes.set(key, byLetter);
+    }
+  }
+  function forEachClue(
+    guesses: Guess[],
+    visit: (key: string, letter: string, axes: Set<number>) => void,
+  ) {
+    for (const guess of guesses)
+      for (const slot of guess.slots)
+        slot.cells.forEach((position, i) => {
+          const key = cellKey(position),
+            letter = guess.word[i];
+          const axes = crossingAxes.get(key)?.get(letter);
+          if (axes?.size) visit(key, letter, axes);
+        });
+  }
+  function collectYellow(guesses: Guess[], limit: number, face?: Face) {
+    const result = new Map<string, string[]>();
+    forEachClue(guesses, (key, letter, axes) => {
+      // Filter before limiting history, so clues on another plane cannot evict
+      // visible letters. The source guess need not lie in this face's plane.
+      if (face && ![...axes].some((axis) => normals[face][axis] === 0)) return;
+      const letters = (result.get(key) ?? []).filter(
+        (existing) => existing !== letter,
+      );
+      result.set(key, [...letters, letter].slice(-limit));
+    });
     return result;
   }
-  // Only guesses whose word lies in this face's plane can contribute yellow letters.
-  // Filter before applying the four-letter limit, so other faces cannot evict them.
+  function yellowCells(guesses: Guess[], limit = 4): Map<string, string[]> {
+    return collectYellow(guesses, limit);
+  }
   function yellowFaceCells(
     guesses: Guess[],
     face: Face,
     limit = 4,
   ): Map<string, string[]> {
-    return yellowCells(
-      guesses.map((guess) => ({
-        ...guess,
-        slots: guess.slots.filter((slot) => {
-          const axis = slot.cells[0].findIndex(
-            (value, i) => value !== slot.cells[4][i],
-          );
-          return axis >= 0 && normals[face][axis] === 0;
-        }),
-      })),
-      limit,
-    );
+    return collectYellow(guesses, limit, face);
   }
 
-  // Keep physical axes so direction dots remain meaningful on shared cube faces.
+  // Physical axes let the same clue have the right dots on every exposed face.
   function yellowAxes(guesses: Guess[]): Map<string, Set<number>> {
     const result = new Map<string, Set<number>>();
-    for (const guess of guesses)
-      for (const slot of guess.slots) {
-        const axis = slot.cells[0].findIndex(
-          (value, i) => value !== slot.cells[4][i],
-        );
-        feedback(guess.word, slot).forEach((status, i) => {
-          if (status !== "present") return;
-          const key = `${cellKey(slot.cells[i])}:${guess.word[i]}`;
-          const axes = result.get(key) ?? new Set<number>();
-          axes.add(axis);
-          result.set(key, axes);
-        });
-      }
+    forEachClue(guesses, (key, letter, axes) =>
+      result.set(`${key}:${letter}`, new Set(axes)),
+    );
     return result;
   }
   const slotKey = (slot: Slot) => slot.cells.map(cellKey).sort().join(";");

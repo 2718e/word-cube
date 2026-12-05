@@ -74,8 +74,11 @@ returns where they clarify intent; use human review to assess coherent ownership
 
 ## Alpha help and debug controls
 
-`ui/help.ts` builds illustrated, manually scrollable help sections and topic/next
-navigation. `ui/attributions.ts` is independently reusable and bundles the actual
+`ui/help.ts` builds manually scrollable help sections with a fixed close header
+and previous/next footer. `ui/help-illustrations.ts` renders SVG examples using
+the same letter palette, sizing, layout and dot proportions as the cube's canvas
+textures, from `letter-art.ts`. The diagrams need no additional WebGL context.
+`ui/attributions.ts` is independently reusable and bundles the actual
 repository license notices and an adapted-vocabulary download. The vocabulary
 comes from pinned Wordnik words scored with wordfreq, then human curation; see
 `docs/word-list/pipeline.md`, `src/word_review.py` and `src/curate_words.py`.
@@ -92,3 +95,16 @@ fixed five-second, two-turn spin and background fireworks with a fading tail;
 cleanup. The duration slider does not affect it. Reduced-motion users receive
 the completion announcement without motion. Reset, disposal and preference
 changes release active effects. Yellow clues around green letters are always on.
+Draft glyphs retain each face's solved-letter orientation even when input lanes
+turn toward the screen. Word bounces follow each glyph's local up direction.
+Puzzle fireworks use the camera plane and viewport proportions, with culling
+disabled for their changing particle positions.
+
+Yellow board clues check every puzzle word through the guessed cell, including
+words perpendicular to the submitted guess. Dots indicate which physical axes
+contain that misplaced letter, rather than which directions have been guessed.
+Each face filters to axes lying in its plane before limiting recent letters.
+Board clues describe letter membership; guess history retains duplicate-aware
+feedback for the submitted word. Existing saved guesses are re-evaluated with
+these rules when loaded. The CRANE/PLANT help example uses a shared small puzzle
+fixture and the gameplay evaluator for its TONAL/LANDS result grid and dots.

@@ -9,15 +9,15 @@ import { deriveFeedback as derive, feedbackChanged } from "./feedback-model";
 const deriveFeedback = (guesses: Parameters<typeof derive>[0]) =>
   derive(guesses, createPuzzleEvaluator(puzzle));
 
-it("keeps shared-cell feedback distinct from feedback visible on each face", () => {
+it("shows every applicable crossing axis on shared faces", () => {
   const model = deriveFeedback([
     { word: "AWNSD", slots: [faceSlots("Front")[0]] },
   ]);
   expect(model.yellow.get("0,0,0")).toEqual(["A"]);
   expect(model.faceYellow.get("Front")!.get("0,0,0")).toEqual(["A"]);
   expect(model.faceYellow.get("Top")!.get("0,0,0")).toEqual(["A"]);
-  expect(model.faceYellow.get("Left")!.has("0,0,0")).toBe(false);
-  expect(model.axes.get("0,0,0:A")).toEqual(new Set([0]));
+  expect(model.faceYellow.get("Left")!.get("0,0,0")).toEqual(["A"]);
+  expect(model.axes.get("0,0,0:A")).toEqual(new Set([0, 1, 2]));
 });
 
 it("rebuilds changed cells while retaining feedback for unchanged cells", () => {

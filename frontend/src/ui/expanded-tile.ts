@@ -32,7 +32,7 @@ export function showExpandedTile(
     glyph.style.top = `${(y / 256) * 100}%`;
     glyph.style.fontSize =
       green && yellow.length <= 4
-        ? "24px"
+        ? "32px"
         : yellow.length === 1
           ? "72px"
           : yellow.length <= 4
@@ -44,6 +44,7 @@ export function showExpandedTile(
         axis === 1 ? -1 : 0,
         axis === 2 ? -1 : 0,
       ).applyQuaternion(faceOrientation(face).invert());
+      if (Math.abs(vector.x) <= 0.5 && Math.abs(vector.y) <= 0.5) continue;
       const dot = document.createElement("i");
       dot.className =
         Math.abs(vector.x) > 0.5

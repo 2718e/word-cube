@@ -3,6 +3,7 @@ import { faces, type Puzzle } from "./puzzle";
 import legacy from "./fixtures/legacy-puzzle.json";
 const puzzle: Puzzle = { ...legacy[0], category: "consistent", seed: 0 };
 import { createPuzzleEvaluator, slotKey, cellKey } from "./guesses";
+import { crossingGuesses, crossingPuzzle } from "./fixtures/crossing-example";
 const {
   feedback,
   yellowCells,
@@ -95,33 +96,74 @@ it("charges misses only when no new word completes and reconstructs reversed his
   ]);
 });
 
-it("retains the physical direction of misplaced guesses on shared blocks", () => {
+it("reports all crossing word axes regardless of which direction was guessed", () => {
   const horizontal = faceSlots("Front")[0];
   const vertical = faceSlots("Front", "vertical")[0];
-  const wordFor = (slot: typeof horizontal) => {
-    const answer = slot.cells
-      .map(
-        (position) =>
-          puzzle.cells.find(
-            (cell) => cellKey(cell.position) === cellKey(position),
-          )!.letter,
-      )
-      .join("");
-    return answer.slice(1) + answer[0];
-  };
-  for (const [slot, axis] of [
-    [horizontal, 0],
-    [vertical, 1],
+  // The corner joins DAWNS (x), DECAF (y), and DUCAT (z).
+  for (const [slot, letter, expected] of [
+    [horizontal, "N", [0]],
+    [horizontal, "E", [1]],
+    [horizontal, "C", [1, 2]],
+    [vertical, "N", [0]],
+    [vertical, "A", [0, 1, 2]],
   ] as const) {
-    const word = wordFor(slot);
-    const result = yellowAxes([{ word, slots: [slot] }]);
-    feedback(word, slot).forEach((status, i) => {
-      if (status === "present")
-        expect(result.get(`${cellKey(slot.cells[i])}:${word[i]}`)).toEqual(
-          new Set([axis]),
-        );
-    });
+    const result = yellowAxes([{ word: letter + "XXXX", slots: [slot] }]);
+    expect(result.get(`0,0,0:${letter}`)).toEqual(new Set(expected));
   }
+});
+
+it("checks crossing words even when the submitted word's feedback is grey", () => {
+  const evaluator = createPuzzleEvaluator(crossingPuzzle);
+  const across = crossingPuzzle.slots[0],
+    down = crossingPuzzle.slots[1];
+  for (const [slot, letter, expectedAxis] of [
+    [across, "P", 1],
+    [down, "C", 0],
+  ] as const) {
+    const word = `XX${letter}XX`;
+    expect(evaluator.feedback(word, slot)[2]).toBe("absent");
+    const guesses = [{ word, slots: [slot] }];
+    expect(evaluator.yellowCells(guesses).get("2,2,0")).toEqual([letter]);
+    expect(evaluator.yellowAxes(guesses).get(`2,2,0:${letter}`)).toEqual(
+      new Set([expectedAxis]),
+    );
+  }
+  const onlyAcross = [crossingGuesses[0]];
+  expect(evaluator.yellowAxes(onlyAcross).get("2,2,0:N")).toEqual(
+    new Set([0, 1]),
+  );
+  expect(evaluator.yellowFaceCells(onlyAcross, "Front").get("2,2,0")).toEqual([
+    "N",
+  ]);
+  const reversed = { ...across, cells: [...across.cells].reverse() };
+  expect(
+    evaluator.yellowAxes([{ word: "LANOT", slots: [reversed] }]).get("2,2,0:N"),
+  ).toEqual(new Set([0, 1]));
+});
+
+it("only reveals letters in words through the guessed cell and keeps exact matches green", () => {
+  const evaluator = createPuzzleEvaluator(crossingPuzzle),
+    slot = crossingPuzzle.slots[0];
+  const guesses = [{ word: "PXAXX", slots: [slot] }];
+  // P is in PLANT, but that vertical word does not cross the first square.
+  expect(evaluator.yellowCells(guesses).has("0,2,0")).toBe(false);
+  expect(evaluator.correctCells(guesses).get("2,2,0")).toBe("A");
+  expect(evaluator.yellowCells(guesses).has("2,2,0")).toBe(false);
+});
+
+it("derives the full TONAL/LANDS help result from the gameplay rules", () => {
+  const evaluator = createPuzzleEvaluator(crossingPuzzle);
+  expect([...evaluator.yellowFaceCells(crossingGuesses, "Front")]).toEqual([
+    ["2,2,0", ["N"]],
+    ["3,2,0", ["A"]],
+    ["2,0,0", ["L"]],
+    ["2,1,0", ["A"]],
+  ]);
+  expect(evaluator.correctCells(crossingGuesses).size).toBe(0);
+  const axes = evaluator.yellowAxes(crossingGuesses);
+  expect(axes.get("3,2,0:A")).toEqual(new Set([0]));
+  expect(axes.get("2,0,0:L")).toEqual(new Set([1]));
+  expect(axes.get("2,2,0:N")).toEqual(new Set([0, 1]));
 });
 
 it("excludes keyboard letters only after all current slots rule them out", () => {
@@ -148,14 +190,15 @@ it("excludes keyboard letters only after all current slots rule them out", () =>
   ).toBe(true);
 });
 
-it("hides yellow letters on faces perpendicular to their source word", () => {
+it("shows crossing clues on relevant face planes and hides perpendicular-only clues", () => {
   const slot = faceSlots("Front")[0];
-  const guesses = [{ word: "AWNSD", slots: [slot] }];
-  expect(yellowCells(guesses).get("0,0,0")).toEqual(["A"]);
-  expect(yellowFaceCells(guesses, "Front").get("0,0,0")).toEqual(["A"]);
-  expect(yellowFaceCells(guesses, "Top").get("0,0,0")).toEqual(["A"]);
+  const guesses = [{ word: "NXXXX", slots: [slot] }];
+  expect(yellowCells(guesses).get("0,0,0")).toEqual(["N"]);
+  expect(yellowFaceCells(guesses, "Front").get("0,0,0")).toEqual(["N"]);
+  expect(yellowFaceCells(guesses, "Top").get("0,0,0")).toEqual(["N"]);
   expect(yellowFaceCells(guesses, "Left").has("0,0,0")).toBe(false);
-  expect(yellowFaceCells(guesses, "Right").size).toBe(0);
+  const crossing = [{ word: "CXXXX", slots: [slot] }];
+  expect(yellowFaceCells(crossing, "Left").get("0,0,0")).toEqual(["C"]);
 });
 
 it("honours independently reversed puzzle lanes on shared faces", () => {

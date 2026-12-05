@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { faceOrientation, type guessFrame } from "../rotation";
 import { type PuzzleEvaluator, type Direction } from "../guesses";
 import { normals } from "../view";
+import { letterStyles } from "../letter-art";
 import { isValidWord } from "../words";
 import type { createAnimation } from "./animation";
 export function createDraftRenderer(
@@ -67,9 +68,9 @@ export function createDraftRenderer(
         canvas.width = 128;
         canvas.height = 128;
         const ctx = canvas.getContext("2d")!;
-        ctx.fillStyle = invalid ? "#e26868" : "#55c8ff";
-        ctx.shadowColor = invalid ? "#c42828" : "#008cff";
-        ctx.shadowBlur = 14;
+        ctx.fillStyle = invalid ? "#e26868" : letterStyles.blue.ink;
+        ctx.shadowColor = invalid ? "#c42828" : letterStyles.blue.glow;
+        ctx.shadowBlur = letterStyles.blue.blur;
         ctx.font = "bold 88px Arial";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -81,6 +82,11 @@ export function createDraftRenderer(
         );
         glyph.position.copy(block.position);
         glyph.position.z = 0.069;
+        // Input lanes rotate to the screen, but letters must match solved glyphs.
+        glyph.quaternion
+          .copy(letters.quaternion)
+          .invert()
+          .multiply(faceOrientation(face));
         letters.add(glyph);
       });
     }

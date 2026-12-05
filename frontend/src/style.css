@@ -370,21 +370,21 @@ dialog .dialog-close {
 
 .letter-direction {
   position: absolute;
-  width: 0.09em;
-  height: 0.09em;
+  width: 0.13em;
+  height: 0.13em;
   border-radius: 50%;
   background: #ffda57;
   box-shadow: 0 0 5px #ffda57;
 }
 
 .letter-direction.horizontal {
-  left: calc(50% + 0.39em);
-  top: calc(50% - 0.045em);
+  left: calc(50% + 0.315em);
+  top: calc(50% - 0.065em);
 }
 
 .letter-direction.vertical {
-  left: calc(50% - 0.045em);
-  top: calc(50% + 0.52em);
+  left: calc(50% - 0.065em);
+  top: calc(50% + 0.435em);
 }
 
 [hidden] {
@@ -399,7 +399,58 @@ dialog .dialog-close {
   width: 620px;
   max-width: 94vw;
   max-height: 88dvh;
-  padding: 24px;
+  height: min(760px, 88dvh);
+  padding: 0;
+  overflow: hidden;
+}
+
+#help-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #444;
+}
+
+.help-header h1 {
+  margin: 0;
+  padding: 0;
+}
+
+#help-dialog .dialog-close {
+  position: static;
+  flex: 0 0 40px;
+  height: 40px;
+  margin-left: auto;
+}
+
+.help-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.help-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid #444;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.help-pagination button {
+  min-width: 48px;
+  min-height: 44px;
 }
 
 .help-nav {
@@ -436,22 +487,152 @@ dialog .dialog-close {
   text-align: center;
   font-size: 24px;
   letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 
-.help-yellow {
-  color: #ffda57;
+.help-tile {
+  display: block;
+  width: min(120px, 100%);
+  min-width: 0;
+  aspect-ratio: 1;
+  letter-spacing: normal;
 }
 
-.help-green {
-  color: #57ff8b;
+.help-word {
+  display: flex;
+  min-width: 0;
+  gap: 2px;
+}
+
+.help-face {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.help-face .help-tile {
+  width: 100%;
+}
+
+.help-empty-tile {
+  aspect-ratio: 1;
+  border: 1px solid #555;
+  margin: 5.56%;
+  background: #000;
+}
+
+.help-crossing {
+  max-width: 280px;
+  margin: auto;
+}
+
+.help-guess-faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 12px;
+}
+
+.help-crossing figure,
+.help-guess-faces figure {
+  margin: 0;
+}
+
+.help-crossing figcaption,
+.help-guess-faces figcaption {
+  text-align: center;
+  font-size: 13px;
+}
+
+.help-clue-examples {
+  list-style: none;
+  padding: 0;
+}
+
+.help-clue-examples li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.help-clue-examples .help-tile {
+  flex: 0 0 72px;
 }
 
 .help-blue {
   color: #69caff;
 }
 
-.help-purple {
-  color: #cc8dff;
+.help-inspect {
+  display: grid;
+  width: 100%;
+  gap: 24px;
+  letter-spacing: normal;
+}
+
+.help-inspect figure {
+  margin: 0;
+}
+
+.help-inspect figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.help-history-marker,
+.help-expansion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.help-purple-dot {
+  flex: 0 0 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #be8cff;
+  box-shadow:
+    0 0 8px 5px #ae6eff99,
+    0 0 16px 10px #ae6eff33;
+}
+
+.help-history-marker .help-blue {
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  text-shadow: 0 0 8px #008cff;
+}
+
+.help-history-square {
+  position: relative;
+  width: 90px;
+}
+
+.help-history-square .help-tile {
+  width: 100%;
+}
+
+.help-small-tile {
+  width: 48px;
+}
+
+.help-large-tile {
+  width: 140px;
+}
+
+.help-large-tile .help-tile {
+  width: 100%;
+}
+
+.help-expand-symbol {
+  color: #aaa;
+  font-size: 32px;
 }
 
 #attributions a {

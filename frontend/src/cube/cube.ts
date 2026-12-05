@@ -68,6 +68,7 @@ export function createCube(
     draft ? activeFrame : guessFrame(cube.quaternion);
   const animation = createAnimation({
     cube,
+    camera,
     blockLines,
     glyphs: feedback.glyphs,
     reduceMotion,

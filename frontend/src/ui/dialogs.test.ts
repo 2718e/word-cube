@@ -72,4 +72,51 @@ it("places reusable attribution last and navigates help with keyboard focus", ()
   click("#help");
   click('[data-help-section="help-topic-1"]');
   expect(document.activeElement?.id).toBe("help-topic-1");
+  click("#help-next");
+  expect(document.activeElement?.id).toBe("help-topic-2");
+  click("#help-previous");
+  expect(document.activeElement?.id).toBe("help-topic-1");
+  click('[data-help-section="attributions"]');
+  expect(root.querySelector<HTMLButtonElement>("#help-next")!.disabled).toBe(
+    true,
+  );
+  expect(
+    root.querySelector(".help-sections button[data-help-section]"),
+  ).toBeNull();
+  expect(root.querySelector(".help-scroll .dialog-close")).toBeNull();
+  expect(root.querySelectorAll("#help-dialog .dialog-close")).toHaveLength(1);
+  expect(root.querySelector("#help-topic-1")!.textContent).toContain("CRANE");
+  expect(root.querySelector("#help-topic-1")!.textContent).toContain("PLANT");
+  const blueGuesses = root.querySelectorAll(
+    "#help-topic-1 .help-guess-faces figure",
+  );
+  expect(
+    [...blueGuesses].map(
+      (figure) => figure.querySelector("figcaption")!.textContent,
+    ),
+  ).toEqual(["TONAL →", "LANDS ↓"]);
+  expect(
+    root.querySelectorAll(".help-feedback-face .help-face > *"),
+  ).toHaveLength(25);
+  expect(root.querySelectorAll(".help-feedback-face svg")).toHaveLength(4);
+  const inspection = root.querySelector("#help-topic-5 .help-inspect")!;
+  expect(inspection.querySelectorAll("figure")).toHaveLength(2);
+  expect(
+    inspection.querySelector(".help-history-marker .help-purple-dot"),
+  ).not.toBeNull();
+  expect(
+    inspection.querySelector(".help-history-square .help-blue")!.textContent,
+  ).toBe("▷");
+  expect(
+    inspection.querySelector(".help-history-marker .help-tile"),
+  ).not.toBeNull();
+  expect(
+    inspection.querySelectorAll(".help-expansion .help-tile"),
+  ).toHaveLength(2);
+  expect(root.querySelector("#help-dialog")!.textContent).not.toMatch(
+    /mouse|keyboard|mixed puzzles|consistent puzzles/i,
+  );
+  expect(
+    [...root.querySelectorAll("optgroup")].map((group) => group.label),
+  ).toEqual(["Steady", "Twists"]);
 });
