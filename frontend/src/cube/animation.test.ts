@@ -19,10 +19,11 @@ function setup(reduced = false, shape: "spark" | "star" | "skull" = "spark") {
   const cube = new THREE.Group();
   const blockLines = new Map<string, THREE.LineSegments>();
   const glyphs = new Map<string, THREE.Mesh[]>();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   const animation = createAnimation({
     shapeForSlot: () => shape,
     cube,
-    camera: new THREE.PerspectiveCamera(34, 1, 0.1, 100),
+    camera,
     blockLines,
     glyphs,
     reduceMotion,
@@ -37,6 +38,7 @@ function setup(reduced = false, shape: "spark" | "star" | "skull" = "spark") {
   }
   return {
     animation,
+    camera,
     frames,
     frame,
     draw,
@@ -207,3 +209,46 @@ it.each(["star", "skull"] as const)(
     animation.dispose();
   },
 );
+
+it.each(["spark", "star", "skull"] as const)(
+  "ends single-word %s sparks after two-thirds of the previous lifetime",
+  (shape) => {
+    vi.spyOn(performance, "now").mockReturnValue(0);
+    const { animation, cube, blockLines, frame } = setup(false, shape);
+    blockLines.set("0,0,0", new THREE.LineSegments());
+    animation.celebrate([{ id: "word", cells: [[0, 0, 0]] }]);
+    frame(1800);
+    expect(cube.children).toHaveLength(1);
+    frame(1900);
+    expect(cube.children).toHaveLength(0);
+    animation.dispose();
+  },
+);
+
+it("keeps gravity screen-down as the cube and camera rotate", () => {
+  vi.spyOn(performance, "now").mockReturnValue(0);
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
+  const { animation, cube, camera, blockLines, frame } = setup();
+  blockLines.set("0,0,0", new THREE.LineSegments());
+  animation.celebrate([{ id: "word", cells: [[0, 0, 0]] }]);
+  const points = cube.children[0] as THREE.Points;
+  for (const [index, angle] of [Math.PI / 2, Math.PI].entries()) {
+    cube.rotation.set(angle, 0.3, angle);
+    camera.rotation.set(0.2, 0.4, angle / 2);
+    const age = (index + 1) * 0.5;
+    frame(age * 1000);
+    const position = new THREE.Vector3().fromBufferAttribute(
+      points.geometry.getAttribute("position"),
+      0,
+    );
+    // Remove the deterministic initial velocity to isolate gravity.
+    position.y -= 0.5 * age;
+    position.transformDirection(cube.matrixWorld);
+    camera.updateMatrixWorld();
+    position.transformDirection(camera.matrixWorld.clone().invert());
+    expect(position.x).toBeCloseTo(0);
+    expect(position.y).toBeCloseTo(-1);
+    expect(position.z).toBeCloseTo(0);
+  }
+  animation.dispose();
+});

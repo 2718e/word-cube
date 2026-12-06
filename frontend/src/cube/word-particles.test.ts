@@ -37,3 +37,12 @@ it("creates distinct transparent spark, star, skull, cat and paw silhouettes", (
     texture.dispose();
   }
 });
+
+it("places the paw toes above its pad in texture UV space", () => {
+  const texture = particleTexture("paw");
+  const alphaAt = (x: number, y: number) =>
+    texture.image.data![(y * 64 + x) * 4 + 3];
+  expect(alphaAt(24, 48)).toBe(255);
+  expect(alphaAt(24, 8)).toBe(0);
+  texture.dispose();
+});

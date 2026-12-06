@@ -24,7 +24,8 @@ export function particleTexture(shape: ParticleShape) {
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       const u = ((x + 0.5) / size) * 2 - 1,
-        v = ((y + 0.5) / size) * 2 - 1;
+        // DataTexture rows run bottom to top; silhouettes use screen-down v.
+        v = 1 - ((y + 0.5) / size) * 2;
       const r = Math.hypot(u, v);
       let alpha: number;
       if (shape === "spark")

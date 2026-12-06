@@ -62,6 +62,9 @@ export function createAnimation(options: {
     }
     transitions.length = 0;
   }
+  const particleLifetime = (2.8 * 2) / 3;
+  const gravity = new THREE.Vector3();
+  const inverseCubeWorld = new THREE.Matrix4();
   const celebrations: {
     start: number;
     slot: Slot;
@@ -149,6 +152,15 @@ export function createAnimation(options: {
     for (const meshes of glyphs.values())
       for (const glyph of meshes)
         glyph.position.copy(glyph.userData.basePosition as THREE.Vector3);
+    // Particle positions belong to the cube; gravity follows the camera's down
+    // direction even while the cube or camera rotates.
+    options.camera.updateWorldMatrix(true, false);
+    cube.updateWorldMatrix(true, false);
+    inverseCubeWorld.copy(cube.matrixWorld).invert();
+    gravity
+      .set(0, -1, 0)
+      .transformDirection(options.camera.matrixWorld)
+      .transformDirection(inverseCubeWorld);
     for (const effect of [...celebrations]) {
       const age = (now - effect.start) / 1000;
       effect.slot.cells.forEach((position, i) => {
@@ -167,17 +179,23 @@ export function createAnimation(options: {
           cellKey(effect.slot.cells[Math.floor(i / effect.perCell)]),
         )!.position;
         const particleAge = age;
-        if (particleAge < 0 || particleAge > 2.8) {
+        if (particleAge < 0 || particleAge > particleLifetime) {
           positions.setXYZ(i, 10000, 10000, 10000);
           return;
         }
         positions.setXYZ(
           i,
-          origin.x + velocity.x * particleAge,
-          origin.y + velocity.y * particleAge - particleAge * particleAge * 0.7,
-          origin.z + velocity.z * particleAge,
+          origin.x +
+            velocity.x * particleAge +
+            gravity.x * particleAge ** 2 * 0.7,
+          origin.y +
+            velocity.y * particleAge +
+            gravity.y * particleAge ** 2 * 0.7,
+          origin.z +
+            velocity.z * particleAge +
+            gravity.z * particleAge ** 2 * 0.7,
         );
-        const brightness = Math.max(0, 1 - particleAge / 2.8);
+        const brightness = Math.max(0, 1 - particleAge / particleLifetime);
         effect.particles.geometry
           .getAttribute("color")
           .setXYZ(
@@ -189,7 +207,7 @@ export function createAnimation(options: {
       });
       positions.needsUpdate = true;
       effect.particles.geometry.getAttribute("color").needsUpdate = true;
-      if (age >= 2.8 || reduceMotion.matches) {
+      if (age >= particleLifetime || reduceMotion.matches) {
         cube.remove(effect.particles);
         effect.particles.geometry.dispose();
         effect.particles.material.map?.dispose();
