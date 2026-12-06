@@ -17,6 +17,10 @@ def test_catalog():
     for category in ("consistent", "mixed"):
         assert sum(p["category"] == category for p in puzzles) == 3
     for puzzle in puzzles:
+        assert puzzle["releaseDate"] == "2026-12-06"
+        assert puzzle["collection"] == "regular"
+        label = "Stable" if puzzle["category"] == "consistent" else "Twists"
+        assert puzzle["name"] == f"{label} {int(puzzle['id'].split('-')[-1])}"
         letters = {tuple(c["position"]): c["letter"].lower() for c in puzzle["cells"]}
         assert set(letters) == set(cube.cells)
         assert len(puzzle["slots"]) == len(cube.lines)

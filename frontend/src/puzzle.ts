@@ -1,6 +1,7 @@
 import rawPuzzles from "./puzzles.json";
 import { parsePuzzleMetadata, type PuzzleMetadata } from "./puzzle-metadata";
-export type Puzzle = Omit<(typeof rawPuzzles)[number], "name"> & PuzzleMetadata;
+export type Puzzle = Omit<(typeof rawPuzzles)[number], keyof PuzzleMetadata> &
+  PuzzleMetadata;
 export const puzzles: Puzzle[] = rawPuzzles.map((raw) => {
   const letters = new Map(
     raw.cells.map((cell) => [cell.position.join(","), cell.letter]),
@@ -10,7 +11,8 @@ export const puzzles: Puzzle[] = rawPuzzles.map((raw) => {
       slot.cells.map((cell) => letters.get(cell.join(","))).join(""),
     ),
   );
-  return { ...raw, ...parsePuzzleMetadata(raw, answers) };
+  const metadata = parsePuzzleMetadata(raw, answers);
+  return { ...raw, ...metadata, collection: metadata.collection ?? "regular" };
 });
 export const puzzle = puzzles[0];
 export const faces = [

@@ -13,10 +13,13 @@ import { createKeyboard } from "./ui/keyboard";
 import { createDialogs } from "./ui/dialogs";
 import { showExpandedTile } from "./ui/expanded-tile";
 import { createThemeProgress } from "./ui/theme-progress";
+import type { Catalog } from "./catalog";
 export function startApp(
   root: HTMLElement,
   puzzle: Puzzle,
   onSelectPuzzle?: (id: string) => void,
+  catalog?: Catalog,
+  onCatalogChange?: () => void,
 ) {
   const evaluator = createPuzzleEvaluator(puzzle);
   const {
@@ -40,6 +43,8 @@ export function startApp(
   let cube: Cube | undefined;
   let keyboardState = "";
   const dialogs = createDialogs(root, {
+    catalog,
+    onCatalogChange,
     signal: lifecycle.signal,
     onSelectPuzzle: (id) => onSelectPuzzle?.(id),
     onAnimationDuration: (seconds) => cube?.setAnimationDuration(seconds),
