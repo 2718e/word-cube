@@ -62,3 +62,29 @@ it("uses ordered answers and explicit theme membership", () => {
     theme: { completedWords: ["ENARC"], total: 1 },
   });
 });
+
+it("caps lifetime theme shields at four even after spending them", () => {
+  const words = ["MERRY", "JOLLY", "SANTA", "GIFTS", "JESUS"];
+  const slots = words.map((_, i) => ({
+    id: String(i),
+    cells: Array.from({ length: 5 }, (_, x) => [x, i, 0]),
+  }));
+  const custom = {
+    ...themed,
+    slots,
+    cells: words.flatMap((word, i) =>
+      [...word].map((letter, x) => ({ position: [x, i, 0], letter })),
+    ),
+    theme: { ...themed.theme!, words },
+  } as Puzzle;
+  const guesses = words.flatMap((word, i) => [
+    { word, slots: [slots[i]] },
+    { word: "XXXXX", slots: [slots[i]] },
+  ]) as Guess[];
+  const state = createPuzzleEvaluator(custom).gameplayState(guesses);
+  expect(state).toMatchObject({
+    shields: 0,
+    misses: 1,
+    theme: { completed: 5, total: 5 },
+  });
+});

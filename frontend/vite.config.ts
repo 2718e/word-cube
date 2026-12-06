@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -21,6 +22,7 @@ function tailscaleHosts(): string[] {
 
 export default defineConfig(({ command }) => ({
   server: {
+    fs: { allow: [fileURLToPath(new URL("..", import.meta.url))] },
     allowedHosts: command === "serve" ? tailscaleHosts() : [],
     // Mounted VM filesystems can miss native watch events, leaving modules stale.
     watch: { usePolling: true, interval: 300 },

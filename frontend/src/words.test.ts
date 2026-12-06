@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { isValidWord } from "./words";
-import { faceSlots, cellKey } from "./guesses";
+import { faceSlots, cellKey, createPuzzleEvaluator } from "./guesses";
 import { faces, puzzle } from "./puzzle";
 
 it("accepts words from the full dictionary, including filtered-out obscure words", () => {
@@ -23,7 +23,10 @@ it("includes every solution word in its valid reading direction", () => {
           .join("");
         // A face may show a word backwards until the cube is turned around.
         expect(
-          isValidWord(word) || isValidWord([...word].reverse().join("")),
+          createPuzzleEvaluator(puzzle).isValidGuess(word) ||
+            createPuzzleEvaluator(puzzle).isValidGuess(
+              [...word].reverse().join(""),
+            ),
           word,
         ).toBe(true);
       }

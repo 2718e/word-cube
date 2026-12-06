@@ -93,7 +93,7 @@ it("submits out-of-dictionary themed answers and restores, resets and isolates s
   ).toBe("0");
   expect(root.querySelector("#shield-count")!.textContent).toBe("0");
   app.dispose();
-  app = startApp(root, puzzle);
+  app = startApp(root, { ...puzzle, theme: undefined });
   expect(root.querySelector(".theme-progress")).toBeNull();
   expect(root.querySelector("#miss-count")!.textContent).toBe("0");
   expect(root.querySelector("#shield-count")!.textContent).toBe("0");

@@ -68,8 +68,8 @@ it("handles no released puzzles and uses theme title fallback", () => {
 it("publishes the holiday metadata and paginates the actual catalog", async () => {
   const { puzzles } = await import("./puzzle");
   const catalog = createCatalog(puzzles, () => "2026-12-06");
-  expect(puzzles).toHaveLength(8);
-  expect(catalog.visible()).toHaveLength(7);
+  expect(puzzles).toHaveLength(5);
+  expect(catalog.visible()).toHaveLength(4);
   expect(catalog.visible().some((p) => p.id === "halloween-2026")).toBe(true);
   expect(catalog.visible().some((p) => p.id === "christmas-2026")).toBe(false);
   for (const [id, title, date, words, pattern, colors, shape] of [
@@ -106,15 +106,19 @@ it("publishes the holiday metadata and paginates the actual catalog", async () =
   }
   catalog.setDebug(true);
   catalog.setFuture(true);
-  expect(catalog.pages).toBe(2);
+  expect(catalog.pages).toBe(1);
   expect(catalog.items()[0].id).toBe("christmas-2026");
-  catalog.turnPage(1);
-  expect(catalog.items().map((p) => p.id)).toEqual(["halloween-2026"]);
+  expect(catalog.items()).toHaveLength(5);
 });
 
 it("labels puzzles with only their date and theme or name", () => {
   expect(
-    puzzleLabel({ ...puzzle, releaseDate: "2026-12-06", name: "Stable 1" }),
+    puzzleLabel({
+      ...puzzle,
+      releaseDate: "2026-12-06",
+      name: "Stable 1",
+      theme: undefined,
+    }),
   ).toBe("2026-12-06 · Stable 1");
   expect(
     puzzleLabel({

@@ -21,7 +21,7 @@ Options: `--encoding compressed` (default) uses the crossing-pattern model; `--e
 
 The compressed reduction is exact: words in different pattern groups cannot be equal, and omitted positions impose no crossing constraints. The retained positions are now discovered from geometry. If a position intersects on any line, it is retained on every line, keeping the groups consistent for distinctness. Full cubes and full hollow cubes retain all five positions, so they do not benefit from pattern compression. Neither encoding imposes word preference, frequency scoring, or solution uniqueness.
 
-The checked-in vocabulary is normalized to lowercase five-letter ASCII words and deduplicated. It includes rare words; vocabulary quality directly affects puzzle quality. Repeated words are allowed unless `--distinct` is set. This is a feasibility generator, not a uniform random sampler.
+The default `curated_wordlist.md` vocabulary is normalized to lowercase five-letter ASCII words and deduplicated. It includes rare words; vocabulary quality directly affects puzzle quality. Repeated words are allowed unless `--distinct` is set. This is a feasibility generator, not a uniform random sampler.
 
 [example-solution.txt](example-solution.txt) is a full-vocabulary solution generated with four workers and a 45-second budget. It illustrates the default repeated-word mode.
 
@@ -104,7 +104,7 @@ Edges-only retains cells with at least two boundary coordinates (0 or 4), giving
 
 ## Wordnik vocabulary experiment
 
-Run `UV_PROJECT_ENVIRONMENT=.venv-agent-container uv run python src/prepare_wordnik.py` to download the pinned MIT-licensed Wordnik game list and extract five-letter ASCII words into `data/words-wordnik.txt`. The source, checksums and license are recorded alongside it. The existing default vocabulary is unchanged.
+Run `UV_PROJECT_ENVIRONMENT=.venv-agent-container uv run python src/prepare_wordnik.py` to download the pinned MIT-licensed Wordnik game list and extract five-letter ASCII words into `data/words-wordnik.txt`. The source, checksums and license are recorded alongside it. The default vocabulary is now `curated_wordlist.md`.
 
 Run `UV_PROJECT_ENVIRONMENT=.venv-agent-container uv run python src/generate.py --words data/words-wordnik.txt --geometry hollow-punched --encoding composer --distinct --time-limit 60` to repeat the experiment. The 11,846-word list produced a 24-distinct-word fill in 0.10 seconds on this run; see [the result](hollow-punched-wordnik-solution.txt). Many words are obscure, so inclusion in this game list does not establish familiarity. This historical run used alphabetical candidate ordering, before seeded shuffling was added.
 

@@ -54,6 +54,6 @@ def validate_metadata(data: dict[str, Any], answers: set[str]) -> dict[str, Any]
             )
         ):
             raise ValueError("titleStyle colors must be hex RGB")
-        if theme.get("celebrationShape") not in ("star", "skull"):
-            raise ValueError("celebrationShape must be star or skull")
+        if theme.get("celebrationShape") not in ("star", "skull", "cat", "paw"):
+            raise ValueError("celebrationShape must be star, skull, cat or paw")
     return result

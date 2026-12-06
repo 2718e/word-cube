@@ -26,10 +26,8 @@ it("reconciles saved hidden selection and retains session visibility across app 
   await import("./main");
   expect(mounted).toHaveBeenCalledTimes(1);
   const first = mounted.mock.calls[0];
-  expect(first[1].id).toBe("consistent-001");
-  expect(localStorage.getItem("word-cube:selected-puzzle")).toBe(
-    "consistent-001",
-  );
+  expect(first[1].id).toBe("cats-2026");
+  expect(localStorage.getItem("word-cube:selected-puzzle")).toBe("cats-2026");
   const catalog = first[3]!;
   catalog.setDebug(true);
   catalog.setFuture(true);
@@ -45,7 +43,7 @@ it("reconciles saved hidden selection and retains session visibility across app 
   catalog.setFuture(false);
   mounted.mock.calls[3][4]!();
   expect(disposers[3]).toHaveBeenCalledOnce();
-  expect(mounted.mock.calls[4][1].id).toBe("consistent-001");
+  expect(mounted.mock.calls[4][1].id).toBe("cats-2026");
   expect(catalog.future).toBe(false);
   // Hidden selection cannot remount; unchanged selection does not dispose again.
   mounted.mock.calls[4][2]!("christmas-2026");

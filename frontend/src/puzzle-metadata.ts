@@ -2,7 +2,7 @@ export interface PuzzleTheme {
   title: string;
   words: string[];
   titleStyle: { pattern: "solid" | "stripes"; colors: string[] };
-  celebrationShape: "star" | "skull";
+  celebrationShape: "star" | "skull" | "cat" | "paw";
 }
 export interface PuzzleMetadata {
   name?: string;
@@ -51,7 +51,7 @@ export function parsePuzzleMetadata(
       !style.colors.every(
         (c: unknown) => typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c),
       ) ||
-      !["star", "skull"].includes(String(t.celebrationShape))
+      !["star", "skull", "cat", "paw"].includes(String(t.celebrationShape))
     )
       throw new Error("invalid theme presentation");
   }

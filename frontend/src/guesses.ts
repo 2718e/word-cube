@@ -211,7 +211,7 @@ export function createPuzzleEvaluator(puzzle: Puzzle) {
         const answer = answers[index];
         if (themedWords.has(answer) && !completedThemeWords.has(answer)) {
           completedThemeWords.add(answer);
-          themeBonus++;
+          if (completedThemeWords.size <= 4) themeBonus++;
         }
       });
       if (newlyCompleted) shields += themeBonus + newlyCompleted - 1;

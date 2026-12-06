@@ -12,7 +12,7 @@ The Python builder validates metadata before serialization.
 - `theme`: optional object with nonempty `title`, explicit unique uppercase
   five-letter `words` (all must be answers in ordered slots),
   `titleStyle: {pattern: "solid" | "stripes", colors: [...]}` and
-  `celebrationShape: "star" | "skull"`. Colors are #RRGGBB; solid requires one,
+  `celebrationShape: "star" | "skull" | "cat" | "paw"`. Colors are #RRGGBB; solid requires one,
   stripes two. Metadata contains data, never CSS or HTML.
 
 Christmas: title Christmas, words MERRY/JOLLY/SANTA/GIFTS/JESUS, stripes
@@ -29,67 +29,38 @@ remains UNKNOWN, exhausted search INFEASIBLE. Other encodings reject nonempty
 requirements explicitly; existing calls retain their behavior. Seeded candidate
 ordering and distinct-answer constraints remain available.
 
-Future stages own gameplay, presentation, catalog pagination/visibility and holiday
-generation. Shields must be derived from history: one per newly completed themed
-word plus max(0, newly completed word count - 1), including unthemed completions;
-shields absorb misses. Catalog policy will sort descending by date, show seven
-entries per page, and optionally expose future dates through debug controls.
-Stage 4 activates this catalog policy as described below.
+## Initial themed catalog
 
-The title bar displays the centred theme title with a diagonal clipped solid or
-striped progress fill. Numeric progress is exposed to assistive technology. The app updates it from `gameplayState` on initial
-history load, submission and reset. Unthemed puzzles display the wordcube brand.
-Word celebrations classify each newly completed slot by its ordered answer and
-explicit theme membership, so crossing completions receive the same treatment.
-Normal particles use a glowing spark sprite; theme particles use fewer, larger
-stars or skulls. Moving points disable frustum culling (their initial bounds become
-stale), render above tiles without depth writes, and dispose their sprite textures
-alongside geometry/materials. Hidden-tab time pauses word effects; reduced motion,
-reset and app disposal stop them. Whole-puzzle fireworks retain their own lifecycle.
+The catalog contains only Christmas, Halloween, Cats, Dogs and Birds. Cats, Dogs
+and Birds are released on 2026-12-06; holidays retain their 2026 holiday dates.
+Cats use orange cat-face outline particles with pointed ears and a :3 mouth;
+Dogs use light brown paw particles; Birds use green star particles.
 
-Next stages can use the existing `name`, `releaseDate`, `collection` and `theme`
-metadata for catalog dates/pagination and holiday fixtures. Stage 4 adds catalog policy; holiday puzzles remain deferred.
-
-Stage 4 backfills the six original IDs with releaseDate 2026-12-06, collection
-regular and Stable 1–3 / Twists 1–3 names; cells and ordered slots are unchanged.
-The builder emits the same metadata on regeneration. Regular lists released
-puzzles by descending date (stable source order for ties), seven per page, with
-Newer/Older controls and labels containing the date and theme title or name. Release visibility uses the device's local calendar date.
-Debug's Show future puzzles is session-only, survives puzzle switches and clears
-when debug is disabled. The holiday entries below exercise both release states.
-
-## Published holidays (stage 5)
-
-The catalog now includes Christmas and Halloween 2026, both Regular puzzles with
-24 distinct answers that can run either way along their axes on the existing hollow-punched geometry.
-Every explicit theme word is an actual answer. Names are omitted to exercise the
-theme-title fallback. The six legacy IDs, cells and ordered slots remain unchanged.
-
-Reproduce just these entries without erasing the migrated legacy entries:
+Regenerate the complete catalog with:
 
 ```sh
-UV_PROJECT_ENVIRONMENT=$PWD/.venv-agent-container uv run python -m src.build_puzzles --holidays
+UV_PROJECT_ENVIRONMENT=.venv-agent-container uv run python -m src.build_puzzles
 ```
 
-Both use the checked-in curated vocabulary and its reversals plus required words,
-distinct decoded answers and a 300-second timeout per seed. Seeds are tried in
-ascending order starting at zero.
-The CLI generator defaults to `--mode mixed` (twisty); use `--mode consistent`
-for forward-only words. Printed words include their actual starting coordinate.
+`--holidays` replaces the two holidays while retaining other themed entries.
+Both the catalog builder and standalone generator default to the checked-in
+`curated_wordlist.md`, including its current human exclusions. Required theme
+words are added even when absent from that vocabulary. Generation uses the
+hollow-punched geometry, 24 distinct decoded answers, mixed word directions,
+and deterministic seeds starting at zero with a 300-second timeout per seed.
+Tests regenerate the entire catalog and compare serialized content.
 
-The catalog integration test regenerates both and compares their full serialized
-content. Timing depends on the machine; seeded fills are deterministic.
-Running the builder without `--holidays` regenerates both the original six and
-the holidays; use the holiday-only mode to preserve an existing migration.
+Shields are reconstructed from guess history. Completing a theme word earns one
+shield, up to four theme-earned shields over the entire puzzle, including shields
+already spent. Theme progress still counts every theme word. Completing multiple
+words in one guess separately earns one shield per word after the first; these
+bonuses stack with theme rewards and are not capped. A guess completing no new
+words spends one shield, or adds a miss if none remain.
 
-The specialized composer retains its original indexed search for unthemed calls.
-For required words it uses crossing arc consistency and distinct-answer pruning,
-then chooses the smallest slot domain or missing-required-word placement domain.
-This avoids exploring complete ordinary fills before discovering that required
-answers cannot fit. Exhaustion remains INFEASIBLE and deadline expiry UNKNOWN.
-The required-word search is designed for the public five-letter composer input.
+The title displays theme progress with solid or striped color. Completed theme
+words use their theme particle shape, while ordinary words use glowing sparks.
+Effects release GPU resources on disposal and respect reduced motion.
 
-Main-level tests mock the WebGL app boundary and exercise saved hidden selection,
-session flags across remounts, disposal and future-selection reconciliation.
-Particle appearance remains covered structurally and by existing animation tests;
-this stage does not include visual browser verification.
+The catalog sorts by descending release date, with stable source order for ties,
+and shows seven entries per page. Future puzzles are hidden unless the session's
+debug controls enable them. Visibility follows the device's local calendar date.

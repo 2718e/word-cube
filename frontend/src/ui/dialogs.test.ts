@@ -70,10 +70,10 @@ it("enables the debug entry, controls cheats, closes before animation tests, and
 it("places reusable attribution last and navigates help with keyboard focus", () => {
   const { root, click } = setup();
   const sections = root.querySelectorAll(".help-sections > section");
-  expect(sections.length).toBe(9);
-  expect(sections[8].id).toBe("attributions");
-  expect(sections[8].textContent).toContain("Robyn Speer");
-  expect(sections[8].textContent).toContain("Copyright (c) 2020 Wordnik");
+  expect(sections.length).toBe(10);
+  expect(sections[9].id).toBe("attributions");
+  expect(sections[9].textContent).toContain("Robyn Speer");
+  expect(sections[9].textContent).toContain("Copyright (c) 2020 Wordnik");
   click("#help");
   click('[data-help-section="help-topic-1"]');
   expect(document.activeElement?.id).toBe("help-topic-1");
@@ -195,6 +195,6 @@ it("shows the misses and shields example while preserving the explanatory text",
     section.querySelector(".help-illustration .shields")!.textContent,
   ).toContain(": 2");
   expect(section.querySelector("p")!.textContent).toBe(
-    "A guess that completes no new words spends one shield, or adds one miss if you have no shields. Completing a themed word earns one shield. Completing multiple words in one guess earns one extra shield per word after the first, stacking with theme rewards. Crossing letters count too. Complete the puzzle with the fewest misses.",
+    "A guess that completes no new words spends one shield, or adds one miss if you have no shields. Completing a themed word earns one shield, up to four theme shields per puzzle. Completing multiple words in one guess earns one extra shield per word after the first, stacking with theme rewards. Crossing letters count too. Complete the puzzle with the fewest misses.",
   );
 });

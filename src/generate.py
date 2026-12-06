@@ -15,7 +15,7 @@ from src.solvers import solve
 
 __all__ = ["Cube", "Solution", "load_words", "solve"]
 
-DEFAULT_WORDS = Path(__file__).resolve().parents[1] / "data" / "words.txt"
+DEFAULT_WORDS = Path(__file__).resolve().parents[1] / "curated_wordlist.md"
 
 
 def load_words(path: Path) -> list[str]:

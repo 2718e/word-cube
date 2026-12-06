@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type { Puzzle } from "../puzzle";
 import type { Slot } from "../guesses";
 
-export type ParticleShape = "spark" | "star" | "skull";
+export type ParticleShape = "spark" | "star" | "skull" | "cat" | "paw";
 export function completionShape(puzzle: Puzzle, slot: Slot): ParticleShape {
   const answer = slot.cells
     .map(
@@ -37,6 +37,45 @@ export function particleTexture(shape: ParticleShape) {
         const angle = Math.atan2(v, u) + Math.PI / 2;
         const boundary = 0.55 + 0.28 * Math.cos(5 * angle);
         alpha = r < boundary ? 1 : 0;
+      } else if (shape === "paw") {
+        const pad = (u / 0.42) ** 2 + ((v - 0.3) / 0.4) ** 2 < 1;
+        const toes = [
+          [-0.57, -0.12],
+          [-0.23, -0.5],
+          [0.23, -0.5],
+          [0.57, -0.12],
+        ];
+        alpha =
+          pad ||
+          toes.some(
+            ([a, b]) => ((u - a) / 0.2) ** 2 + ((v - b) / 0.25) ** 2 < 1,
+          )
+            ? 1
+            : 0;
+      } else if (shape === "cat") {
+        const face = (u / 0.68) ** 2 + ((v - 0.12) / 0.6) ** 2;
+        const ears =
+          Math.abs(u) > 0.28 &&
+          Math.abs(u) < 0.66 &&
+          v < -0.18 &&
+          v > -0.85 + 1.7 * Math.abs(Math.abs(u) - 0.5);
+        const innerEars =
+          Math.abs(u) > 0.36 &&
+          Math.abs(u) < 0.58 &&
+          v < -0.28 &&
+          v > -0.66 + 1.7 * Math.abs(Math.abs(u) - 0.5);
+        const eyes =
+          Math.abs(u + 0.22) < 0.055 &&
+          (Math.abs(v + 0.08) < 0.055 || Math.abs(v - 0.12) < 0.055);
+        const mouth = [0.02, 0.24].some(
+          (b) =>
+            Math.abs(Math.hypot((u - 0.02) / 0.18, (v - b) / 0.13) - 1) <
+              0.28 && u > 0.02,
+        );
+        alpha =
+          (face < 1 && face > 0.72) || (ears && !innerEars) || eyes || mouth
+            ? 1
+            : 0;
       } else {
         const head = (u / 0.7) ** 2 + ((v + 0.2) / 0.65) ** 2 < 1;
         const jaw = Math.abs(u) < 0.43 && v > 0.1 && v < 0.8;
