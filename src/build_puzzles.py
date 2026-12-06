@@ -1,6 +1,8 @@
 """Generate the six curated frontend puzzles using Crossword Composer."""
 
+import argparse
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -95,6 +97,90 @@ def build_puzzles() -> list[dict[str, Any]]:
     return puzzles
 
 
+HOLIDAYS = [
+    (
+        "christmas-2026",
+        "Christmas",
+        "2026-12-25",
+        ["MERRY", "JOLLY", "SANTA", "GIFTS", "JESUS"],
+        "stripes",
+        ["#ff0000", "#008000"],
+        "star",
+    ),
+    (
+        "halloween-2026",
+        "Halloween",
+        "2026-10-31",
+        ["GHOST", "GHOUL", "TRICK", "TREAT"],
+        "solid",
+        ["#ff8000"],
+        "skull",
+    ),
+]
+
+
+def build_holidays() -> list[dict[str, Any]]:
+    words = load_words(ROOT / "curated_wordlist.md")
+    cube = Cube.geometry("hollow-punched")
+    result = []
+    for identity, title, date, required, pattern, colors, shape in HOLIDAYS:
+        started = time.monotonic()
+        status, solution = solve(
+            cube,
+            words,
+            encoding="composer",
+            distinct=True,
+            seed=0,
+            time_limit=300,
+            required_words=required,
+        )
+        print(f"{identity}: {status} in {time.monotonic() - started:.3f}s", flush=True)
+        if solution is None:
+            raise RuntimeError(f"Could not generate {identity}: {status}")
+        puzzle = {
+            "id": identity,
+            "releaseDate": date,
+            "collection": "regular",
+            "category": "consistent",
+            "type": "hollow-punched",
+            "seed": 0,
+            "theme": {
+                "title": title,
+                "words": required,
+                "titleStyle": {"pattern": pattern, "colors": colors},
+                "celebrationShape": shape,
+            },
+            "cells": [
+                {"position": list(cell), "letter": letter.upper()}
+                for cell, letter in sorted(solution.letters.items())
+            ],
+            "slots": [
+                {"id": f"{line.axis}:{i}", "cells": line.cells}
+                for i, line in enumerate(cube.lines)
+            ],
+        }
+        puzzle.update(
+            validate_metadata(
+                puzzle, {solution.word(line).upper() for line in cube.lines}
+            )
+        )
+        result.append(puzzle)
+    return result
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--holidays",
+        action="store_true",
+        help="Replace only holiday entries, preserving legacy migration",
+    )
+    args = parser.parse_args()
     output = ROOT / "frontend/src/puzzles.json"
-    output.write_text(json.dumps(build_puzzles(), indent=2) + "\n")
+    if args.holidays:
+        existing = json.loads(output.read_text())
+        identities = {holiday[0] for holiday in HOLIDAYS}
+        puzzles = [p for p in existing if p["id"] not in identities] + build_holidays()
+    else:
+        puzzles = build_puzzles() + build_holidays()
+    output.write_text(json.dumps(puzzles, indent=2) + "\n")

@@ -58,3 +58,36 @@ Newer/Older controls and direction category alongside date and optional name or
 theme-title fallback. Release visibility uses the device's local calendar date.
 Debug's Show future puzzles is session-only, survives puzzle switches and clears
 when debug is disabled. Stage 5 still owns holiday puzzle generation.
+
+## Published holidays (stage 5)
+
+The catalog now includes Christmas and Halloween 2026, both Regular puzzles with
+24 distinct, forward ordered answers on the existing hollow-punched geometry.
+Every explicit theme word is an actual answer. Names are omitted to exercise the
+theme-title fallback. The six legacy IDs, cells and ordered slots remain unchanged.
+
+Reproduce just these entries without erasing the migrated legacy entries:
+
+```sh
+UV_PROJECT_ENVIRONMENT=$PWD/.venv-agent-container uv run python -m src.build_puzzles --holidays
+```
+
+Both use seed 0, the checked-in curated vocabulary plus required words, distinct
+answers and a 300-second timeout. Initial VM generation took 0.713 seconds for
+Christmas and 0.995 seconds for Halloween (excluding native compilation).
+The catalog integration test regenerates both and compares their full serialized
+content. Timing depends on the machine; seeded fills are deterministic.
+Running the builder without `--holidays` regenerates both the original six and
+the holidays; use the holiday-only mode to preserve an existing migration.
+
+The specialized composer retains its original indexed search for unthemed calls.
+For required words it uses crossing arc consistency and distinct-answer pruning,
+then chooses the smallest slot domain or missing-required-word placement domain.
+This avoids exploring complete ordinary fills before discovering that required
+answers cannot fit. Exhaustion remains INFEASIBLE and deadline expiry UNKNOWN.
+The required-word search is designed for the public five-letter composer input.
+
+Main-level tests mock the WebGL app boundary and exercise saved hidden selection,
+session flags across remounts, disposal and future-selection reconciliation.
+Particle appearance remains covered structurally and by existing animation tests;
+this stage does not include visual browser verification.

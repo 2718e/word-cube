@@ -64,3 +64,50 @@ it("handles no released puzzles and uses theme title fallback", () => {
     }),
   ).toContain("Holiday");
 });
+
+it("publishes the holiday metadata and paginates the actual catalog", async () => {
+  const { puzzles } = await import("./puzzle");
+  const catalog = createCatalog(puzzles, () => "2026-12-06");
+  expect(puzzles).toHaveLength(8);
+  expect(catalog.visible()).toHaveLength(7);
+  expect(catalog.visible().some((p) => p.id === "halloween-2026")).toBe(true);
+  expect(catalog.visible().some((p) => p.id === "christmas-2026")).toBe(false);
+  for (const [id, title, date, words, pattern, colors, shape] of [
+    [
+      "christmas-2026",
+      "Christmas",
+      "2026-12-25",
+      ["MERRY", "JOLLY", "SANTA", "GIFTS", "JESUS"],
+      "stripes",
+      ["#ff0000", "#008000"],
+      "star",
+    ],
+    [
+      "halloween-2026",
+      "Halloween",
+      "2026-10-31",
+      ["GHOST", "GHOUL", "TRICK", "TREAT"],
+      "solid",
+      ["#ff8000"],
+      "skull",
+    ],
+  ] as const) {
+    const entry = puzzles.find((p) => p.id === id)!;
+    expect(entry.name).toBeUndefined();
+    expect(entry.collection).toBe("regular");
+    expect(entry.releaseDate).toBe(date);
+    expect(entry.theme).toEqual({
+      title,
+      words,
+      titleStyle: { pattern, colors },
+      celebrationShape: shape,
+    });
+    expect(puzzleLabel(entry)).toContain(title);
+  }
+  catalog.setDebug(true);
+  catalog.setFuture(true);
+  expect(catalog.pages).toBe(2);
+  expect(catalog.items()[0].id).toBe("christmas-2026");
+  catalog.turnPage(1);
+  expect(catalog.items().map((p) => p.id)).toEqual(["halloween-2026"]);
+});

@@ -12,7 +12,12 @@ export const puzzles: Puzzle[] = rawPuzzles.map((raw) => {
     ),
   );
   const metadata = parsePuzzleMetadata(raw, answers);
-  return { ...raw, ...metadata, collection: metadata.collection ?? "regular" };
+  const geometry: Omit<Puzzle, keyof PuzzleMetadata> = raw;
+  return {
+    ...geometry,
+    ...metadata,
+    collection: metadata.collection ?? "regular",
+  };
 });
 export const puzzle = puzzles[0];
 export const faces = [
