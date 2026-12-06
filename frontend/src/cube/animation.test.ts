@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { createAnimation } from "./animation";
 import { faceOrientation } from "../rotation";
 
-function setup(reduced = false) {
+function setup(reduced = false, shape: "spark" | "star" | "skull" = "spark") {
   const frames = new Map<number, FrameRequestCallback>();
   let nextId = 0;
   vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
@@ -20,6 +20,7 @@ function setup(reduced = false) {
   const blockLines = new Map<string, THREE.LineSegments>();
   const glyphs = new Map<string, THREE.Mesh[]>();
   const animation = createAnimation({
+    shapeForSlot: () => shape,
     cube,
     camera: new THREE.PerspectiveCamera(34, 1, 0.1, 100),
     blockLines,
@@ -34,7 +35,16 @@ function setup(reduced = false) {
     frames.delete(entry[0]);
     entry[1](now);
   }
-  return { animation, frames, frame, draw, reduceMotion, blockLines, glyphs };
+  return {
+    animation,
+    frames,
+    frame,
+    draw,
+    reduceMotion,
+    blockLines,
+    glyphs,
+    cube,
+  };
 }
 
 afterEach(() => {
@@ -144,3 +154,56 @@ it("bounces letters along each face's up direction and restores their whole posi
   expect(top.position.equals(top.userData.basePosition)).toBe(true);
   animation.dispose();
 });
+
+it("keeps moving word particles uncullable, overlays tiles and releases GPU resources", () => {
+  vi.spyOn(performance, "now").mockReturnValue(0);
+  const { animation, cube, blockLines, frame } = setup();
+  const cells: [number, number, number][] = [[0, 0, 0]];
+  blockLines.set("0,0,0", new THREE.LineSegments());
+  animation.celebrate([{ id: "word", cells }]);
+  const points = cube.children[0] as THREE.Points<
+    THREE.BufferGeometry,
+    THREE.PointsMaterial
+  >;
+  expect(points.frustumCulled).toBe(false);
+  expect(points.renderOrder).toBe(100);
+  expect(points.material.depthTest).toBe(false);
+  expect(points.material.depthWrite).toBe(false);
+  const geometry = vi.spyOn(points.geometry, "dispose");
+  const material = vi.spyOn(points.material, "dispose");
+  const texture = vi.spyOn(points.material.map!, "dispose");
+  frame(1000);
+  expect(points.geometry.getAttribute("position").getY(0)).not.toBe(0);
+  animation.reset();
+  expect(cube.children).toHaveLength(0);
+  expect(geometry).toHaveBeenCalledOnce();
+  expect(material).toHaveBeenCalledOnce();
+  expect(texture).toHaveBeenCalledOnce();
+  animation.dispose();
+});
+
+it.each(["star", "skull"] as const)(
+  "uses fewer larger %s particles and pauses their lifetime while hidden",
+  (shape) => {
+    const clock = vi.spyOn(performance, "now").mockReturnValue(0);
+    const { animation, cube, blockLines, frame } = setup(false, shape);
+    blockLines.set("0,0,0", new THREE.LineSegments());
+    animation.celebrate([{ id: "word", cells: [[0, 0, 0]] }]);
+    const points = cube.children[0] as THREE.Points<
+      THREE.BufferGeometry,
+      THREE.PointsMaterial
+    >;
+    expect(points.geometry.getAttribute("position").count).toBe(5);
+    expect(points.material.size).toBe(0.55);
+    Object.assign(document, { hidden: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+    clock.mockReturnValue(10000);
+    Object.assign(document, { hidden: false });
+    document.dispatchEvent(new Event("visibilitychange"));
+    frame(10100);
+    expect(cube.children).toContain(points);
+    frame(13000);
+    expect(cube.children).not.toContain(points);
+    animation.dispose();
+  },
+);

@@ -35,3 +35,18 @@ word plus max(0, newly completed word count - 1), including unthemed completions
 shields absorb misses. Catalog policy will sort descending by date, show seven
 entries per page, and optionally expose future dates through debug controls.
 No such behavior is activated by this metadata change.
+
+Stage 3 renders an optional theme heading with a clipped solid or striped title
+and a live found/total count. The app updates it from `gameplayState` on initial
+history load, submission and reset. Unthemed puzzles omit the heading.
+Word celebrations classify each newly completed slot by its ordered answer and
+explicit theme membership, so crossing completions receive the same treatment.
+Normal particles use a glowing spark sprite; theme particles use fewer, larger
+stars or skulls. Moving points disable frustum culling (their initial bounds become
+stale), render above tiles without depth writes, and dispose their sprite textures
+alongside geometry/materials. Hidden-tab time pauses word effects; reduced motion,
+reset and app disposal stop them. Whole-puzzle fireworks retain their own lifecycle.
+
+Next stages can use the existing `name`, `releaseDate`, `collection` and `theme`
+metadata for catalog dates/pagination and holiday fixtures. No catalog policy or
+holiday puzzles are introduced here.
