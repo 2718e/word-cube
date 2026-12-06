@@ -6,6 +6,7 @@ from typing import Any
 
 from src.generate import load_words
 from src.model import Cube
+from src.puzzle_metadata import validate_metadata
 from src.solvers import solve
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ def build_puzzles() -> list[dict[str, Any]]:
     words = load_words(ROOT / "curated_wordlist.md")
     vocabulary = set(words)
     cube = Cube.geometry("hollow-punched")
-    puzzles = []
+    puzzles: list[dict[str, Any]] = []
     for mode in ("consistent", "mixed"):
         candidates = (
             words
@@ -82,6 +83,13 @@ def build_puzzles() -> list[dict[str, Any]]:
                 break
         if count != 3:
             raise RuntimeError(f"Could not generate three {mode} puzzles")
+    for puzzle in puzzles:
+        letters = {tuple(cell["position"]): cell["letter"] for cell in puzzle["cells"]}
+        answers = {
+            "".join(letters[tuple(cell)] for cell in slot["cells"])
+            for slot in puzzle["slots"]
+        }
+        puzzle.update(validate_metadata(puzzle, answers))
     return puzzles
 
 

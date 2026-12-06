@@ -81,13 +81,21 @@ fn solve_step(
     distinct: bool,
     deadline: Instant,
     timed_out: &mut bool,
+    required: &[usize],
 ) -> bool {
     if Instant::now() >= deadline {
         *timed_out = true;
         return false;
     }
+    let missing = required
+        .iter()
+        .filter(|id| !state.words[..step].contains(id))
+        .count();
+    if missing > steps.len() - step {
+        return false;
+    }
     if step >= steps.len() {
-        true
+        missing == 0
     } else {
         let SolverStep {
             index,
@@ -111,7 +119,15 @@ fn solve_step(
                 state.result[*out_slot] = *att;
             }
 
-            if solve_step(state, steps, step + 1, distinct, deadline, timed_out) {
+            if solve_step(
+                state,
+                steps,
+                step + 1,
+                distinct,
+                deadline,
+                timed_out,
+                required,
+            ) {
                 return true;
             }
             if *timed_out {
@@ -128,12 +144,21 @@ pub fn solve(
     dict: &Dictionary,
     distinct: bool,
     deadline: Instant,
+    required: &[usize],
 ) -> (Option<Vec<char>>, bool) {
     let mut state: SolverState = SolverState::new(grid);
     let steps = generate_solver_steps(grid, dict);
 
     let mut timed_out = false;
-    if solve_step(&mut state, &steps, 0, distinct, deadline, &mut timed_out) {
+    if solve_step(
+        &mut state,
+        &steps,
+        0,
+        distinct,
+        deadline,
+        &mut timed_out,
+        required,
+    ) {
         (Some(state.result), false)
     } else {
         (None, timed_out)
@@ -150,14 +175,14 @@ mod tests {
         let grid = Grid::new(vec![vec![0, 1, 2, 3, 4], vec![0, 5, 6, 7, 8]]);
         let dict = Dictionary::from_vec(vec!["apple".into()]);
         let deadline = Instant::now() + Duration::from_secs(1);
-        assert!(solve(&grid, &dict, false, deadline).0.is_some());
-        assert_eq!(solve(&grid, &dict, true, deadline), (None, false));
+        assert!(solve(&grid, &dict, false, deadline, &[]).0.is_some());
+        assert_eq!(solve(&grid, &dict, true, deadline, &[]), (None, false));
     }
 
     #[test]
     fn expired_deadline_is_not_infeasible() {
         let grid = Grid::new(vec![vec![0, 1, 2, 3, 4]]);
         let dict = Dictionary::from_vec(vec!["apple".into()]);
-        assert_eq!(solve(&grid, &dict, true, Instant::now()), (None, true));
+        assert_eq!(solve(&grid, &dict, true, Instant::now(), &[]), (None, true));
     }
 }
