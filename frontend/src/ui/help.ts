@@ -50,7 +50,7 @@ const topics = [
   [
     "Choose a puzzle",
     "☰ → Puzzle ▾",
-    "Open ☰ to choose a puzzle. 'Steady' puzzles read left to right, top to bottom, and front to back. 'Twists' puzzles vary each word’s direction.",
+    "Open ☰ to choose from Regular: released puzzles, newest date first, seven per page. Use Older and Newer to browse dates and names or theme titles. 'Stable' puzzles read left to right, top to bottom, and front to back. 'Twists' puzzles vary each word’s direction.",
   ],
 ];
 export function helpMarkup() {

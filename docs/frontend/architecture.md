@@ -27,7 +27,7 @@ The app creates one evaluator instance and passes it to cube collaborators. Exis
 named guess-helper exports retain the default-puzzle API for compatibility.
 `startApp` returns a disposer for listeners, rendering work and scene resources;
 Vite hot replacement uses it. `main.ts` owns puzzle selection and remembers the
-selected ID. The burger menu groups the catalog by direction category. Selecting a
+selected ID. The burger menu presents the dated Regular catalog with direction labels and pagination. Selecting a
 puzzle disposes the current app and mounts a new evaluator, scene and independently
 stored guess history. Plain TypeScript remains sufficient for these controls.
 
@@ -84,7 +84,7 @@ comes from pinned Wordnik words scored with wordfreq, then human curation; see
 `docs/word-list/pipeline.md`, `src/word_review.py` and `src/curate_words.py`.
 The attribution includes the historical Wordle list notice and Three.js license.
 
-Dialogs own the session-only debug and cheat toggles. The app supplies the answer
+The session catalog owns debug visibility; dialogs own cheat toggles. The app supplies the answer
 for a selected history slot, and cube callbacks run debug animation previews.
 Disabling debug also disables cheats. Debug state is not persisted.
 
@@ -125,3 +125,14 @@ The evaluator remains independent of DOM and storage. No counters are persisted:
 load, reset and puzzle selection derive all state from that puzzle's guesses.
 `isValidGuess(word)` accepts the standard vocabulary or explicit theme words;
 the app passes it to the keyboard so button and physical-key submissions agree.
+
+## Dated catalog (stage 4)
+
+`catalog.ts` owns Regular visibility, local calendar dates, descending release-date
+ordering, seven-entry pages, selection reconciliation and session debug/future
+flags. `main.ts` owns one catalog per session and passes it through the app to
+dialogs. Switching puzzles disposes the app but retains that catalog. Dialogs
+own page rendering and abort-scoped listeners; cheats remain local to each app.
+Disabling debug clears future visibility. Hidden selections fall back to the first
+released puzzle; hidden IDs cannot be selected. An empty catalog mounts an explicit
+empty state without a cube. Dates are evaluated when catalog state is read.

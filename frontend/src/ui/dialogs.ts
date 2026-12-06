@@ -1,24 +1,8 @@
 import { helpMarkup } from "./help";
 import type { slotHistory } from "../guesses";
-import { puzzles, type Puzzle } from "../puzzle";
-export function dialogMarkup(puzzle: Puzzle) {
-  return `<dialog id="help-dialog" aria-labelledby="help-title">${helpMarkup()}</dialog><dialog id="settings" aria-labelledby="settings-title"><button class="dialog-close" aria-label="Close menu">×</button><h1 id="settings-title">Word cube</h1><p>${puzzle.name}</p><label for="puzzle-select">Puzzle</label><select id="puzzle-select">${[
-    ["consistent", "Steady"],
-    ["mixed", "Twists"],
-  ]
-    .map(
-      ([category, label]) =>
-        `<optgroup label="${label}">${puzzles
-          .filter((entry) => entry.category === category)
-          .map(
-            (entry) =>
-              `<option value="${entry.id}" ${entry.id === puzzle.id ? "selected" : ""}>${entry.name}</option>`,
-          )
-          .join("")}</optgroup>`,
-    )
-    .join(
-      "",
-    )}</select><p>Steady: left to right, top to bottom, front to back. Twists: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button></dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
+import { createCatalog, puzzleLabel, type Catalog } from "../catalog";
+export function dialogMarkup() {
+  return `<dialog id="help-dialog" aria-labelledby="help-title">${helpMarkup()}</dialog><dialog id="settings" aria-labelledby="settings-title"><button class="dialog-close" aria-label="Close menu">×</button><h1 id="settings-title">Word cube</h1><p id="catalog-current"></p><label for="puzzle-select">Regular</label><select id="puzzle-select"></select><div><button id="catalog-newer">Newer</button><span id="catalog-page"></span><button id="catalog-older">Older</button></div><p>Stable: left to right, top to bottom, front to back. Twists: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button></dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><label><input id="show-future" type="checkbox">Show future puzzles</label><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
 }
 export function createDialogs(
   root: HTMLElement,
@@ -29,9 +13,56 @@ export function createDialogs(
     onResetPuzzle: () => void;
     onTestWords: () => void;
     onTestPuzzle: () => void;
+    catalog?: Catalog;
+    onCatalogChange?: () => void;
     signal: AbortSignal;
   },
 ) {
+  const catalog = actions.catalog ?? createCatalog();
+  const select = root.querySelector<HTMLSelectElement>("#puzzle-select")!;
+  function renderCatalog() {
+    select.replaceChildren(
+      ...catalog.items().map((puzzle) => {
+        const option = document.createElement("option");
+        option.value = puzzle.id;
+        option.textContent = puzzleLabel(puzzle);
+        option.selected = puzzle.id === catalog.selected;
+        return option;
+      }),
+    );
+    const current = catalog.visible().find((p) => p.id === catalog.selected);
+    root.querySelector("#catalog-current")!.textContent = current
+      ? puzzleLabel(current)
+      : "No puzzles released yet";
+    if (
+      catalog.pages &&
+      !catalog.items().some((p) => p.id === catalog.selected)
+    ) {
+      const placeholder = document.createElement("option");
+      placeholder.textContent = "Choose a puzzle";
+      placeholder.value = "";
+      placeholder.selected = true;
+      placeholder.disabled = true;
+      select.prepend(placeholder);
+    }
+    select.disabled = catalog.pages === 0;
+    if (!catalog.pages) {
+      const empty = document.createElement("option");
+      empty.textContent = "No puzzles released yet";
+      empty.value = "";
+      select.add(empty);
+    }
+    root.querySelector("#catalog-page")!.textContent = catalog.pages
+      ? ` ${catalog.page + 1} / ${catalog.pages} `
+      : "";
+    root.querySelector<HTMLButtonElement>("#catalog-newer")!.disabled =
+      catalog.page === 0;
+    root.querySelector<HTMLButtonElement>("#catalog-older")!.disabled =
+      catalog.page + 1 >= catalog.pages;
+    root.querySelector<HTMLInputElement>("#show-future")!.checked =
+      catalog.future;
+  }
+  renderCatalog();
   const settings = root.querySelector<HTMLDialogElement>("#settings")!;
   const history = root.querySelector<HTMLDialogElement>("#history")!;
   const help = root.querySelector<HTMLDialogElement>("#help-dialog")!;
@@ -44,16 +75,43 @@ export function createDialogs(
       .addEventListener("click", action, { signal: actions.signal });
   listen("#debug", () => debug.showModal());
   listen("#debug-mode", () => {
-    debugButton.hidden = !debugButton.hidden;
-    const enabled = !debugButton.hidden;
-    const toggle = root.querySelector("#debug-mode")!;
-    toggle.setAttribute("aria-pressed", String(enabled));
-    toggle.textContent = enabled ? "Disable debug mode" : "Enable debug mode";
-    if (!enabled) {
+    catalog.setDebug(!catalog.debug);
+    updateDebug();
+    if (!catalog.debug) {
       cheat = false;
       updateCheat();
     }
+    renderCatalog();
+    actions.onCatalogChange?.();
   });
+  function updateDebug() {
+    debugButton.hidden = !catalog.debug;
+    const toggle = root.querySelector("#debug-mode")!;
+    toggle.setAttribute("aria-pressed", String(catalog.debug));
+    toggle.textContent = catalog.debug
+      ? "Disable debug mode"
+      : "Enable debug mode";
+  }
+  updateDebug();
+  listen("#catalog-newer", () => {
+    catalog.turnPage(-1);
+    renderCatalog();
+  });
+  listen("#catalog-older", () => {
+    catalog.turnPage(1);
+    renderCatalog();
+  });
+  root.querySelector("#show-future")!.addEventListener(
+    "change",
+    () => {
+      catalog.setFuture(
+        root.querySelector<HTMLInputElement>("#show-future")!.checked,
+      );
+      renderCatalog();
+      actions.onCatalogChange?.();
+    },
+    { signal: actions.signal },
+  );
   function updateCheat() {
     const button = root.querySelector("#cheat")!;
     button.setAttribute("aria-pressed", String(cheat));
@@ -151,6 +209,7 @@ export function createDialogs(
     "change",
     (event) => {
       const id = (event.target as HTMLSelectElement).value;
+      if (!catalog.select(id)) return;
       settings.close();
       actions.onSelectPuzzle(id);
     },

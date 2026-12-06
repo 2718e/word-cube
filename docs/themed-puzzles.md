@@ -34,7 +34,7 @@ generation. Shields must be derived from history: one per newly completed themed
 word plus max(0, newly completed word count - 1), including unthemed completions;
 shields absorb misses. Catalog policy will sort descending by date, show seven
 entries per page, and optionally expose future dates through debug controls.
-No such behavior is activated by this metadata change.
+Stage 4 activates this catalog policy as described below.
 
 Stage 3 renders an optional theme heading with a clipped solid or striped title
 and a live found/total count. The app updates it from `gameplayState` on initial
@@ -48,5 +48,13 @@ alongside geometry/materials. Hidden-tab time pauses word effects; reduced motio
 reset and app disposal stop them. Whole-puzzle fireworks retain their own lifecycle.
 
 Next stages can use the existing `name`, `releaseDate`, `collection` and `theme`
-metadata for catalog dates/pagination and holiday fixtures. No catalog policy or
-holiday puzzles are introduced here.
+metadata for catalog dates/pagination and holiday fixtures. Stage 4 adds catalog policy; holiday puzzles remain deferred.
+
+Stage 4 backfills the six original IDs with releaseDate 2026-12-06, collection
+regular and Stable 1–3 / Twists 1–3 names; cells and ordered slots are unchanged.
+The builder emits the same metadata on regeneration. Regular lists released
+puzzles by descending date (stable source order for ties), seven per page, with
+Newer/Older controls and direction category alongside date and optional name or
+theme-title fallback. Release visibility uses the device's local calendar date.
+Debug's Show future puzzles is session-only, survives puzzle switches and clears
+when debug is disabled. Stage 5 still owns holiday puzzle generation.

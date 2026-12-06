@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it, vi } from "vitest";
+import { createCatalog } from "../catalog";
 import { puzzle } from "../puzzle";
 import { mountLayout } from "./layout";
 import { createDialogs } from "./dialogs";
@@ -10,7 +11,7 @@ afterEach(() => {
   controllers.length = 0;
   document.body.replaceChildren();
 });
-function setup() {
+function setup(catalog = createCatalog()) {
   const root = document.createElement("div");
   document.body.append(root);
   mountLayout(root, puzzle);
@@ -19,6 +20,7 @@ function setup() {
   const onTestWords = vi.fn(),
     onTestPuzzle = vi.fn();
   const dialogs = createDialogs(root, {
+    catalog,
     signal: lifecycle.signal,
     onSelectPuzzle: vi.fn(),
     onAnimationDuration: vi.fn(),
@@ -116,7 +118,46 @@ it("places reusable attribution last and navigates help with keyboard focus", ()
   expect(root.querySelector("#help-dialog")!.textContent).not.toMatch(
     /mouse|keyboard|mixed puzzles|consistent puzzles/i,
   );
+  expect(root.querySelector("label[for=puzzle-select]")!.textContent).toBe(
+    "Regular",
+  );
+});
+
+it("paginates and keeps session debug visibility across dialog remounts", () => {
+  const catalog = createCatalog(
+    Array.from({ length: 15 }, (_, i) => ({
+      ...puzzle,
+      id: String(i),
+      releaseDate: `2026-12-${String(i + 1).padStart(2, "0")}`,
+    })),
+    () => "2026-12-01",
+  );
+  const first = setup(catalog);
+  first.click("#debug-mode");
+  const toggle = first.root.querySelector<HTMLInputElement>("#show-future")!;
+  toggle.checked = true;
+  toggle.dispatchEvent(new Event("change"));
   expect(
-    [...root.querySelectorAll("optgroup")].map((group) => group.label),
-  ).toEqual(["Steady", "Twists"]);
+    first.root.querySelectorAll("#puzzle-select option:not([disabled])"),
+  ).toHaveLength(7);
+  first.click("#catalog-older");
+  expect(first.root.querySelector("#catalog-page")!.textContent).toContain(
+    "2 / 3",
+  );
+  const select = first.root.querySelector<HTMLSelectElement>("#puzzle-select")!;
+  select.value = "7";
+  select.dispatchEvent(new Event("change"));
+  expect(catalog.selected).toBe("7");
+  first.lifecycle.abort();
+  const next = setup(catalog);
+  expect(next.root.querySelector<HTMLButtonElement>("#debug")!.hidden).toBe(
+    false,
+  );
+  expect(
+    next.root.querySelector<HTMLInputElement>("#show-future")!.checked,
+  ).toBe(true);
+  next.click("#debug-mode");
+  expect(catalog.future).toBe(false);
+  expect(catalog.selected).toBe("0");
+  expect(next.root.querySelectorAll("#puzzle-select option")).toHaveLength(1);
 });

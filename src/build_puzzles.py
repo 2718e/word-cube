@@ -68,7 +68,9 @@ def build_puzzles() -> list[dict[str, Any]]:
             puzzles.append(
                 {
                     "id": f"{mode}-{count:03}",
-                    "name": f"{'Steady' if mode == 'consistent' else 'Twists'} {count}",
+                    "name": f"{'Stable' if mode == 'consistent' else 'Twists'} {count}",
+                    "releaseDate": "2026-12-06",
+                    "collection": "regular",
                     "category": mode,
                     "type": "hollow-punched",
                     "seed": seed,

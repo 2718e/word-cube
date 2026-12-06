@@ -1,7 +1,7 @@
 [
   {
     "id": "consistent-001",
-    "name": "Steady 1",
+    "name": "Stable 1",
     "category": "consistent",
     "type": "hollow-punched",
     "seed": 0,
@@ -544,11 +544,13 @@
           [4, 4, 4]
         ]
       }
-    ]
+    ],
+    "releaseDate": "2026-12-06",
+    "collection": "regular"
   },
   {
     "id": "consistent-002",
-    "name": "Steady 2",
+    "name": "Stable 2",
     "category": "consistent",
     "type": "hollow-punched",
     "seed": 1,
@@ -1091,11 +1093,13 @@
           [4, 4, 4]
         ]
       }
-    ]
+    ],
+    "releaseDate": "2026-12-06",
+    "collection": "regular"
   },
   {
     "id": "consistent-003",
-    "name": "Steady 3",
+    "name": "Stable 3",
     "category": "consistent",
     "type": "hollow-punched",
     "seed": 4,
@@ -1638,7 +1642,9 @@
           [4, 4, 4]
         ]
       }
-    ]
+    ],
+    "releaseDate": "2026-12-06",
+    "collection": "regular"
   },
   {
     "id": "mixed-001",
@@ -2185,7 +2191,9 @@
           [4, 4, 4]
         ]
       }
-    ]
+    ],
+    "releaseDate": "2026-12-06",
+    "collection": "regular"
   },
   {
     "id": "mixed-002",
@@ -2732,7 +2740,9 @@
           [4, 4, 4]
         ]
       }
-    ]
+    ],
+    "releaseDate": "2026-12-06",
+    "collection": "regular"
   },
   {
     "id": "mixed-003",
@@ -3279,6 +3289,8 @@
           [4, 4, 0]
         ]
       }
-    ]
+    ],
+    "releaseDate": "2026-12-06",
+    "collection": "regular"
   }
 ]
