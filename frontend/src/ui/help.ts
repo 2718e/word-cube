@@ -11,7 +11,7 @@ const topics = [
   [
     "Enter a guess",
     wordIllustration("CRANE", true),
-    "Tap a five-letter word using the keys below the cube. The nearest face is selected when you start. Enter submits it to all three glowing lanes. Use ⌫ to delete letters; ↔ / ↕ switches rows and columns.",
+    "Tap a five-letter word using the keys below the cube. The three nearest rows or columns are selected when you start, including across two faces. Enter submits it to all three glowing lanes. Use ⌫ to delete letters; ↔ / ↕ switches rows and columns.",
   ],
   [
     "Yellow clues and dots",

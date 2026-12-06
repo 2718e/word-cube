@@ -1,6 +1,7 @@
 import * as THREE from "three";
-import { faceOrientation, type guessFrame } from "../rotation";
-import { type PuzzleEvaluator, type Direction } from "../guesses";
+import { faceOrientation } from "../rotation";
+import { type PuzzleEvaluator, type Slot, slotKey } from "../guesses";
+import { faces } from "../puzzle";
 import { normals } from "../view";
 import { letterStyles } from "../letter-art";
 import type { createAnimation } from "./animation";
@@ -30,64 +31,56 @@ export function createDraftRenderer(
       }
     }
   }
-  function display(
-    word: string,
-    activeFrame: ReturnType<typeof guessFrame>,
-    direction: Direction,
-  ) {
+  function display(word: string, slots: Slot[]) {
     disposeLetters();
     const invalid = word.length === 5 && !evaluator.isValidGuess(word);
     blue.color.set(invalid ? 0xd94b4b : 0x22aaff);
-    const { face, turn } = activeFrame;
-    letters.quaternion
-      .copy(faceOrientation(face))
-      .multiply(
-        new THREE.Quaternion().setFromAxisAngle(
-          new THREE.Vector3(0, 0, 1),
-          (turn * Math.PI) / 2,
-        ),
-      );
-    letters.position.copy(
-      new THREE.Vector3(...normals[face]).multiplyScalar(2.53),
-    );
-    for (const slot of faceSlots(face, direction, turn)) {
-      [...word].forEach((letter, i) => {
-        const block = new THREE.Mesh(tileGeometry, tileMaterial);
-        const position = slot.cells[i];
-        block.position
-          .set(position[0] - 2, 2 - position[1], 2 - position[2])
-          .sub(letters.position)
-          .applyQuaternion(letters.quaternion.clone().invert());
-        block.position.z = 0;
-        letters.add(block);
-        const outline = new THREE.LineSegments(tileEdges, blue);
-        outline.position.copy(block.position);
-        letters.add(outline);
-        const canvas = document.createElement("canvas");
-        canvas.width = 128;
-        canvas.height = 128;
-        const ctx = canvas.getContext("2d")!;
-        ctx.fillStyle = invalid ? "#e26868" : letterStyles.blue.ink;
-        ctx.shadowColor = invalid ? "#c42828" : letterStyles.blue.glow;
-        ctx.shadowBlur = letterStyles.blue.blur;
-        ctx.font = "bold 88px Arial";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(letter, 64, 68);
-        const texture = new THREE.CanvasTexture(canvas);
-        const glyph = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.78, 0.78),
-          new THREE.MeshBasicMaterial({ map: texture, transparent: true }),
-        );
-        glyph.position.copy(block.position);
-        glyph.position.z = 0.069;
-        // Input lanes rotate to the screen, but letters must match solved glyphs.
-        glyph.quaternion
-          .copy(letters.quaternion)
-          .invert()
-          .multiply(faceOrientation(face));
-        letters.add(glyph);
-      });
+    const selected = new Set(slots.map(slotKey));
+    for (const face of faces) {
+      const orientation = faceOrientation(face);
+      const offset = new THREE.Vector3(...normals[face]).multiplyScalar(0.53);
+      for (const slot of [
+        ...faceSlots(face),
+        ...faceSlots(face, "vertical"),
+      ].filter((slot) => selected.has(slotKey(slot)))) {
+        [...word].forEach((letter, i) => {
+          const block = new THREE.Mesh(tileGeometry, tileMaterial);
+          const position = slot.cells[i];
+          block.position
+            .set(position[0] - 2, 2 - position[1], 2 - position[2])
+            .add(offset);
+          block.quaternion.copy(orientation);
+          letters.add(block);
+          const outline = new THREE.LineSegments(tileEdges, blue);
+          outline.position.copy(block.position);
+          outline.quaternion.copy(orientation);
+          letters.add(outline);
+          const canvas = document.createElement("canvas");
+          canvas.width = 128;
+          canvas.height = 128;
+          const ctx = canvas.getContext("2d")!;
+          ctx.fillStyle = invalid ? "#e26868" : letterStyles.blue.ink;
+          ctx.shadowColor = invalid ? "#c42828" : letterStyles.blue.glow;
+          ctx.shadowBlur = letterStyles.blue.blur;
+          ctx.font = "bold 88px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(letter, 64, 68);
+          const texture = new THREE.CanvasTexture(canvas);
+          const glyph = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.78, 0.78),
+            new THREE.MeshBasicMaterial({ map: texture, transparent: true }),
+          );
+          glyph.position.copy(block.position);
+          glyph.position.addScaledVector(
+            new THREE.Vector3(...normals[face]),
+            0.069,
+          );
+          // Input lanes rotate to the screen, but letters must match solved glyphs.
+          glyph.quaternion.copy(orientation);
+          letters.add(glyph);
+        });
+      }
     }
     schedule();
   }

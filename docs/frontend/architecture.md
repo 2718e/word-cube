@@ -139,3 +139,25 @@ own page rendering and abort-scoped listeners; cheats remain local to each app.
 Disabling debug clears future visibility. Hidden selections fall back to the first
 released puzzle; hidden IDs cannot be selected. An empty catalog mounts an explicit
 empty state without a cube. Dates are evaluated when catalog state is read.
+
+## View-based guess selection
+
+`guess-selection.ts` selects the physical word axis closest to the chosen screen
+horizontal or vertical direction, then ranks parallel puzzle slots by camera-space
+centre depth. The nearest three lines may span neighbouring faces. Equal depths
+use puzzle order for deterministic corner views. `cube.ts` captures the rotation
+at the first draft letter and retains it until the draft clears; switching direction
+uses that captured view. Markers and keyboard exclusions share the same selection.
+Marker fills switch immediately as selection changes. Triangle bases are anchored
+to the block edge. Drafts appear on each surface touched by the selected lines,
+using the puzzle's saved letter order and face glyph orientation.
+
+`cube/triangle-appearance.ts` owns the internally illuminated fill and permanent
+outline. Its `triangleStyle` values expose dimensions in cube units, outline colour,
+interior edge/core colours, intensity and falloff. Increasing length relative to
+half-base makes a triangle pointier. Concentric triangular geometry uses vertex
+colours to shade from a pale centre to a saturated rim, entirely inside the outline;
+there is no halo or glow texture. `createTriangleAppearance` returns a marker factory;
+`markers.ts` owns placement on faces and calls each marker's `setActive`. Outlines
+share the fill silhouette and retain the same colour in both states. Scene disposal
+continues to release all geometry and materials.

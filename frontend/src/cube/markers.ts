@@ -1,14 +1,14 @@
 import * as THREE from "three";
 import { faces } from "../puzzle";
-import { faceOrientation, type guessFrame } from "../rotation";
+import { faceOrientation } from "../rotation";
 import {
   type PuzzleEvaluator,
   slotKey,
   type Slot,
   type Guess,
-  type Direction,
 } from "../guesses";
 import { normals } from "../view";
+import { createTriangleAppearance } from "./triangle-appearance";
 export function createMarkers(
   cube: THREE.Group,
   camera: THREE.Camera,
@@ -17,27 +17,12 @@ export function createMarkers(
   evaluator: PuzzleEvaluator,
 ) {
   const { faceSlots } = evaluator;
-  const markers: {
+  const markers: (ReturnType<ReturnType<typeof createTriangleAppearance>> & {
     face: (typeof faces)[number];
     slot: Slot;
-    triangle: THREE.Mesh<THREE.ShapeGeometry, THREE.MeshBasicMaterial>;
-    outline: THREE.LineLoop;
-    glow: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
     dot: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
-  }[] = [];
-  const glowCanvas = document.createElement("canvas");
-  glowCanvas.width = glowCanvas.height = 128;
-  const glowContext = glowCanvas.getContext("2d")!;
-  glowContext.shadowColor = "#26aeff";
-  glowContext.shadowBlur = 18;
-  glowContext.fillStyle = "#79d7ff";
-  glowContext.beginPath();
-  glowContext.moveTo(66, 64);
-  glowContext.lineTo(48, 46);
-  glowContext.lineTo(48, 82);
-  glowContext.closePath();
-  glowContext.fill();
-  const glowTexture = new THREE.CanvasTexture(glowCanvas);
+  })[] = [];
+  const createTriangle = createTriangleAppearance();
   const hazeCanvas = document.createElement("canvas");
   hazeCanvas.width = hazeCanvas.height = 128;
   const hazeContext = hazeCanvas.getContext("2d")!;
@@ -58,45 +43,10 @@ export function createMarkers(
         );
       const start = local(slot.cells[0]);
       const along = local(slot.cells[1]).sub(start).normalize();
-      const shape = new THREE.Shape();
-      shape.moveTo(0.01, 0);
-      shape.lineTo(-0.09, 0.1);
-      shape.lineTo(-0.09, -0.1);
-      shape.closePath();
-      const triangle = new THREE.Mesh(
-        new THREE.ShapeGeometry(shape),
-        new THREE.MeshBasicMaterial({ color: 0x53c6ff }),
-      );
+      const appearance = createTriangle(start, along);
       const group = new THREE.Group();
       group.quaternion.copy(orientation);
-      triangle.position.copy(start).addScaledVector(along, -0.38);
-      triangle.position.z = 2.48;
-      triangle.rotation.z = Math.atan2(along.y, along.x);
-      group.add(triangle);
-      const outline = new THREE.LineLoop(
-        new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(0.01, 0, 0),
-          new THREE.Vector3(-0.09, 0.1, 0),
-          new THREE.Vector3(-0.09, -0.1, 0),
-        ]),
-        new THREE.LineBasicMaterial({ color: 0x53c6ff }),
-      );
-      outline.position.copy(triangle.position);
-      outline.rotation.copy(triangle.rotation);
-      group.add(outline);
-      const glow = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.7, 0.7),
-        new THREE.MeshBasicMaterial({
-          map: glowTexture,
-          transparent: true,
-          depthWrite: false,
-          opacity: 0,
-        }),
-      );
-      glow.position.copy(triangle.position);
-      glow.position.z += 0.002;
-      glow.rotation.copy(triangle.rotation);
-      group.add(glow);
+      group.add(appearance.triangle, appearance.outline);
       const dot = new THREE.Mesh(
         new THREE.PlaneGeometry(0.38, 0.38),
         new THREE.MeshBasicMaterial({
@@ -110,20 +60,13 @@ export function createMarkers(
       dot.position.z = 2.48;
       group.add(dot);
       cube.add(group);
-      markers.push({ face, slot, triangle, outline, glow, dot });
+      markers.push({ face, slot, ...appearance, dot });
     }
   }
   const markerRay = new THREE.Raycaster();
-  function update(
-    current: ReturnType<typeof guessFrame>,
-    direction: Direction,
-    guesses: Guess[],
-    markerDelta: number,
-  ) {
+  function update(slots: Slot[], guesses: Guess[], markerDelta: number) {
     cube.updateMatrixWorld(true);
-    const selected = new Set(
-      faceSlots(current.face, direction, current.turn).map(slotKey),
-    );
+    const selected = new Set(slots.map(slotKey));
     const towardCamera = camera.position
       .clone()
       .applyQuaternion(cube.quaternion.clone().invert());
@@ -131,12 +74,8 @@ export function createMarkers(
       guesses.flatMap((guess) => guess.slots.map(slotKey)),
     );
     for (const marker of markers) {
-      const active =
-        marker.face === current.face && selected.has(slotKey(marker.slot));
-      marker.triangle.visible = active;
-      marker.outline.visible = !active;
-      marker.glow.material.opacity = active ? 0.9 : 0;
-      marker.triangle.scale.setScalar(active ? 1.12 : 1);
+      const active = selected.has(slotKey(marker.slot));
+      marker.setActive(active);
       const normal = new THREE.Vector3(...normals[marker.face]);
       const world = marker.dot.getWorldPosition(new THREE.Vector3());
       markerRay.set(

@@ -9,6 +9,7 @@ import {
   type Slot,
 } from "../guesses";
 import { guessFrame } from "../rotation";
+import { forwardSlots } from "../guess-selection";
 import type { Face } from "../view";
 import { deriveFeedback } from "./feedback-model";
 import { createFeedbackRenderer } from "./feedback-renderer";
@@ -61,12 +62,18 @@ export function createCube(
   let draft = "";
   let direction: Direction = "horizontal";
   const showMixed = true;
-  let activeFrame = { face: "Front" as Face, turn: 0 };
+  const activeRotation = cube.quaternion.clone();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const feedback = createFeedbackRenderer(cube, edges, blockLines);
   const markers = createMarkers(cube, camera, mesh, reduceMotion, evaluator);
   const currentFrame = () =>
-    draft ? activeFrame : guessFrame(cube.quaternion);
+    guessFrame(draft ? activeRotation : cube.quaternion);
+  const currentSlots = () =>
+    forwardSlots(
+      puzzle.slots as Slot[],
+      draft ? activeRotation : cube.quaternion,
+      direction,
+    );
   const animation = createAnimation({
     shapeForSlot: (slot) => completionShape(puzzle, slot),
     cube,
@@ -75,10 +82,8 @@ export function createCube(
     glyphs: feedback.glyphs,
     reduceMotion,
     update(now, delta) {
-      markers.update(currentFrame(), direction, guesses, delta);
-      options.onSelection(
-        faceSlots(currentFrame().face, direction, currentFrame().turn),
-      );
+      markers.update(currentSlots(), guesses, delta);
+      options.onSelection(currentSlots());
       if (draft && !reduceMotion.matches) draftRenderer.pulse(now);
     },
     draw: () => renderer.render(scene, camera),
@@ -135,11 +140,10 @@ export function createCube(
     setDraft(word: string, nextDirection: Direction, starting: boolean) {
       draft = word;
       direction = nextDirection;
-      if (starting) activeFrame = guessFrame(cube.quaternion);
-      draftRenderer.display(draft, activeFrame, direction);
+      if (starting) activeRotation.copy(cube.quaternion);
+      draftRenderer.display(draft, currentSlots());
     },
-    selectedSlots: () =>
-      faceSlots(activeFrame.face, direction, activeFrame.turn),
+    selectedSlots: currentSlots,
     setGuesses,
     applyGuess(next: Guess[], previous: Guess[], completed: Slot[]) {
       setGuesses(next, previous);
