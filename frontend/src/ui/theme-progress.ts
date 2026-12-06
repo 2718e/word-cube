@@ -7,9 +7,10 @@ export function createThemeProgress(root: HTMLElement, theme?: PuzzleTheme) {
         void progress;
       },
     };
-  const header = document.createElement("section");
-  header.className = "theme-progress";
-  const title = document.createElement("h1");
+  const header = root.querySelector<HTMLElement>(".brand")!;
+  header.replaceChildren();
+  header.classList.add("theme-progress");
+  const title = document.createElement("span");
   title.textContent = theme.title;
   const fill = document.createElement("span");
   fill.className = "theme-title-fill";
@@ -20,15 +21,21 @@ export function createThemeProgress(root: HTMLElement, theme?: PuzzleTheme) {
       ? `repeating-linear-gradient(135deg, ${theme.titleStyle.colors[0]} 0 8px, ${theme.titleStyle.colors[1]} 8px 16px)`
       : theme.titleStyle.colors[0];
   title.append(fill);
-  const count = document.createElement("div");
-  count.setAttribute("role", "status");
-  count.setAttribute("aria-live", "polite");
-  header.append(title, count);
-  root.querySelector("main")!.before(header);
+  header.setAttribute("role", "progressbar");
+  header.setAttribute("aria-label", `${theme.title} themed words`);
+  header.setAttribute("aria-valuemin", "0");
+  header.append(title);
   return {
     update({ completed, total }: { completed: number; total: number }) {
-      fill.style.clipPath = `inset(0 ${100 - (total ? completed / total : 0) * 100}% 0 0)`;
-      count.textContent = `${completed} / ${total} themed words found`;
+      const percent = total ? (completed / total) * 100 : 0;
+      fill.style.clipPath =
+        percent === 0
+          ? "inset(0 100% 0 0)"
+          : percent === 100
+            ? "inset(0)"
+            : `polygon(0 0, ${percent - 3}% 0, ${percent + 3}% 100%, 0 100%)`;
+      header.setAttribute("aria-valuemax", String(total));
+      header.setAttribute("aria-valuenow", String(completed));
     },
   };
 }

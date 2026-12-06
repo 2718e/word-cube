@@ -1,8 +1,9 @@
+import { modalContent } from "./modal";
 import { helpMarkup } from "./help";
 import type { slotHistory } from "../guesses";
 import { createCatalog, puzzleLabel, type Catalog } from "../catalog";
 export function dialogMarkup() {
-  return `<dialog id="help-dialog" aria-labelledby="help-title">${helpMarkup()}</dialog><dialog id="settings" aria-labelledby="settings-title"><button class="dialog-close" aria-label="Close menu">×</button><h1 id="settings-title">Word cube</h1><p id="catalog-current"></p><label for="puzzle-select">Regular</label><select id="puzzle-select"></select><div><button id="catalog-newer">Newer</button><span id="catalog-page"></span><button id="catalog-older">Older</button></div><p>Stable: left to right, top to bottom, front to back. Twists: each word can run either way along its axis. Follow the blue triangles.</p><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button></dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><label><input id="show-future" type="checkbox">Show future puzzles</label><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
+  return `<dialog class="content-modal" id="help-dialog" aria-labelledby="help-title">${helpMarkup()}</dialog><dialog class="content-modal" id="settings" aria-labelledby="settings-title">${modalContent({ titleId: "settings-title", title: "Word cube", closeLabel: "Close menu", content: `<p id="catalog-current"></p><h2 id="puzzle-list-title">Regular</h2><div id="puzzle-list" aria-labelledby="puzzle-list-title"></div><div><button id="catalog-newer">Newer</button><span id="catalog-page"></span><button id="catalog-older">Older</button></div><p>Stable: left to right, top to bottom, front to back. Twists: each word can run either way along its axis. Follow the blue triangles.</p><button id="debug-mode" aria-pressed="false">Enable debug mode</button><button id="reset">Reset view</button><button id="reset-puzzle">Reset puzzle</button>` })}</dialog><dialog id="debug-dialog" aria-labelledby="debug-title"><button class="dialog-close" aria-label="Close debug menu">×</button><h1 id="debug-title">Debug</h1><button id="cheat" aria-pressed="false">Cheat: off</button><label><input id="show-future" type="checkbox">Show future puzzles</label><label class="animation-setting" for="animation-speed">Animation duration <output id="animation-duration">0.6 s</output><input id="animation-speed" type="range" min="0.2" max="1.2" step="0.1" value="0.6"></label><h2>Animation tests</h2><button id="test-words">Single words</button><button id="test-puzzle">Complete puzzle</button></dialog><dialog id="history" aria-labelledby="history-title"><button class="dialog-close" aria-label="Close history">×</button><h1 id="history-title">Guess history</h1><div id="history-rows"></div></dialog>`;
 }
 export function createDialogs(
   root: HTMLElement,
@@ -19,39 +20,26 @@ export function createDialogs(
   },
 ) {
   const catalog = actions.catalog ?? createCatalog();
-  const select = root.querySelector<HTMLSelectElement>("#puzzle-select")!;
+  const list = root.querySelector<HTMLDivElement>("#puzzle-list")!;
   function renderCatalog() {
-    select.replaceChildren(
+    list.replaceChildren(
       ...catalog.items().map((puzzle) => {
-        const option = document.createElement("option");
-        option.value = puzzle.id;
-        option.textContent = puzzleLabel(puzzle);
-        option.selected = puzzle.id === catalog.selected;
-        return option;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.puzzleId = puzzle.id;
+        button.textContent = puzzleLabel(puzzle);
+        button.setAttribute(
+          "aria-pressed",
+          String(puzzle.id === catalog.selected),
+        );
+        return button;
       }),
     );
     const current = catalog.visible().find((p) => p.id === catalog.selected);
     root.querySelector("#catalog-current")!.textContent = current
       ? puzzleLabel(current)
       : "No puzzles released yet";
-    if (
-      catalog.pages &&
-      !catalog.items().some((p) => p.id === catalog.selected)
-    ) {
-      const placeholder = document.createElement("option");
-      placeholder.textContent = "Choose a puzzle";
-      placeholder.value = "";
-      placeholder.selected = true;
-      placeholder.disabled = true;
-      select.prepend(placeholder);
-    }
-    select.disabled = catalog.pages === 0;
-    if (!catalog.pages) {
-      const empty = document.createElement("option");
-      empty.textContent = "No puzzles released yet";
-      empty.value = "";
-      select.add(empty);
-    }
+    if (!catalog.pages) list.textContent = "No puzzles released yet";
     root.querySelector("#catalog-page")!.textContent = catalog.pages
       ? ` ${catalog.page + 1} / ${catalog.pages} `
       : "";
@@ -205,10 +193,13 @@ export function createDialogs(
         { signal: actions.signal },
       ),
     );
-  root.querySelector<HTMLSelectElement>("#puzzle-select")!.addEventListener(
-    "change",
+  list.addEventListener(
+    "click",
     (event) => {
-      const id = (event.target as HTMLSelectElement).value;
+      const id = (event.target as Element).closest<HTMLButtonElement>(
+        "button[data-puzzle-id]",
+      )?.dataset.puzzleId;
+      if (!id) return;
       if (!catalog.select(id)) return;
       settings.close();
       actions.onSelectPuzzle(id);

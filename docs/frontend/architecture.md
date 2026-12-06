@@ -74,6 +74,9 @@ returns where they clarify intent; use human review to assess coherent ownership
 
 ## Alpha help and debug controls
 
+`ui/modal.ts` supplies a reusable title, close button and independently scrolling
+content container for the burger menu and help. Dialog lifecycle and close listeners
+remain owned by `ui/dialogs.ts`.
 `ui/help.ts` builds manually scrollable help sections with a fixed close header
 and previous/next footer. `ui/help-illustrations.ts` renders SVG examples using
 the same letter palette, sizing, layout and dot proportions as the cube's canvas
@@ -119,7 +122,7 @@ Each turn earns one shield per newly completed theme word plus one per completed
 slot after the first. A turn completing no new slots spends a shield before
 adding a miss. `missCount` delegates to this state for compatibility.
 
-`ui/theme-progress.ts` renders the optional theme heading and live count from this progress.
+`ui/theme-progress.ts` renders theme progress as a diagonal colour fill in the title bar, with accessible progress values.
 `cube/word-particles.ts` owns ordered-answer shape selection and procedural sprite textures.
 The evaluator remains independent of DOM and storage. No counters are persisted:
 load, reset and puzzle selection derive all state from that puzzle's guesses.

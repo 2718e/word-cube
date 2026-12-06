@@ -42,3 +42,29 @@ it("keeps draft glyphs aligned with solved letters on every face and quarter tur
       expect(cube.children).toHaveLength(0);
     }
 });
+
+it("uses valid draft styling for theme words outside the dictionary", () => {
+  const context = { fillText: vi.fn(), fillStyle: "" };
+  vi.stubGlobal("document", {
+    createElement: () => ({ getContext: () => context }),
+  });
+  const themed = structuredClone(puzzle);
+  themed.theme = {
+    title: "Test",
+    words: ["ZZZZZ"],
+    titleStyle: { pattern: "solid", colors: ["#ff8000"] },
+    celebrationShape: "star",
+  };
+  const cube = new THREE.Group();
+  const renderer = createDraftRenderer(
+    cube,
+    createPuzzleEvaluator(themed),
+    vi.fn(),
+    vi.fn(),
+  );
+  renderer.display("ZZZZZ", { face: "Front", turn: 0 }, "horizontal");
+  expect(context.fillStyle).not.toBe("#e26868");
+  renderer.display("QQQQQ", { face: "Front", turn: 0 }, "horizontal");
+  expect(context.fillStyle).toBe("#e26868");
+  renderer.dispose();
+});

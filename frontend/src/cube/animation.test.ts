@@ -194,7 +194,7 @@ it.each(["star", "skull"] as const)(
       THREE.PointsMaterial
     >;
     expect(points.geometry.getAttribute("position").count).toBe(5);
-    expect(points.material.size).toBe(0.55);
+    expect(points.material.size).toBe(1.1);
     Object.assign(document, { hidden: true });
     document.dispatchEvent(new Event("visibilitychange"));
     clock.mockReturnValue(10000);

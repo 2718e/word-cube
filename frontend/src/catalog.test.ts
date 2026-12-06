@@ -111,3 +111,17 @@ it("publishes the holiday metadata and paginates the actual catalog", async () =
   catalog.turnPage(1);
   expect(catalog.items().map((p) => p.id)).toEqual(["halloween-2026"]);
 });
+
+it("labels puzzles with only their date and theme or name", () => {
+  expect(
+    puzzleLabel({ ...puzzle, releaseDate: "2026-12-06", name: "Stable 1" }),
+  ).toBe("2026-12-06 · Stable 1");
+  expect(
+    puzzleLabel({
+      ...puzzle,
+      releaseDate: "2026-10-31",
+      name: "Other",
+      theme: { title: "Halloween" } as Puzzle["theme"],
+    }),
+  ).toBe("2026-10-31 · Halloween");
+});

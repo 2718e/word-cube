@@ -70,11 +70,7 @@ export function createCatalog(
 }
 export type Catalog = ReturnType<typeof createCatalog>;
 export function puzzleLabel(puzzle: Puzzle) {
-  return [
-    puzzle.releaseDate,
-    puzzle.name ?? puzzle.theme?.title,
-    puzzle.category === "mixed" ? "Twists" : "Stable",
-  ]
+  return [puzzle.releaseDate, puzzle.theme?.title ?? puzzle.name]
     .filter(Boolean)
     .join(" · ");
 }

@@ -36,9 +36,9 @@ shields absorb misses. Catalog policy will sort descending by date, show seven
 entries per page, and optionally expose future dates through debug controls.
 Stage 4 activates this catalog policy as described below.
 
-Stage 3 renders an optional theme heading with a clipped solid or striped title
-and a live found/total count. The app updates it from `gameplayState` on initial
-history load, submission and reset. Unthemed puzzles omit the heading.
+The title bar displays the centred theme title with a diagonal clipped solid or
+striped progress fill. Numeric progress is exposed to assistive technology. The app updates it from `gameplayState` on initial
+history load, submission and reset. Unthemed puzzles display the wordcube brand.
 Word celebrations classify each newly completed slot by its ordered answer and
 explicit theme membership, so crossing completions receive the same treatment.
 Normal particles use a glowing spark sprite; theme particles use fewer, larger
@@ -54,15 +54,14 @@ Stage 4 backfills the six original IDs with releaseDate 2026-12-06, collection
 regular and Stable 1–3 / Twists 1–3 names; cells and ordered slots are unchanged.
 The builder emits the same metadata on regeneration. Regular lists released
 puzzles by descending date (stable source order for ties), seven per page, with
-Newer/Older controls and direction category alongside date and optional name or
-theme-title fallback. Release visibility uses the device's local calendar date.
+Newer/Older controls and labels containing the date and theme title or name. Release visibility uses the device's local calendar date.
 Debug's Show future puzzles is session-only, survives puzzle switches and clears
 when debug is disabled. The holiday entries below exercise both release states.
 
 ## Published holidays (stage 5)
 
 The catalog now includes Christmas and Halloween 2026, both Regular puzzles with
-24 distinct, forward ordered answers on the existing hollow-punched geometry.
+24 distinct answers that can run either way along their axes on the existing hollow-punched geometry.
 Every explicit theme word is an actual answer. Names are omitted to exercise the
 theme-title fallback. The six legacy IDs, cells and ordered slots remain unchanged.
 
@@ -72,9 +71,12 @@ Reproduce just these entries without erasing the migrated legacy entries:
 UV_PROJECT_ENVIRONMENT=$PWD/.venv-agent-container uv run python -m src.build_puzzles --holidays
 ```
 
-Both use seed 0, the checked-in curated vocabulary plus required words, distinct
-answers and a 300-second timeout. Initial VM generation took 0.713 seconds for
-Christmas and 0.995 seconds for Halloween (excluding native compilation).
+Both use the checked-in curated vocabulary and its reversals plus required words,
+distinct decoded answers and a 300-second timeout per seed. Seeds are tried in
+ascending order starting at zero.
+The CLI generator defaults to `--mode mixed` (twisty); use `--mode consistent`
+for forward-only words. Printed words include their actual starting coordinate.
+
 The catalog integration test regenerates both and compares their full serialized
 content. Timing depends on the machine; seeded fills are deterministic.
 Running the builder without `--holidays` regenerates both the original six and

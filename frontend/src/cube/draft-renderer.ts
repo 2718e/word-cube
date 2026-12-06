@@ -3,7 +3,6 @@ import { faceOrientation, type guessFrame } from "../rotation";
 import { type PuzzleEvaluator, type Direction } from "../guesses";
 import { normals } from "../view";
 import { letterStyles } from "../letter-art";
-import { isValidWord } from "../words";
 import type { createAnimation } from "./animation";
 export function createDraftRenderer(
   cube: THREE.Group,
@@ -37,7 +36,7 @@ export function createDraftRenderer(
     direction: Direction,
   ) {
     disposeLetters();
-    const invalid = word.length === 5 && !isValidWord(word);
+    const invalid = word.length === 5 && !evaluator.isValidGuess(word);
     blue.color.set(invalid ? 0xd94b4b : 0x22aaff);
     const { face, turn } = activeFrame;
     letters.quaternion

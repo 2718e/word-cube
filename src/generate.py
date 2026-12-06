@@ -41,6 +41,12 @@ def main() -> int:
         help="Required five-letter answer (repeatable; composer only)",
     )
     parser.add_argument("--distinct", action="store_true")
+    parser.add_argument(
+        "--mode",
+        choices=("mixed", "consistent"),
+        default="mixed",
+        help="mixed (default): words may run either way; consistent: forward only",
+    )
     parser.add_argument("--time-limit", type=float, default=60)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=1)
@@ -60,6 +66,9 @@ def main() -> int:
     try:
         cube = Cube.geometry(args.geometry)
         words = load_words(args.words)
+        vocabulary = set(words) | {word.lower() for word in args.required_word}
+        if args.mode == "mixed":
+            words = sorted(vocabulary | {word[::-1] for word in vocabulary})
         status, solution = solve(
             cube,
             words,
@@ -85,7 +94,12 @@ def main() -> int:
     print(solution.slices())
     print("\nWords (axis, starting coordinate):")
     for line in cube.lines:
-        print(f"{line.axis} {line.cells[0]}: {solution.word(line)}")
+        answer = solution.word(line)
+        reverse = answer not in vocabulary
+        print(
+            f"{line.axis} {line.cells[-1] if reverse else line.cells[0]}: "
+            f"{answer[::-1] if reverse else answer}"
+        )
     return 0
 
 

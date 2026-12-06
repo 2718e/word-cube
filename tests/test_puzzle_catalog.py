@@ -21,6 +21,8 @@ def test_catalog():
         assert sum(p["category"] == category for p in legacy) == 3
     for puzzle in puzzles:
         assert puzzle["collection"] == "regular"
+        if "theme" in puzzle:
+            assert puzzle["category"] == "mixed"
         if "theme" not in puzzle:
             assert puzzle["releaseDate"] == "2026-12-06"
             label = "Stable" if puzzle["category"] == "consistent" else "Twists"
@@ -60,8 +62,6 @@ def test_legacy_solutions_unchanged():
         "mixed-001": "6ed3d8935441bd89e2c584d56e5375ae3528528c76b0be5aa422f463332bdd3f",
         "mixed-002": "afa601662265b6943608033346d4922fe48b79b5c2ec38bb68904fd5e9e49169",
         "mixed-003": "aa3dabaf4e65e2d525e0f633733500a8adeacaa619b85450332c9f44bd3ef7a0",
-        "christmas-2026": "809cea632789e45189f04014a9868c474a2c7c7a91c681995aea4e27d84ca423",
-        "halloween-2026": "96d8b940755da5375d20df777f606168160e40d1fb2e8f9e9f3a81afe33cb0db",
     }
     for puzzle in puzzles:
         if puzzle["id"] in expected:

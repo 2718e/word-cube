@@ -102,7 +102,7 @@ export function createAnimation(options: {
       const particles = new THREE.Points(
         geometry,
         new THREE.PointsMaterial({
-          size: shape === "spark" ? 0.24 : 0.55,
+          size: shape === "spark" ? 0.48 : 1.1,
           map: particleTexture(shape),
           alphaTest: 0.01,
           depthWrite: false,

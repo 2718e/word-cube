@@ -125,25 +125,50 @@ def build_holidays() -> list[dict[str, Any]]:
     result = []
     for identity, title, date, required, pattern, colors, shape in HOLIDAYS:
         started = time.monotonic()
-        status, solution = solve(
-            cube,
-            words,
-            encoding="composer",
-            distinct=True,
-            seed=0,
-            time_limit=300,
-            required_words=required,
-        )
-        print(f"{identity}: {status} in {time.monotonic() - started:.3f}s", flush=True)
-        if solution is None:
+        vocabulary = set(words) | {word.lower() for word in required}
+        candidates = sorted(vocabulary | {word[::-1] for word in vocabulary})
+        for seed in range(100):
+            status, solution = solve(
+                cube,
+                candidates,
+                encoding="composer",
+                distinct=True,
+                seed=seed,
+                time_limit=300,
+                required_words=required,
+            )
+            print(
+                f"{identity} seed {seed}: {status} in {time.monotonic() - started:.3f}s",
+                flush=True,
+            )
+            if solution is None:
+                continue
+            slots = []
+            answers = []
+            for i, line in enumerate(cube.lines):
+                answer = solution.word(line)
+                reverse = answer not in vocabulary
+                answers.append(answer[::-1] if reverse else answer)
+                slots.append(
+                    {
+                        "id": f"{line.axis}:{i}",
+                        "cells": line.cells[::-1] if reverse else line.cells,
+                    }
+                )
+            if len(set(answers)) == len(answers) and any(
+                slot["cells"][0] > slot["cells"][-1] for slot in slots
+            ):
+                break
+        else:
             raise RuntimeError(f"Could not generate {identity}: {status}")
+        assert solution is not None
         puzzle = {
             "id": identity,
             "releaseDate": date,
             "collection": "regular",
-            "category": "consistent",
+            "category": "mixed",
             "type": "hollow-punched",
-            "seed": 0,
+            "seed": seed,
             "theme": {
                 "title": title,
                 "words": required,
@@ -154,16 +179,9 @@ def build_holidays() -> list[dict[str, Any]]:
                 {"position": list(cell), "letter": letter.upper()}
                 for cell, letter in sorted(solution.letters.items())
             ],
-            "slots": [
-                {"id": f"{line.axis}:{i}", "cells": line.cells}
-                for i, line in enumerate(cube.lines)
-            ],
+            "slots": slots,
         }
-        puzzle.update(
-            validate_metadata(
-                puzzle, {solution.word(line).upper() for line in cube.lines}
-            )
-        )
+        puzzle.update(validate_metadata(puzzle, {answer.upper() for answer in answers}))
         result.append(puzzle)
     return result
 

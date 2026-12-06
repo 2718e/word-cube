@@ -37,6 +37,9 @@ it("enables the debug entry, controls cheats, closes before animation tests, and
   const { root, lifecycle, dialogs, click, onTestWords, onTestPuzzle } =
     setup();
   expect(root.querySelector<HTMLButtonElement>("#debug")!.hidden).toBe(true);
+  expect(root.querySelector("#debug-dialog #animation-speed")).not.toBeNull();
+  expect(root.querySelector("#settings #animation-speed")).toBeNull();
+  expect(root.querySelector("select")).toBeNull();
   expect(root.querySelector("#clear")).toBeNull();
   expect(root.querySelector("#mixed-feedback")).toBeNull();
   click("#debug-mode");
@@ -118,9 +121,7 @@ it("places reusable attribution last and navigates help with keyboard focus", ()
   expect(root.querySelector("#help-dialog")!.textContent).not.toMatch(
     /mouse|keyboard|mixed puzzles|consistent puzzles/i,
   );
-  expect(root.querySelector("label[for=puzzle-select]")!.textContent).toBe(
-    "Regular",
-  );
+  expect(root.querySelector("#puzzle-list-title")!.textContent).toBe("Regular");
 });
 
 it("paginates and keeps session debug visibility across dialog remounts", () => {
@@ -137,16 +138,12 @@ it("paginates and keeps session debug visibility across dialog remounts", () => 
   const toggle = first.root.querySelector<HTMLInputElement>("#show-future")!;
   toggle.checked = true;
   toggle.dispatchEvent(new Event("change"));
-  expect(
-    first.root.querySelectorAll("#puzzle-select option:not([disabled])"),
-  ).toHaveLength(7);
+  expect(first.root.querySelectorAll("#puzzle-list button")).toHaveLength(7);
   first.click("#catalog-older");
   expect(first.root.querySelector("#catalog-page")!.textContent).toContain(
     "2 / 3",
   );
-  const select = first.root.querySelector<HTMLSelectElement>("#puzzle-select")!;
-  select.value = "7";
-  select.dispatchEvent(new Event("change"));
+  first.click('#puzzle-list button[data-puzzle-id="7"]');
   expect(catalog.selected).toBe("7");
   first.lifecycle.abort();
   const next = setup(catalog);
@@ -159,5 +156,45 @@ it("paginates and keeps session debug visibility across dialog remounts", () => 
   next.click("#debug-mode");
   expect(catalog.future).toBe(false);
   expect(catalog.selected).toBe("0");
-  expect(next.root.querySelectorAll("#puzzle-select option")).toHaveLength(1);
+  expect(next.root.querySelectorAll("#puzzle-list button")).toHaveLength(1);
+});
+
+it("keeps shared modal headings and close controls outside scrolling content", () => {
+  const { root, click, dialogs } = setup();
+  for (const id of ["settings", "help-dialog"]) {
+    const modal = root.querySelector(`#${id}`)!;
+    expect(modal.classList.contains("content-modal")).toBe(true);
+    expect(modal.querySelector(":scope > .modal-header h1")).not.toBeNull();
+    expect(
+      modal.querySelector(":scope > .modal-header .dialog-close"),
+    ).not.toBeNull();
+    expect(modal.querySelector(".modal-scroll .dialog-close")).toBeNull();
+  }
+  expect(
+    root.querySelector("#settings .modal-scroll #puzzle-list"),
+  ).not.toBeNull();
+  click("#menu");
+  expect(dialogs.isOpen()).toBe(true);
+  click("#settings .modal-header .dialog-close");
+  expect(dialogs.isOpen()).toBe(false);
+});
+
+it("shows the misses and shields example while preserving the explanatory text", () => {
+  const { root } = setup();
+  const section = root.querySelector("#help-topic-6")!;
+  expect(section.querySelector("h2")!.textContent).toBe(
+    "7. Misses and Shields",
+  );
+  expect(section.querySelector(".help-illustration")!.textContent).toContain(
+    "Miss: 3",
+  );
+  expect(
+    section.querySelector(".help-illustration .shields svg"),
+  ).not.toBeNull();
+  expect(
+    section.querySelector(".help-illustration .shields")!.textContent,
+  ).toContain(": 2");
+  expect(section.querySelector("p")!.textContent).toBe(
+    "A guess that completes no new words spends one shield, or adds one miss if you have no shields. Completing a themed word earns one shield. Completing multiple words in one guess earns one extra shield per word after the first, stacking with theme rewards. Crossing letters count too. Complete the puzzle with the fewest misses.",
+  );
 });

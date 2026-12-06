@@ -71,26 +71,26 @@ it("submits out-of-dictionary themed answers and restores, resets and isolates s
     false,
   );
   root.querySelector<HTMLButtonElement>("#submit")!.click();
-  expect(root.querySelector(".theme-progress")!.textContent).toContain(
-    "1 / 1 themed words found",
-  );
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("1");
   expect(root.querySelector("#shield-count")!.textContent).toBe("1");
   app.dispose();
   app = startApp(root, custom);
-  expect(root.querySelector(".theme-progress")!.textContent).toContain(
-    "1 / 1 themed words found",
-  );
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("1");
   expect(root.querySelector("#shield-count")!.textContent).toBe("1");
   root.querySelector<HTMLButtonElement>("#reset-puzzle")!.click();
-  expect(root.querySelector(".theme-progress")!.textContent).toContain(
-    "0 / 1 themed words found",
-  );
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("0");
   expect(root.querySelector("#shield-count")!.textContent).toBe("0");
   app.dispose();
   app = startApp(root, custom);
-  expect(root.querySelector(".theme-progress")!.textContent).toContain(
-    "0 / 1 themed words found",
-  );
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("0");
   expect(root.querySelector("#shield-count")!.textContent).toBe("0");
   app.dispose();
   app = startApp(root, puzzle);
