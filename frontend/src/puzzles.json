@@ -1,1663 +1,32 @@
 [
   {
-    "id": "consistent-001",
-    "name": "Steady 1",
-    "category": "consistent",
-    "type": "hollow-punched",
-    "seed": 0,
-    "cells": [
-      {
-        "position": [0, 0, 0],
-        "letter": "C"
-      },
-      {
-        "position": [0, 0, 1],
-        "letter": "R"
-      },
-      {
-        "position": [0, 0, 2],
-        "letter": "A"
-      },
-      {
-        "position": [0, 0, 3],
-        "letter": "I"
-      },
-      {
-        "position": [0, 0, 4],
-        "letter": "C"
-      },
-      {
-        "position": [0, 1, 0],
-        "letter": "A"
-      },
-      {
-        "position": [0, 1, 2],
-        "letter": "L"
-      },
-      {
-        "position": [0, 1, 4],
-        "letter": "R"
-      },
-      {
-        "position": [0, 2, 0],
-        "letter": "D"
-      },
-      {
-        "position": [0, 2, 1],
-        "letter": "O"
-      },
-      {
-        "position": [0, 2, 2],
-        "letter": "L"
-      },
-      {
-        "position": [0, 2, 3],
-        "letter": "C"
-      },
-      {
-        "position": [0, 2, 4],
-        "letter": "E"
-      },
-      {
-        "position": [0, 3, 0],
-        "letter": "R"
-      },
-      {
-        "position": [0, 3, 2],
-        "letter": "O"
-      },
-      {
-        "position": [0, 3, 4],
-        "letter": "E"
-      },
-      {
-        "position": [0, 4, 0],
-        "letter": "E"
-      },
-      {
-        "position": [0, 4, 1],
-        "letter": "X"
-      },
-      {
-        "position": [0, 4, 2],
-        "letter": "T"
-      },
-      {
-        "position": [0, 4, 3],
-        "letter": "O"
-      },
-      {
-        "position": [0, 4, 4],
-        "letter": "L"
-      },
-      {
-        "position": [1, 0, 0],
-        "letter": "A"
-      },
-      {
-        "position": [1, 0, 2],
-        "letter": "S"
-      },
-      {
-        "position": [1, 0, 4],
-        "letter": "U"
-      },
-      {
-        "position": [1, 2, 0],
-        "letter": "E"
-      },
-      {
-        "position": [1, 2, 4],
-        "letter": "U"
-      },
-      {
-        "position": [1, 4, 0],
-        "letter": "X"
-      },
-      {
-        "position": [1, 4, 2],
-        "letter": "A"
-      },
-      {
-        "position": [1, 4, 4],
-        "letter": "O"
-      },
-      {
-        "position": [2, 0, 0],
-        "letter": "R"
-      },
-      {
-        "position": [2, 0, 1],
-        "letter": "E"
-      },
-      {
-        "position": [2, 0, 2],
-        "letter": "H"
-      },
-      {
-        "position": [2, 0, 3],
-        "letter": "A"
-      },
-      {
-        "position": [2, 0, 4],
-        "letter": "B"
-      },
-      {
-        "position": [2, 1, 0],
-        "letter": "E"
-      },
-      {
-        "position": [2, 1, 4],
-        "letter": "O"
-      },
-      {
-        "position": [2, 2, 0],
-        "letter": "C"
-      },
-      {
-        "position": [2, 2, 4],
-        "letter": "R"
-      },
-      {
-        "position": [2, 3, 0],
-        "letter": "A"
-      },
-      {
-        "position": [2, 3, 4],
-        "letter": "I"
-      },
-      {
-        "position": [2, 4, 0],
-        "letter": "P"
-      },
-      {
-        "position": [2, 4, 1],
-        "letter": "U"
-      },
-      {
-        "position": [2, 4, 2],
-        "letter": "B"
-      },
-      {
-        "position": [2, 4, 3],
-        "letter": "I"
-      },
-      {
-        "position": [2, 4, 4],
-        "letter": "C"
-      },
-      {
-        "position": [3, 0, 0],
-        "letter": "O"
-      },
-      {
-        "position": [3, 0, 2],
-        "letter": "E"
-      },
-      {
-        "position": [3, 0, 4],
-        "letter": "I"
-      },
-      {
-        "position": [3, 2, 0],
-        "letter": "A"
-      },
-      {
-        "position": [3, 2, 4],
-        "letter": "O"
-      },
-      {
-        "position": [3, 4, 0],
-        "letter": "A"
-      },
-      {
-        "position": [3, 4, 2],
-        "letter": "O"
-      },
-      {
-        "position": [3, 4, 4],
-        "letter": "O"
-      },
-      {
-        "position": [4, 0, 0],
-        "letter": "B"
-      },
-      {
-        "position": [4, 0, 1],
-        "letter": "A"
-      },
-      {
-        "position": [4, 0, 2],
-        "letter": "S"
-      },
-      {
-        "position": [4, 0, 3],
-        "letter": "I"
-      },
-      {
-        "position": [4, 0, 4],
-        "letter": "C"
-      },
-      {
-        "position": [4, 1, 0],
-        "letter": "E"
-      },
-      {
-        "position": [4, 1, 2],
-        "letter": "A"
-      },
-      {
-        "position": [4, 1, 4],
-        "letter": "U"
-      },
-      {
-        "position": [4, 2, 0],
-        "letter": "F"
-      },
-      {
-        "position": [4, 2, 1],
-        "letter": "O"
-      },
-      {
-        "position": [4, 2, 2],
-        "letter": "N"
-      },
-      {
-        "position": [4, 2, 3],
-        "letter": "T"
-      },
-      {
-        "position": [4, 2, 4],
-        "letter": "S"
-      },
-      {
-        "position": [4, 3, 0],
-        "letter": "I"
-      },
-      {
-        "position": [4, 3, 2],
-        "letter": "G"
-      },
-      {
-        "position": [4, 3, 4],
-        "letter": "P"
-      },
-      {
-        "position": [4, 4, 0],
-        "letter": "T"
-      },
-      {
-        "position": [4, 4, 1],
-        "letter": "R"
-      },
-      {
-        "position": [4, 4, 2],
-        "letter": "O"
-      },
-      {
-        "position": [4, 4, 3],
-        "letter": "T"
-      },
-      {
-        "position": [4, 4, 4],
-        "letter": "S"
-      }
-    ],
-    "slots": [
-      {
-        "id": "x:0",
-        "cells": [
-          [0, 0, 0],
-          [1, 0, 0],
-          [2, 0, 0],
-          [3, 0, 0],
-          [4, 0, 0]
-        ]
-      },
-      {
-        "id": "x:1",
-        "cells": [
-          [0, 0, 2],
-          [1, 0, 2],
-          [2, 0, 2],
-          [3, 0, 2],
-          [4, 0, 2]
-        ]
-      },
-      {
-        "id": "x:2",
-        "cells": [
-          [0, 0, 4],
-          [1, 0, 4],
-          [2, 0, 4],
-          [3, 0, 4],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "x:3",
-        "cells": [
-          [0, 2, 0],
-          [1, 2, 0],
-          [2, 2, 0],
-          [3, 2, 0],
-          [4, 2, 0]
-        ]
-      },
-      {
-        "id": "x:4",
-        "cells": [
-          [0, 2, 4],
-          [1, 2, 4],
-          [2, 2, 4],
-          [3, 2, 4],
-          [4, 2, 4]
-        ]
-      },
-      {
-        "id": "x:5",
-        "cells": [
-          [0, 4, 0],
-          [1, 4, 0],
-          [2, 4, 0],
-          [3, 4, 0],
-          [4, 4, 0]
-        ]
-      },
-      {
-        "id": "x:6",
-        "cells": [
-          [0, 4, 2],
-          [1, 4, 2],
-          [2, 4, 2],
-          [3, 4, 2],
-          [4, 4, 2]
-        ]
-      },
-      {
-        "id": "x:7",
-        "cells": [
-          [0, 4, 4],
-          [1, 4, 4],
-          [2, 4, 4],
-          [3, 4, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "y:8",
-        "cells": [
-          [0, 0, 0],
-          [0, 1, 0],
-          [0, 2, 0],
-          [0, 3, 0],
-          [0, 4, 0]
-        ]
-      },
-      {
-        "id": "y:9",
-        "cells": [
-          [0, 0, 2],
-          [0, 1, 2],
-          [0, 2, 2],
-          [0, 3, 2],
-          [0, 4, 2]
-        ]
-      },
-      {
-        "id": "y:10",
-        "cells": [
-          [0, 0, 4],
-          [0, 1, 4],
-          [0, 2, 4],
-          [0, 3, 4],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "y:11",
-        "cells": [
-          [2, 0, 0],
-          [2, 1, 0],
-          [2, 2, 0],
-          [2, 3, 0],
-          [2, 4, 0]
-        ]
-      },
-      {
-        "id": "y:12",
-        "cells": [
-          [2, 0, 4],
-          [2, 1, 4],
-          [2, 2, 4],
-          [2, 3, 4],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "y:13",
-        "cells": [
-          [4, 0, 0],
-          [4, 1, 0],
-          [4, 2, 0],
-          [4, 3, 0],
-          [4, 4, 0]
-        ]
-      },
-      {
-        "id": "y:14",
-        "cells": [
-          [4, 0, 2],
-          [4, 1, 2],
-          [4, 2, 2],
-          [4, 3, 2],
-          [4, 4, 2]
-        ]
-      },
-      {
-        "id": "y:15",
-        "cells": [
-          [4, 0, 4],
-          [4, 1, 4],
-          [4, 2, 4],
-          [4, 3, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "z:16",
-        "cells": [
-          [0, 0, 0],
-          [0, 0, 1],
-          [0, 0, 2],
-          [0, 0, 3],
-          [0, 0, 4]
-        ]
-      },
-      {
-        "id": "z:17",
-        "cells": [
-          [0, 2, 0],
-          [0, 2, 1],
-          [0, 2, 2],
-          [0, 2, 3],
-          [0, 2, 4]
-        ]
-      },
-      {
-        "id": "z:18",
-        "cells": [
-          [0, 4, 0],
-          [0, 4, 1],
-          [0, 4, 2],
-          [0, 4, 3],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "z:19",
-        "cells": [
-          [2, 0, 0],
-          [2, 0, 1],
-          [2, 0, 2],
-          [2, 0, 3],
-          [2, 0, 4]
-        ]
-      },
-      {
-        "id": "z:20",
-        "cells": [
-          [2, 4, 0],
-          [2, 4, 1],
-          [2, 4, 2],
-          [2, 4, 3],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "z:21",
-        "cells": [
-          [4, 0, 0],
-          [4, 0, 1],
-          [4, 0, 2],
-          [4, 0, 3],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "z:22",
-        "cells": [
-          [4, 2, 0],
-          [4, 2, 1],
-          [4, 2, 2],
-          [4, 2, 3],
-          [4, 2, 4]
-        ]
-      },
-      {
-        "id": "z:23",
-        "cells": [
-          [4, 4, 0],
-          [4, 4, 1],
-          [4, 4, 2],
-          [4, 4, 3],
-          [4, 4, 4]
-        ]
-      }
-    ]
-  },
-  {
-    "id": "consistent-002",
-    "name": "Steady 2",
-    "category": "consistent",
-    "type": "hollow-punched",
-    "seed": 1,
-    "cells": [
-      {
-        "position": [0, 0, 0],
-        "letter": "A"
-      },
-      {
-        "position": [0, 0, 1],
-        "letter": "N"
-      },
-      {
-        "position": [0, 0, 2],
-        "letter": "T"
-      },
-      {
-        "position": [0, 0, 3],
-        "letter": "I"
-      },
-      {
-        "position": [0, 0, 4],
-        "letter": "C"
-      },
-      {
-        "position": [0, 1, 0],
-        "letter": "S"
-      },
-      {
-        "position": [0, 1, 2],
-        "letter": "U"
-      },
-      {
-        "position": [0, 1, 4],
-        "letter": "U"
-      },
-      {
-        "position": [0, 2, 0],
-        "letter": "K"
-      },
-      {
-        "position": [0, 2, 1],
-        "letter": "A"
-      },
-      {
-        "position": [0, 2, 2],
-        "letter": "B"
-      },
-      {
-        "position": [0, 2, 3],
-        "letter": "O"
-      },
-      {
-        "position": [0, 2, 4],
-        "letter": "B"
-      },
-      {
-        "position": [0, 3, 0],
-        "letter": "E"
-      },
-      {
-        "position": [0, 3, 2],
-        "letter": "A"
-      },
-      {
-        "position": [0, 3, 4],
-        "letter": "E"
-      },
-      {
-        "position": [0, 4, 0],
-        "letter": "W"
-      },
-      {
-        "position": [0, 4, 1],
-        "letter": "I"
-      },
-      {
-        "position": [0, 4, 2],
-        "letter": "S"
-      },
-      {
-        "position": [0, 4, 3],
-        "letter": "E"
-      },
-      {
-        "position": [0, 4, 4],
-        "letter": "D"
-      },
-      {
-        "position": [1, 0, 0],
-        "letter": "V"
-      },
-      {
-        "position": [1, 0, 2],
-        "letter": "W"
-      },
-      {
-        "position": [1, 0, 4],
-        "letter": "R"
-      },
-      {
-        "position": [1, 2, 0],
-        "letter": "R"
-      },
-      {
-        "position": [1, 2, 4],
-        "letter": "U"
-      },
-      {
-        "position": [1, 4, 0],
-        "letter": "H"
-      },
-      {
-        "position": [1, 4, 2],
-        "letter": "A"
-      },
-      {
-        "position": [1, 4, 4],
-        "letter": "A"
-      },
-      {
-        "position": [2, 0, 0],
-        "letter": "E"
-      },
-      {
-        "position": [2, 0, 1],
-        "letter": "D"
-      },
-      {
-        "position": [2, 0, 2],
-        "letter": "E"
-      },
-      {
-        "position": [2, 0, 3],
-        "letter": "M"
-      },
-      {
-        "position": [2, 0, 4],
-        "letter": "A"
-      },
-      {
-        "position": [2, 1, 0],
-        "letter": "R"
-      },
-      {
-        "position": [2, 1, 4],
-        "letter": "G"
-      },
-      {
-        "position": [2, 2, 0],
-        "letter": "O"
-      },
-      {
-        "position": [2, 2, 4],
-        "letter": "L"
-      },
-      {
-        "position": [2, 3, 0],
-        "letter": "D"
-      },
-      {
-        "position": [2, 3, 4],
-        "letter": "O"
-      },
-      {
-        "position": [2, 4, 0],
-        "letter": "E"
-      },
-      {
-        "position": [2, 4, 1],
-        "letter": "L"
-      },
-      {
-        "position": [2, 4, 2],
-        "letter": "B"
-      },
-      {
-        "position": [2, 4, 3],
-        "letter": "O"
-      },
-      {
-        "position": [2, 4, 4],
-        "letter": "W"
-      },
-      {
-        "position": [3, 0, 0],
-        "letter": "R"
-      },
-      {
-        "position": [3, 0, 2],
-        "letter": "R"
-      },
-      {
-        "position": [3, 0, 4],
-        "letter": "I"
-      },
-      {
-        "position": [3, 2, 0],
-        "letter": "N"
-      },
-      {
-        "position": [3, 2, 4],
-        "letter": "L"
-      },
-      {
-        "position": [3, 4, 0],
-        "letter": "L"
-      },
-      {
-        "position": [3, 4, 2],
-        "letter": "L"
-      },
-      {
-        "position": [3, 4, 4],
-        "letter": "N"
-      },
-      {
-        "position": [4, 0, 0],
-        "letter": "T"
-      },
-      {
-        "position": [4, 0, 1],
-        "letter": "O"
-      },
-      {
-        "position": [4, 0, 2],
-        "letter": "P"
-      },
-      {
-        "position": [4, 0, 3],
-        "letter": "I"
-      },
-      {
-        "position": [4, 0, 4],
-        "letter": "C"
-      },
-      {
-        "position": [4, 1, 0],
-        "letter": "R"
-      },
-      {
-        "position": [4, 1, 2],
-        "letter": "I"
-      },
-      {
-        "position": [4, 1, 4],
-        "letter": "R"
-      },
-      {
-        "position": [4, 2, 0],
-        "letter": "A"
-      },
-      {
-        "position": [4, 2, 1],
-        "letter": "R"
-      },
-      {
-        "position": [4, 2, 2],
-        "letter": "E"
-      },
-      {
-        "position": [4, 2, 3],
-        "letter": "N"
-      },
-      {
-        "position": [4, 2, 4],
-        "letter": "A"
-      },
-      {
-        "position": [4, 3, 0],
-        "letter": "M"
-      },
-      {
-        "position": [4, 3, 2],
-        "letter": "C"
-      },
-      {
-        "position": [4, 3, 4],
-        "letter": "G"
-      },
-      {
-        "position": [4, 4, 0],
-        "letter": "P"
-      },
-      {
-        "position": [4, 4, 1],
-        "letter": "E"
-      },
-      {
-        "position": [4, 4, 2],
-        "letter": "E"
-      },
-      {
-        "position": [4, 4, 3],
-        "letter": "L"
-      },
-      {
-        "position": [4, 4, 4],
-        "letter": "S"
-      }
-    ],
-    "slots": [
-      {
-        "id": "x:0",
-        "cells": [
-          [0, 0, 0],
-          [1, 0, 0],
-          [2, 0, 0],
-          [3, 0, 0],
-          [4, 0, 0]
-        ]
-      },
-      {
-        "id": "x:1",
-        "cells": [
-          [0, 0, 2],
-          [1, 0, 2],
-          [2, 0, 2],
-          [3, 0, 2],
-          [4, 0, 2]
-        ]
-      },
-      {
-        "id": "x:2",
-        "cells": [
-          [0, 0, 4],
-          [1, 0, 4],
-          [2, 0, 4],
-          [3, 0, 4],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "x:3",
-        "cells": [
-          [0, 2, 0],
-          [1, 2, 0],
-          [2, 2, 0],
-          [3, 2, 0],
-          [4, 2, 0]
-        ]
-      },
-      {
-        "id": "x:4",
-        "cells": [
-          [0, 2, 4],
-          [1, 2, 4],
-          [2, 2, 4],
-          [3, 2, 4],
-          [4, 2, 4]
-        ]
-      },
-      {
-        "id": "x:5",
-        "cells": [
-          [0, 4, 0],
-          [1, 4, 0],
-          [2, 4, 0],
-          [3, 4, 0],
-          [4, 4, 0]
-        ]
-      },
-      {
-        "id": "x:6",
-        "cells": [
-          [0, 4, 2],
-          [1, 4, 2],
-          [2, 4, 2],
-          [3, 4, 2],
-          [4, 4, 2]
-        ]
-      },
-      {
-        "id": "x:7",
-        "cells": [
-          [0, 4, 4],
-          [1, 4, 4],
-          [2, 4, 4],
-          [3, 4, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "y:8",
-        "cells": [
-          [0, 0, 0],
-          [0, 1, 0],
-          [0, 2, 0],
-          [0, 3, 0],
-          [0, 4, 0]
-        ]
-      },
-      {
-        "id": "y:9",
-        "cells": [
-          [0, 0, 2],
-          [0, 1, 2],
-          [0, 2, 2],
-          [0, 3, 2],
-          [0, 4, 2]
-        ]
-      },
-      {
-        "id": "y:10",
-        "cells": [
-          [0, 0, 4],
-          [0, 1, 4],
-          [0, 2, 4],
-          [0, 3, 4],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "y:11",
-        "cells": [
-          [2, 0, 0],
-          [2, 1, 0],
-          [2, 2, 0],
-          [2, 3, 0],
-          [2, 4, 0]
-        ]
-      },
-      {
-        "id": "y:12",
-        "cells": [
-          [2, 0, 4],
-          [2, 1, 4],
-          [2, 2, 4],
-          [2, 3, 4],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "y:13",
-        "cells": [
-          [4, 0, 0],
-          [4, 1, 0],
-          [4, 2, 0],
-          [4, 3, 0],
-          [4, 4, 0]
-        ]
-      },
-      {
-        "id": "y:14",
-        "cells": [
-          [4, 0, 2],
-          [4, 1, 2],
-          [4, 2, 2],
-          [4, 3, 2],
-          [4, 4, 2]
-        ]
-      },
-      {
-        "id": "y:15",
-        "cells": [
-          [4, 0, 4],
-          [4, 1, 4],
-          [4, 2, 4],
-          [4, 3, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "z:16",
-        "cells": [
-          [0, 0, 0],
-          [0, 0, 1],
-          [0, 0, 2],
-          [0, 0, 3],
-          [0, 0, 4]
-        ]
-      },
-      {
-        "id": "z:17",
-        "cells": [
-          [0, 2, 0],
-          [0, 2, 1],
-          [0, 2, 2],
-          [0, 2, 3],
-          [0, 2, 4]
-        ]
-      },
-      {
-        "id": "z:18",
-        "cells": [
-          [0, 4, 0],
-          [0, 4, 1],
-          [0, 4, 2],
-          [0, 4, 3],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "z:19",
-        "cells": [
-          [2, 0, 0],
-          [2, 0, 1],
-          [2, 0, 2],
-          [2, 0, 3],
-          [2, 0, 4]
-        ]
-      },
-      {
-        "id": "z:20",
-        "cells": [
-          [2, 4, 0],
-          [2, 4, 1],
-          [2, 4, 2],
-          [2, 4, 3],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "z:21",
-        "cells": [
-          [4, 0, 0],
-          [4, 0, 1],
-          [4, 0, 2],
-          [4, 0, 3],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "z:22",
-        "cells": [
-          [4, 2, 0],
-          [4, 2, 1],
-          [4, 2, 2],
-          [4, 2, 3],
-          [4, 2, 4]
-        ]
-      },
-      {
-        "id": "z:23",
-        "cells": [
-          [4, 4, 0],
-          [4, 4, 1],
-          [4, 4, 2],
-          [4, 4, 3],
-          [4, 4, 4]
-        ]
-      }
-    ]
-  },
-  {
-    "id": "consistent-003",
-    "name": "Steady 3",
-    "category": "consistent",
-    "type": "hollow-punched",
-    "seed": 4,
-    "cells": [
-      {
-        "position": [0, 0, 0],
-        "letter": "R"
-      },
-      {
-        "position": [0, 0, 1],
-        "letter": "E"
-      },
-      {
-        "position": [0, 0, 2],
-        "letter": "H"
-      },
-      {
-        "position": [0, 0, 3],
-        "letter": "A"
-      },
-      {
-        "position": [0, 0, 4],
-        "letter": "B"
-      },
-      {
-        "position": [0, 1, 0],
-        "letter": "E"
-      },
-      {
-        "position": [0, 1, 2],
-        "letter": "A"
-      },
-      {
-        "position": [0, 1, 4],
-        "letter": "U"
-      },
-      {
-        "position": [0, 2, 0],
-        "letter": "C"
-      },
-      {
-        "position": [0, 2, 1],
-        "letter": "A"
-      },
-      {
-        "position": [0, 2, 2],
-        "letter": "R"
-      },
-      {
-        "position": [0, 2, 3],
-        "letter": "E"
-      },
-      {
-        "position": [0, 2, 4],
-        "letter": "R"
-      },
-      {
-        "position": [0, 3, 0],
-        "letter": "A"
-      },
-      {
-        "position": [0, 3, 2],
-        "letter": "E"
-      },
-      {
-        "position": [0, 3, 4],
-        "letter": "Q"
-      },
-      {
-        "position": [0, 4, 0],
-        "letter": "P"
-      },
-      {
-        "position": [0, 4, 1],
-        "letter": "A"
-      },
-      {
-        "position": [0, 4, 2],
-        "letter": "M"
-      },
-      {
-        "position": [0, 4, 3],
-        "letter": "P"
-      },
-      {
-        "position": [0, 4, 4],
-        "letter": "A"
-      },
-      {
-        "position": [1, 0, 0],
-        "letter": "E"
-      },
-      {
-        "position": [1, 0, 2],
-        "letter": "Y"
-      },
-      {
-        "position": [1, 0, 4],
-        "letter": "O"
-      },
-      {
-        "position": [1, 2, 0],
-        "letter": "L"
-      },
-      {
-        "position": [1, 2, 4],
-        "letter": "I"
-      },
-      {
-        "position": [1, 4, 0],
-        "letter": "L"
-      },
-      {
-        "position": [1, 4, 2],
-        "letter": "E"
-      },
-      {
-        "position": [1, 4, 4],
-        "letter": "R"
-      },
-      {
-        "position": [2, 0, 0],
-        "letter": "A"
-      },
-      {
-        "position": [2, 0, 1],
-        "letter": "E"
-      },
-      {
-        "position": [2, 0, 2],
-        "letter": "O"
-      },
-      {
-        "position": [2, 0, 3],
-        "letter": "N"
-      },
-      {
-        "position": [2, 0, 4],
-        "letter": "S"
-      },
-      {
-        "position": [2, 1, 0],
-        "letter": "M"
-      },
-      {
-        "position": [2, 1, 4],
-        "letter": "A"
-      },
-      {
-        "position": [2, 2, 0],
-        "letter": "I"
-      },
-      {
-        "position": [2, 2, 4],
-        "letter": "V"
-      },
-      {
-        "position": [2, 3, 0],
-        "letter": "G"
-      },
-      {
-        "position": [2, 3, 4],
-        "letter": "O"
-      },
-      {
-        "position": [2, 4, 0],
-        "letter": "O"
-      },
-      {
-        "position": [2, 4, 1],
-        "letter": "U"
-      },
-      {
-        "position": [2, 4, 2],
-        "letter": "T"
-      },
-      {
-        "position": [2, 4, 3],
-        "letter": "E"
-      },
-      {
-        "position": [2, 4, 4],
-        "letter": "R"
-      },
-      {
-        "position": [3, 0, 0],
-        "letter": "L"
-      },
-      {
-        "position": [3, 0, 2],
-        "letter": "I"
-      },
-      {
-        "position": [3, 0, 4],
-        "letter": "O"
-      },
-      {
-        "position": [3, 2, 0],
-        "letter": "F"
-      },
-      {
-        "position": [3, 2, 4],
-        "letter": "A"
-      },
-      {
-        "position": [3, 4, 0],
-        "letter": "W"
-      },
-      {
-        "position": [3, 4, 2],
-        "letter": "A"
-      },
-      {
-        "position": [3, 4, 4],
-        "letter": "A"
-      },
-      {
-        "position": [4, 0, 0],
-        "letter": "M"
-      },
-      {
-        "position": [4, 0, 1],
-        "letter": "O"
-      },
-      {
-        "position": [4, 0, 2],
-        "letter": "D"
-      },
-      {
-        "position": [4, 0, 3],
-        "letter": "E"
-      },
-      {
-        "position": [4, 0, 4],
-        "letter": "M"
-      },
-      {
-        "position": [4, 1, 0],
-        "letter": "U"
-      },
-      {
-        "position": [4, 1, 2],
-        "letter": "U"
-      },
-      {
-        "position": [4, 1, 4],
-        "letter": "O"
-      },
-      {
-        "position": [4, 2, 0],
-        "letter": "F"
-      },
-      {
-        "position": [4, 2, 1],
-        "letter": "O"
-      },
-      {
-        "position": [4, 2, 2],
-        "letter": "C"
-      },
-      {
-        "position": [4, 2, 3],
-        "letter": "A"
-      },
-      {
-        "position": [4, 2, 4],
-        "letter": "L"
-      },
-      {
-        "position": [4, 3, 0],
-        "letter": "F"
-      },
-      {
-        "position": [4, 3, 2],
-        "letter": "A"
-      },
-      {
-        "position": [4, 3, 4],
-        "letter": "E"
-      },
-      {
-        "position": [4, 4, 0],
-        "letter": "S"
-      },
-      {
-        "position": [4, 4, 1],
-        "letter": "A"
-      },
-      {
-        "position": [4, 4, 2],
-        "letter": "L"
-      },
-      {
-        "position": [4, 4, 3],
-        "letter": "E"
-      },
-      {
-        "position": [4, 4, 4],
-        "letter": "S"
-      }
-    ],
-    "slots": [
-      {
-        "id": "x:0",
-        "cells": [
-          [0, 0, 0],
-          [1, 0, 0],
-          [2, 0, 0],
-          [3, 0, 0],
-          [4, 0, 0]
-        ]
-      },
-      {
-        "id": "x:1",
-        "cells": [
-          [0, 0, 2],
-          [1, 0, 2],
-          [2, 0, 2],
-          [3, 0, 2],
-          [4, 0, 2]
-        ]
-      },
-      {
-        "id": "x:2",
-        "cells": [
-          [0, 0, 4],
-          [1, 0, 4],
-          [2, 0, 4],
-          [3, 0, 4],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "x:3",
-        "cells": [
-          [0, 2, 0],
-          [1, 2, 0],
-          [2, 2, 0],
-          [3, 2, 0],
-          [4, 2, 0]
-        ]
-      },
-      {
-        "id": "x:4",
-        "cells": [
-          [0, 2, 4],
-          [1, 2, 4],
-          [2, 2, 4],
-          [3, 2, 4],
-          [4, 2, 4]
-        ]
-      },
-      {
-        "id": "x:5",
-        "cells": [
-          [0, 4, 0],
-          [1, 4, 0],
-          [2, 4, 0],
-          [3, 4, 0],
-          [4, 4, 0]
-        ]
-      },
-      {
-        "id": "x:6",
-        "cells": [
-          [0, 4, 2],
-          [1, 4, 2],
-          [2, 4, 2],
-          [3, 4, 2],
-          [4, 4, 2]
-        ]
-      },
-      {
-        "id": "x:7",
-        "cells": [
-          [0, 4, 4],
-          [1, 4, 4],
-          [2, 4, 4],
-          [3, 4, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "y:8",
-        "cells": [
-          [0, 0, 0],
-          [0, 1, 0],
-          [0, 2, 0],
-          [0, 3, 0],
-          [0, 4, 0]
-        ]
-      },
-      {
-        "id": "y:9",
-        "cells": [
-          [0, 0, 2],
-          [0, 1, 2],
-          [0, 2, 2],
-          [0, 3, 2],
-          [0, 4, 2]
-        ]
-      },
-      {
-        "id": "y:10",
-        "cells": [
-          [0, 0, 4],
-          [0, 1, 4],
-          [0, 2, 4],
-          [0, 3, 4],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "y:11",
-        "cells": [
-          [2, 0, 0],
-          [2, 1, 0],
-          [2, 2, 0],
-          [2, 3, 0],
-          [2, 4, 0]
-        ]
-      },
-      {
-        "id": "y:12",
-        "cells": [
-          [2, 0, 4],
-          [2, 1, 4],
-          [2, 2, 4],
-          [2, 3, 4],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "y:13",
-        "cells": [
-          [4, 0, 0],
-          [4, 1, 0],
-          [4, 2, 0],
-          [4, 3, 0],
-          [4, 4, 0]
-        ]
-      },
-      {
-        "id": "y:14",
-        "cells": [
-          [4, 0, 2],
-          [4, 1, 2],
-          [4, 2, 2],
-          [4, 3, 2],
-          [4, 4, 2]
-        ]
-      },
-      {
-        "id": "y:15",
-        "cells": [
-          [4, 0, 4],
-          [4, 1, 4],
-          [4, 2, 4],
-          [4, 3, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "z:16",
-        "cells": [
-          [0, 0, 0],
-          [0, 0, 1],
-          [0, 0, 2],
-          [0, 0, 3],
-          [0, 0, 4]
-        ]
-      },
-      {
-        "id": "z:17",
-        "cells": [
-          [0, 2, 0],
-          [0, 2, 1],
-          [0, 2, 2],
-          [0, 2, 3],
-          [0, 2, 4]
-        ]
-      },
-      {
-        "id": "z:18",
-        "cells": [
-          [0, 4, 0],
-          [0, 4, 1],
-          [0, 4, 2],
-          [0, 4, 3],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "z:19",
-        "cells": [
-          [2, 0, 0],
-          [2, 0, 1],
-          [2, 0, 2],
-          [2, 0, 3],
-          [2, 0, 4]
-        ]
-      },
-      {
-        "id": "z:20",
-        "cells": [
-          [2, 4, 0],
-          [2, 4, 1],
-          [2, 4, 2],
-          [2, 4, 3],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "z:21",
-        "cells": [
-          [4, 0, 0],
-          [4, 0, 1],
-          [4, 0, 2],
-          [4, 0, 3],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "z:22",
-        "cells": [
-          [4, 2, 0],
-          [4, 2, 1],
-          [4, 2, 2],
-          [4, 2, 3],
-          [4, 2, 4]
-        ]
-      },
-      {
-        "id": "z:23",
-        "cells": [
-          [4, 4, 0],
-          [4, 4, 1],
-          [4, 4, 2],
-          [4, 4, 3],
-          [4, 4, 4]
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mixed-001",
-    "name": "Twists 1",
+    "id": "christmas-2026",
+    "releaseDate": "2026-12-25",
+    "collection": "regular",
     "category": "mixed",
     "type": "hollow-punched",
     "seed": 0,
+    "theme": {
+      "title": "Christmas",
+      "words": ["MERRY", "JOLLY", "SANTA", "GIFTS", "JESUS"],
+      "titleStyle": {
+        "pattern": "stripes",
+        "colors": ["#ff0000", "#008000"]
+      },
+      "celebrationShape": "star"
+    },
     "cells": [
       {
         "position": [0, 0, 0],
-        "letter": "Y"
+        "letter": "J"
       },
       {
         "position": [0, 0, 1],
-        "letter": "A"
+        "letter": "O"
       },
       {
         "position": [0, 0, 2],
-        "letter": "L"
+        "letter": "K"
       },
       {
         "position": [0, 0, 3],
@@ -1665,11 +34,11 @@
       },
       {
         "position": [0, 0, 4],
-        "letter": "B"
+        "letter": "R"
       },
       {
         "position": [0, 1, 0],
-        "letter": "L"
+        "letter": "E"
       },
       {
         "position": [0, 1, 2],
@@ -1677,87 +46,87 @@
       },
       {
         "position": [0, 1, 4],
-        "letter": "A"
+        "letter": "O"
       },
       {
         "position": [0, 2, 0],
-        "letter": "L"
+        "letter": "S"
       },
       {
         "position": [0, 2, 1],
-        "letter": "O"
+        "letter": "R"
       },
       {
         "position": [0, 2, 2],
-        "letter": "G"
+        "letter": "E"
       },
       {
         "position": [0, 2, 3],
-        "letter": "O"
+        "letter": "E"
       },
       {
         "position": [0, 2, 4],
-        "letter": "S"
+        "letter": "J"
       },
       {
         "position": [0, 3, 0],
-        "letter": "A"
-      },
-      {
-        "position": [0, 3, 2],
-        "letter": "A"
-      },
-      {
-        "position": [0, 3, 4],
-        "letter": "K"
-      },
-      {
-        "position": [0, 4, 0],
         "letter": "T"
       },
       {
-        "position": [0, 4, 1],
-        "letter": "O"
+        "position": [0, 3, 2],
+        "letter": "R"
       },
       {
-        "position": [0, 4, 2],
-        "letter": "L"
-      },
-      {
-        "position": [0, 4, 3],
-        "letter": "L"
-      },
-      {
-        "position": [0, 4, 4],
-        "letter": "S"
-      },
-      {
-        "position": [1, 0, 0],
-        "letter": "S"
-      },
-      {
-        "position": [1, 0, 2],
+        "position": [0, 3, 4],
         "letter": "A"
       },
       {
+        "position": [0, 4, 0],
+        "letter": "S"
+      },
+      {
+        "position": [0, 4, 1],
+        "letter": "U"
+      },
+      {
+        "position": [0, 4, 2],
+        "letter": "G"
+      },
+      {
+        "position": [0, 4, 3],
+        "letter": "A"
+      },
+      {
+        "position": [0, 4, 4],
+        "letter": "M"
+      },
+      {
+        "position": [1, 0, 0],
+        "letter": "E"
+      },
+      {
+        "position": [1, 0, 2],
+        "letter": "I"
+      },
+      {
         "position": [1, 0, 4],
-        "letter": "O"
+        "letter": "E"
       },
       {
         "position": [1, 2, 0],
-        "letter": "L"
+        "letter": "A"
       },
       {
         "position": [1, 2, 4],
-        "letter": "N"
-      },
-      {
-        "position": [1, 4, 0],
         "letter": "O"
       },
       {
+        "position": [1, 4, 0],
+        "letter": "P"
+      },
+      {
         "position": [1, 4, 2],
-        "letter": "Y"
+        "letter": "I"
       },
       {
         "position": [1, 4, 4],
@@ -1769,7 +138,7 @@
       },
       {
         "position": [2, 0, 1],
-        "letter": "L"
+        "letter": "K"
       },
       {
         "position": [2, 0, 2],
@@ -1777,47 +146,47 @@
       },
       {
         "position": [2, 0, 3],
-        "letter": "E"
+        "letter": "O"
       },
       {
         "position": [2, 0, 4],
-        "letter": "W"
+        "letter": "Y"
       },
       {
         "position": [2, 1, 0],
-        "letter": "C"
+        "letter": "I"
       },
       {
         "position": [2, 1, 4],
-        "letter": "R"
+        "letter": "L"
       },
       {
         "position": [2, 2, 0],
-        "letter": "O"
+        "letter": "N"
       },
       {
         "position": [2, 2, 4],
-        "letter": "O"
+        "letter": "L"
       },
       {
         "position": [2, 3, 0],
-        "letter": "L"
+        "letter": "C"
       },
       {
         "position": [2, 3, 4],
-        "letter": "T"
+        "letter": "A"
       },
       {
         "position": [2, 4, 0],
-        "letter": "B"
-      },
-      {
-        "position": [2, 4, 1],
         "letter": "E"
       },
       {
-        "position": [2, 4, 2],
+        "position": [2, 4, 1],
         "letter": "L"
+      },
+      {
+        "position": [2, 4, 2],
+        "letter": "F"
       },
       {
         "position": [2, 4, 3],
@@ -1825,11 +194,11 @@
       },
       {
         "position": [2, 4, 4],
-        "letter": "E"
+        "letter": "R"
       },
       {
         "position": [3, 0, 0],
-        "letter": "A"
+        "letter": "U"
       },
       {
         "position": [3, 0, 2],
@@ -1837,27 +206,27 @@
       },
       {
         "position": [3, 0, 4],
-        "letter": "I"
-      },
-      {
-        "position": [3, 2, 0],
         "letter": "R"
       },
       {
+        "position": [3, 2, 0],
+        "letter": "T"
+      },
+      {
         "position": [3, 2, 4],
-        "letter": "C"
-      },
-      {
-        "position": [3, 4, 0],
-        "letter": "A"
-      },
-      {
-        "position": [3, 4, 2],
         "letter": "L"
       },
       {
+        "position": [3, 4, 0],
+        "letter": "L"
+      },
+      {
+        "position": [3, 4, 2],
+        "letter": "T"
+      },
+      {
         "position": [3, 4, 4],
-        "letter": "M"
+        "letter": "R"
       },
       {
         "position": [4, 0, 0],
@@ -1865,94 +234,94 @@
       },
       {
         "position": [4, 0, 1],
-        "letter": "O"
+        "letter": "E"
       },
       {
         "position": [4, 0, 2],
-        "letter": "H"
+        "letter": "M"
       },
       {
         "position": [4, 0, 3],
-        "letter": "T"
-      },
-      {
-        "position": [4, 0, 4],
-        "letter": "E"
-      },
-      {
-        "position": [4, 1, 0],
-        "letter": "E"
-      },
-      {
-        "position": [4, 1, 2],
-        "letter": "P"
-      },
-      {
-        "position": [4, 1, 4],
-        "letter": "X"
-      },
-      {
-        "position": [4, 2, 0],
-        "letter": "T"
-      },
-      {
-        "position": [4, 2, 1],
-        "letter": "R"
-      },
-      {
-        "position": [4, 2, 2],
-        "letter": "E"
-      },
-      {
-        "position": [4, 2, 3],
-        "letter": "N"
-      },
-      {
-        "position": [4, 2, 4],
-        "letter": "I"
-      },
-      {
-        "position": [4, 3, 0],
-        "letter": "I"
-      },
-      {
-        "position": [4, 3, 2],
-        "letter": "L"
-      },
-      {
-        "position": [4, 3, 4],
-        "letter": "T"
-      },
-      {
-        "position": [4, 4, 0],
-        "letter": "S"
-      },
-      {
-        "position": [4, 4, 1],
         "letter": "O"
       },
       {
-        "position": [4, 4, 2],
+        "position": [4, 0, 4],
+        "letter": "D"
+      },
+      {
+        "position": [4, 1, 0],
+        "letter": "H"
+      },
+      {
+        "position": [4, 1, 2],
+        "letter": "I"
+      },
+      {
+        "position": [4, 1, 4],
+        "letter": "R"
+      },
+      {
+        "position": [4, 2, 0],
         "letter": "A"
       },
       {
+        "position": [4, 2, 1],
+        "letter": "N"
+      },
+      {
+        "position": [4, 2, 2],
+        "letter": "T"
+      },
+      {
+        "position": [4, 2, 3],
+        "letter": "S"
+      },
+      {
+        "position": [4, 2, 4],
+        "letter": "Y"
+      },
+      {
+        "position": [4, 3, 0],
+        "letter": "U"
+      },
+      {
+        "position": [4, 3, 2],
+        "letter": "E"
+      },
+      {
+        "position": [4, 3, 4],
+        "letter": "L"
+      },
+      {
+        "position": [4, 4, 0],
+        "letter": "L"
+      },
+      {
+        "position": [4, 4, 1],
+        "letter": "U"
+      },
+      {
+        "position": [4, 4, 2],
+        "letter": "S"
+      },
+      {
         "position": [4, 4, 3],
-        "letter": "K"
+        "letter": "T"
       },
       {
         "position": [4, 4, 4],
-        "letter": "S"
+        "letter": "Y"
       }
     ],
     "slots": [
       {
         "id": "x:0",
         "cells": [
-          [4, 0, 0],
-          [3, 0, 0],
-          [2, 0, 0],
+          [0, 0, 0],
           [1, 0, 0],
-          [0, 0, 0]
+          [2, 0, 0],
+          [3, 0, 0],
+          [4, 0, 0]
         ]
       },
       {
@@ -1968,558 +337,11 @@
       {
         "id": "x:2",
         "cells": [
-          [0, 0, 4],
-          [1, 0, 4],
-          [2, 0, 4],
-          [3, 0, 4],
-          [4, 0, 4]
-        ]
-      },
-      {
-        "id": "x:3",
-        "cells": [
-          [4, 2, 0],
-          [3, 2, 0],
-          [2, 2, 0],
-          [1, 2, 0],
-          [0, 2, 0]
-        ]
-      },
-      {
-        "id": "x:4",
-        "cells": [
-          [4, 2, 4],
-          [3, 2, 4],
-          [2, 2, 4],
-          [1, 2, 4],
-          [0, 2, 4]
-        ]
-      },
-      {
-        "id": "x:5",
-        "cells": [
-          [4, 4, 0],
-          [3, 4, 0],
-          [2, 4, 0],
-          [1, 4, 0],
-          [0, 4, 0]
-        ]
-      },
-      {
-        "id": "x:6",
-        "cells": [
-          [4, 4, 2],
-          [3, 4, 2],
-          [2, 4, 2],
-          [1, 4, 2],
-          [0, 4, 2]
-        ]
-      },
-      {
-        "id": "x:7",
-        "cells": [
-          [0, 4, 4],
-          [1, 4, 4],
-          [2, 4, 4],
-          [3, 4, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "y:8",
-        "cells": [
-          [0, 4, 0],
-          [0, 3, 0],
-          [0, 2, 0],
-          [0, 1, 0],
-          [0, 0, 0]
-        ]
-      },
-      {
-        "id": "y:9",
-        "cells": [
-          [0, 0, 2],
-          [0, 1, 2],
-          [0, 2, 2],
-          [0, 3, 2],
-          [0, 4, 2]
-        ]
-      },
-      {
-        "id": "y:10",
-        "cells": [
-          [0, 0, 4],
-          [0, 1, 4],
-          [0, 2, 4],
-          [0, 3, 4],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "y:11",
-        "cells": [
-          [2, 4, 0],
-          [2, 3, 0],
-          [2, 2, 0],
-          [2, 1, 0],
-          [2, 0, 0]
-        ]
-      },
-      {
-        "id": "y:12",
-        "cells": [
-          [2, 0, 4],
-          [2, 1, 4],
-          [2, 2, 4],
-          [2, 3, 4],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "y:13",
-        "cells": [
-          [4, 4, 0],
-          [4, 3, 0],
-          [4, 2, 0],
-          [4, 1, 0],
-          [4, 0, 0]
-        ]
-      },
-      {
-        "id": "y:14",
-        "cells": [
-          [4, 4, 2],
-          [4, 3, 2],
-          [4, 2, 2],
-          [4, 1, 2],
-          [4, 0, 2]
-        ]
-      },
-      {
-        "id": "y:15",
-        "cells": [
           [4, 0, 4],
-          [4, 1, 4],
-          [4, 2, 4],
-          [4, 3, 4],
-          [4, 4, 4]
-        ]
-      },
-      {
-        "id": "z:16",
-        "cells": [
-          [0, 0, 4],
-          [0, 0, 3],
-          [0, 0, 2],
-          [0, 0, 1],
-          [0, 0, 0]
-        ]
-      },
-      {
-        "id": "z:17",
-        "cells": [
-          [0, 2, 0],
-          [0, 2, 1],
-          [0, 2, 2],
-          [0, 2, 3],
-          [0, 2, 4]
-        ]
-      },
-      {
-        "id": "z:18",
-        "cells": [
-          [0, 4, 0],
-          [0, 4, 1],
-          [0, 4, 2],
-          [0, 4, 3],
-          [0, 4, 4]
-        ]
-      },
-      {
-        "id": "z:19",
-        "cells": [
-          [2, 0, 4],
-          [2, 0, 3],
-          [2, 0, 2],
-          [2, 0, 1],
-          [2, 0, 0]
-        ]
-      },
-      {
-        "id": "z:20",
-        "cells": [
-          [2, 4, 0],
-          [2, 4, 1],
-          [2, 4, 2],
-          [2, 4, 3],
-          [2, 4, 4]
-        ]
-      },
-      {
-        "id": "z:21",
-        "cells": [
-          [4, 0, 4],
-          [4, 0, 3],
-          [4, 0, 2],
-          [4, 0, 1],
-          [4, 0, 0]
-        ]
-      },
-      {
-        "id": "z:22",
-        "cells": [
-          [4, 2, 4],
-          [4, 2, 3],
-          [4, 2, 2],
-          [4, 2, 1],
-          [4, 2, 0]
-        ]
-      },
-      {
-        "id": "z:23",
-        "cells": [
-          [4, 4, 0],
-          [4, 4, 1],
-          [4, 4, 2],
-          [4, 4, 3],
-          [4, 4, 4]
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mixed-002",
-    "name": "Twists 2",
-    "category": "mixed",
-    "type": "hollow-punched",
-    "seed": 2,
-    "cells": [
-      {
-        "position": [0, 0, 0],
-        "letter": "Y"
-      },
-      {
-        "position": [0, 0, 1],
-        "letter": "M"
-      },
-      {
-        "position": [0, 0, 2],
-        "letter": "A"
-      },
-      {
-        "position": [0, 0, 3],
-        "letter": "O"
-      },
-      {
-        "position": [0, 0, 4],
-        "letter": "F"
-      },
-      {
-        "position": [0, 1, 0],
-        "letter": "N"
-      },
-      {
-        "position": [0, 1, 2],
-        "letter": "S"
-      },
-      {
-        "position": [0, 1, 4],
-        "letter": "A"
-      },
-      {
-        "position": [0, 2, 0],
-        "letter": "I"
-      },
-      {
-        "position": [0, 2, 1],
-        "letter": "S"
-      },
-      {
-        "position": [0, 2, 2],
-        "letter": "S"
-      },
-      {
-        "position": [0, 2, 3],
-        "letter": "A"
-      },
-      {
-        "position": [0, 2, 4],
-        "letter": "L"
-      },
-      {
-        "position": [0, 3, 0],
-        "letter": "P"
-      },
-      {
-        "position": [0, 3, 2],
-        "letter": "A"
-      },
-      {
-        "position": [0, 3, 4],
-        "letter": "S"
-      },
-      {
-        "position": [0, 4, 0],
-        "letter": "S"
-      },
-      {
-        "position": [0, 4, 1],
-        "letter": "T"
-      },
-      {
-        "position": [0, 4, 2],
-        "letter": "Y"
-      },
-      {
-        "position": [0, 4, 3],
-        "letter": "L"
-      },
-      {
-        "position": [0, 4, 4],
-        "letter": "E"
-      },
-      {
-        "position": [1, 0, 0],
-        "letter": "K"
-      },
-      {
-        "position": [1, 0, 2],
-        "letter": "F"
-      },
-      {
-        "position": [1, 0, 4],
-        "letter": "I"
-      },
-      {
-        "position": [1, 2, 0],
-        "letter": "M"
-      },
-      {
-        "position": [1, 2, 4],
-        "letter": "I"
-      },
-      {
-        "position": [1, 4, 0],
-        "letter": "P"
-      },
-      {
-        "position": [1, 4, 2],
-        "letter": "V"
-      },
-      {
-        "position": [1, 4, 4],
-        "letter": "C"
-      },
-      {
-        "position": [2, 0, 0],
-        "letter": "S"
-      },
-      {
-        "position": [2, 0, 1],
-        "letter": "W"
-      },
-      {
-        "position": [2, 0, 2],
-        "letter": "O"
-      },
-      {
-        "position": [2, 0, 3],
-        "letter": "N"
-      },
-      {
-        "position": [2, 0, 4],
-        "letter": "S"
-      },
-      {
-        "position": [2, 1, 0],
-        "letter": "T"
-      },
-      {
-        "position": [2, 1, 4],
-        "letter": "G"
-      },
-      {
-        "position": [2, 2, 0],
-        "letter": "A"
-      },
-      {
-        "position": [2, 2, 4],
-        "letter": "N"
-      },
-      {
-        "position": [2, 3, 0],
-        "letter": "W"
-      },
-      {
-        "position": [2, 3, 4],
-        "letter": "A"
-      },
-      {
-        "position": [2, 4, 0],
-        "letter": "S"
-      },
-      {
-        "position": [2, 4, 1],
-        "letter": "M"
-      },
-      {
-        "position": [2, 4, 2],
-        "letter": "R"
-      },
-      {
-        "position": [2, 4, 3],
-        "letter": "A"
-      },
-      {
-        "position": [2, 4, 4],
-        "letter": "H"
-      },
-      {
-        "position": [3, 0, 0],
-        "letter": "U"
-      },
-      {
-        "position": [3, 0, 2],
-        "letter": "U"
-      },
-      {
-        "position": [3, 0, 4],
-        "letter": "T"
-      },
-      {
-        "position": [3, 2, 0],
-        "letter": "G"
-      },
-      {
-        "position": [3, 2, 4],
-        "letter": "G"
-      },
-      {
-        "position": [3, 4, 0],
-        "letter": "U"
-      },
-      {
-        "position": [3, 4, 2],
-        "letter": "E"
-      },
-      {
-        "position": [3, 4, 4],
-        "letter": "O"
-      },
-      {
-        "position": [4, 0, 0],
-        "letter": "H"
-      },
-      {
-        "position": [4, 0, 1],
-        "letter": "I"
-      },
-      {
-        "position": [4, 0, 2],
-        "letter": "L"
-      },
-      {
-        "position": [4, 0, 3],
-        "letter": "L"
-      },
-      {
-        "position": [4, 0, 4],
-        "letter": "S"
-      },
-      {
-        "position": [4, 1, 0],
-        "letter": "T"
-      },
-      {
-        "position": [4, 1, 2],
-        "letter": "O"
-      },
-      {
-        "position": [4, 1, 4],
-        "letter": "R"
-      },
-      {
-        "position": [4, 2, 0],
-        "letter": "O"
-      },
-      {
-        "position": [4, 2, 1],
-        "letter": "R"
-      },
-      {
-        "position": [4, 2, 2],
-        "letter": "G"
-      },
-      {
-        "position": [4, 2, 3],
-        "letter": "G"
-      },
-      {
-        "position": [4, 2, 4],
-        "letter": "A"
-      },
-      {
-        "position": [4, 3, 0],
-        "letter": "L"
-      },
-      {
-        "position": [4, 3, 2],
-        "letter": "O"
-      },
-      {
-        "position": [4, 3, 4],
-        "letter": "E"
-      },
-      {
-        "position": [4, 4, 0],
-        "letter": "C"
-      },
-      {
-        "position": [4, 4, 1],
-        "letter": "O"
-      },
-      {
-        "position": [4, 4, 2],
-        "letter": "N"
-      },
-      {
-        "position": [4, 4, 3],
-        "letter": "E"
-      },
-      {
-        "position": [4, 4, 4],
-        "letter": "S"
-      }
-    ],
-    "slots": [
-      {
-        "id": "x:0",
-        "cells": [
-          [4, 0, 0],
-          [3, 0, 0],
-          [2, 0, 0],
-          [1, 0, 0],
-          [0, 0, 0]
-        ]
-      },
-      {
-        "id": "x:1",
-        "cells": [
-          [0, 0, 2],
-          [1, 0, 2],
-          [2, 0, 2],
-          [3, 0, 2],
-          [4, 0, 2]
-        ]
-      },
-      {
-        "id": "x:2",
-        "cells": [
-          [0, 0, 4],
-          [1, 0, 4],
-          [2, 0, 4],
           [3, 0, 4],
-          [4, 0, 4]
+          [2, 0, 4],
+          [1, 0, 4],
+          [0, 0, 4]
         ]
       },
       {
@@ -2545,11 +367,568 @@
       {
         "id": "x:5",
         "cells": [
-          [4, 4, 0],
-          [3, 4, 0],
-          [2, 4, 0],
+          [0, 4, 0],
           [1, 4, 0],
+          [2, 4, 0],
+          [3, 4, 0],
+          [4, 4, 0]
+        ]
+      },
+      {
+        "id": "x:6",
+        "cells": [
+          [0, 4, 2],
+          [1, 4, 2],
+          [2, 4, 2],
+          [3, 4, 2],
+          [4, 4, 2]
+        ]
+      },
+      {
+        "id": "x:7",
+        "cells": [
+          [0, 4, 4],
+          [1, 4, 4],
+          [2, 4, 4],
+          [3, 4, 4],
+          [4, 4, 4]
+        ]
+      },
+      {
+        "id": "y:8",
+        "cells": [
+          [0, 0, 0],
+          [0, 1, 0],
+          [0, 2, 0],
+          [0, 3, 0],
           [0, 4, 0]
+        ]
+      },
+      {
+        "id": "y:9",
+        "cells": [
+          [0, 4, 2],
+          [0, 3, 2],
+          [0, 2, 2],
+          [0, 1, 2],
+          [0, 0, 2]
+        ]
+      },
+      {
+        "id": "y:10",
+        "cells": [
+          [0, 4, 4],
+          [0, 3, 4],
+          [0, 2, 4],
+          [0, 1, 4],
+          [0, 0, 4]
+        ]
+      },
+      {
+        "id": "y:11",
+        "cells": [
+          [2, 0, 0],
+          [2, 1, 0],
+          [2, 2, 0],
+          [2, 3, 0],
+          [2, 4, 0]
+        ]
+      },
+      {
+        "id": "y:12",
+        "cells": [
+          [2, 4, 4],
+          [2, 3, 4],
+          [2, 2, 4],
+          [2, 1, 4],
+          [2, 0, 4]
+        ]
+      },
+      {
+        "id": "y:13",
+        "cells": [
+          [4, 0, 0],
+          [4, 1, 0],
+          [4, 2, 0],
+          [4, 3, 0],
+          [4, 4, 0]
+        ]
+      },
+      {
+        "id": "y:14",
+        "cells": [
+          [4, 0, 2],
+          [4, 1, 2],
+          [4, 2, 2],
+          [4, 3, 2],
+          [4, 4, 2]
+        ]
+      },
+      {
+        "id": "y:15",
+        "cells": [
+          [4, 0, 4],
+          [4, 1, 4],
+          [4, 2, 4],
+          [4, 3, 4],
+          [4, 4, 4]
+        ]
+      },
+      {
+        "id": "z:16",
+        "cells": [
+          [0, 0, 0],
+          [0, 0, 1],
+          [0, 0, 2],
+          [0, 0, 3],
+          [0, 0, 4]
+        ]
+      },
+      {
+        "id": "z:17",
+        "cells": [
+          [0, 2, 4],
+          [0, 2, 3],
+          [0, 2, 2],
+          [0, 2, 1],
+          [0, 2, 0]
+        ]
+      },
+      {
+        "id": "z:18",
+        "cells": [
+          [0, 4, 4],
+          [0, 4, 3],
+          [0, 4, 2],
+          [0, 4, 1],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "z:19",
+        "cells": [
+          [2, 0, 4],
+          [2, 0, 3],
+          [2, 0, 2],
+          [2, 0, 1],
+          [2, 0, 0]
+        ]
+      },
+      {
+        "id": "z:20",
+        "cells": [
+          [2, 4, 4],
+          [2, 4, 3],
+          [2, 4, 2],
+          [2, 4, 1],
+          [2, 4, 0]
+        ]
+      },
+      {
+        "id": "z:21",
+        "cells": [
+          [4, 0, 4],
+          [4, 0, 3],
+          [4, 0, 2],
+          [4, 0, 1],
+          [4, 0, 0]
+        ]
+      },
+      {
+        "id": "z:22",
+        "cells": [
+          [4, 2, 0],
+          [4, 2, 1],
+          [4, 2, 2],
+          [4, 2, 3],
+          [4, 2, 4]
+        ]
+      },
+      {
+        "id": "z:23",
+        "cells": [
+          [4, 4, 0],
+          [4, 4, 1],
+          [4, 4, 2],
+          [4, 4, 3],
+          [4, 4, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "halloween-2026",
+    "releaseDate": "2026-10-31",
+    "collection": "regular",
+    "category": "mixed",
+    "type": "hollow-punched",
+    "seed": 0,
+    "theme": {
+      "title": "Halloween",
+      "words": ["GHOST", "GHOUL", "TRICK", "TREAT"],
+      "titleStyle": {
+        "pattern": "solid",
+        "colors": ["#ff8000"]
+      },
+      "celebrationShape": "skull"
+    },
+    "cells": [
+      {
+        "position": [0, 0, 0],
+        "letter": "T"
+      },
+      {
+        "position": [0, 0, 1],
+        "letter": "I"
+      },
+      {
+        "position": [0, 0, 2],
+        "letter": "G"
+      },
+      {
+        "position": [0, 0, 3],
+        "letter": "E"
+      },
+      {
+        "position": [0, 0, 4],
+        "letter": "R"
+      },
+      {
+        "position": [0, 1, 0],
+        "letter": "O"
+      },
+      {
+        "position": [0, 1, 2],
+        "letter": "R"
+      },
+      {
+        "position": [0, 1, 4],
+        "letter": "O"
+      },
+      {
+        "position": [0, 2, 0],
+        "letter": "G"
+      },
+      {
+        "position": [0, 2, 1],
+        "letter": "N"
+      },
+      {
+        "position": [0, 2, 2],
+        "letter": "O"
+      },
+      {
+        "position": [0, 2, 3],
+        "letter": "H"
+      },
+      {
+        "position": [0, 2, 4],
+        "letter": "T"
+      },
+      {
+        "position": [0, 3, 0],
+        "letter": "N"
+      },
+      {
+        "position": [0, 3, 2],
+        "letter": "S"
+      },
+      {
+        "position": [0, 3, 4],
+        "letter": "U"
+      },
+      {
+        "position": [0, 4, 0],
+        "letter": "I"
+      },
+      {
+        "position": [0, 4, 1],
+        "letter": "N"
+      },
+      {
+        "position": [0, 4, 2],
+        "letter": "S"
+      },
+      {
+        "position": [0, 4, 3],
+        "letter": "E"
+      },
+      {
+        "position": [0, 4, 4],
+        "letter": "T"
+      },
+      {
+        "position": [1, 0, 0],
+        "letter": "R"
+      },
+      {
+        "position": [1, 0, 2],
+        "letter": "H"
+      },
+      {
+        "position": [1, 0, 4],
+        "letter": "E"
+      },
+      {
+        "position": [1, 2, 0],
+        "letter": "H"
+      },
+      {
+        "position": [1, 2, 4],
+        "letter": "R"
+      },
+      {
+        "position": [1, 4, 0],
+        "letter": "N"
+      },
+      {
+        "position": [1, 4, 2],
+        "letter": "E"
+      },
+      {
+        "position": [1, 4, 4],
+        "letter": "A"
+      },
+      {
+        "position": [2, 0, 0],
+        "letter": "E"
+      },
+      {
+        "position": [2, 0, 1],
+        "letter": "S"
+      },
+      {
+        "position": [2, 0, 2],
+        "letter": "O"
+      },
+      {
+        "position": [2, 0, 3],
+        "letter": "O"
+      },
+      {
+        "position": [2, 0, 4],
+        "letter": "L"
+      },
+      {
+        "position": [2, 1, 0],
+        "letter": "N"
+      },
+      {
+        "position": [2, 1, 4],
+        "letter": "L"
+      },
+      {
+        "position": [2, 2, 0],
+        "letter": "O"
+      },
+      {
+        "position": [2, 2, 4],
+        "letter": "I"
+      },
+      {
+        "position": [2, 3, 0],
+        "letter": "R"
+      },
+      {
+        "position": [2, 3, 4],
+        "letter": "P"
+      },
+      {
+        "position": [2, 4, 0],
+        "letter": "K"
+      },
+      {
+        "position": [2, 4, 1],
+        "letter": "E"
+      },
+      {
+        "position": [2, 4, 2],
+        "letter": "E"
+      },
+      {
+        "position": [2, 4, 3],
+        "letter": "P"
+      },
+      {
+        "position": [2, 4, 4],
+        "letter": "S"
+      },
+      {
+        "position": [3, 0, 0],
+        "letter": "A"
+      },
+      {
+        "position": [3, 0, 2],
+        "letter": "S"
+      },
+      {
+        "position": [3, 0, 4],
+        "letter": "A"
+      },
+      {
+        "position": [3, 2, 0],
+        "letter": "U"
+      },
+      {
+        "position": [3, 2, 4],
+        "letter": "C"
+      },
+      {
+        "position": [3, 4, 0],
+        "letter": "E"
+      },
+      {
+        "position": [3, 4, 2],
+        "letter": "L"
+      },
+      {
+        "position": [3, 4, 4],
+        "letter": "K"
+      },
+      {
+        "position": [4, 0, 0],
+        "letter": "T"
+      },
+      {
+        "position": [4, 0, 1],
+        "letter": "I"
+      },
+      {
+        "position": [4, 0, 2],
+        "letter": "T"
+      },
+      {
+        "position": [4, 0, 3],
+        "letter": "E"
+      },
+      {
+        "position": [4, 0, 4],
+        "letter": "P"
+      },
+      {
+        "position": [4, 1, 0],
+        "letter": "I"
+      },
+      {
+        "position": [4, 1, 2],
+        "letter": "N"
+      },
+      {
+        "position": [4, 1, 4],
+        "letter": "I"
+      },
+      {
+        "position": [4, 2, 0],
+        "letter": "L"
+      },
+      {
+        "position": [4, 2, 1],
+        "letter": "L"
+      },
+      {
+        "position": [4, 2, 2],
+        "letter": "I"
+      },
+      {
+        "position": [4, 2, 3],
+        "letter": "R"
+      },
+      {
+        "position": [4, 2, 4],
+        "letter": "K"
+      },
+      {
+        "position": [4, 3, 0],
+        "letter": "E"
+      },
+      {
+        "position": [4, 3, 2],
+        "letter": "A"
+      },
+      {
+        "position": [4, 3, 4],
+        "letter": "E"
+      },
+      {
+        "position": [4, 4, 0],
+        "letter": "R"
+      },
+      {
+        "position": [4, 4, 1],
+        "letter": "I"
+      },
+      {
+        "position": [4, 4, 2],
+        "letter": "F"
+      },
+      {
+        "position": [4, 4, 3],
+        "letter": "F"
+      },
+      {
+        "position": [4, 4, 4],
+        "letter": "S"
+      }
+    ],
+    "slots": [
+      {
+        "id": "x:0",
+        "cells": [
+          [0, 0, 0],
+          [1, 0, 0],
+          [2, 0, 0],
+          [3, 0, 0],
+          [4, 0, 0]
+        ]
+      },
+      {
+        "id": "x:1",
+        "cells": [
+          [0, 0, 2],
+          [1, 0, 2],
+          [2, 0, 2],
+          [3, 0, 2],
+          [4, 0, 2]
+        ]
+      },
+      {
+        "id": "x:2",
+        "cells": [
+          [4, 0, 4],
+          [3, 0, 4],
+          [2, 0, 4],
+          [1, 0, 4],
+          [0, 0, 4]
+        ]
+      },
+      {
+        "id": "x:3",
+        "cells": [
+          [0, 2, 0],
+          [1, 2, 0],
+          [2, 2, 0],
+          [3, 2, 0],
+          [4, 2, 0]
+        ]
+      },
+      {
+        "id": "x:4",
+        "cells": [
+          [0, 2, 4],
+          [1, 2, 4],
+          [2, 2, 4],
+          [3, 2, 4],
+          [4, 2, 4]
+        ]
+      },
+      {
+        "id": "x:5",
+        "cells": [
+          [0, 4, 0],
+          [1, 4, 0],
+          [2, 4, 0],
+          [3, 4, 0],
+          [4, 4, 0]
         ]
       },
       {
@@ -2595,11 +974,11 @@
       {
         "id": "y:10",
         "cells": [
-          [0, 0, 4],
-          [0, 1, 4],
-          [0, 2, 4],
+          [0, 4, 4],
           [0, 3, 4],
-          [0, 4, 4]
+          [0, 2, 4],
+          [0, 1, 4],
+          [0, 0, 4]
         ]
       },
       {
@@ -2625,41 +1004,41 @@
       {
         "id": "y:13",
         "cells": [
-          [4, 4, 0],
-          [4, 3, 0],
-          [4, 2, 0],
+          [4, 0, 0],
           [4, 1, 0],
-          [4, 0, 0]
+          [4, 2, 0],
+          [4, 3, 0],
+          [4, 4, 0]
         ]
       },
       {
         "id": "y:14",
         "cells": [
-          [4, 0, 2],
-          [4, 1, 2],
-          [4, 2, 2],
+          [4, 4, 2],
           [4, 3, 2],
-          [4, 4, 2]
+          [4, 2, 2],
+          [4, 1, 2],
+          [4, 0, 2]
         ]
       },
       {
         "id": "y:15",
         "cells": [
-          [4, 4, 4],
-          [4, 3, 4],
-          [4, 2, 4],
+          [4, 0, 4],
           [4, 1, 4],
-          [4, 0, 4]
+          [4, 2, 4],
+          [4, 3, 4],
+          [4, 4, 4]
         ]
       },
       {
         "id": "z:16",
         "cells": [
-          [0, 0, 4],
-          [0, 0, 3],
-          [0, 0, 2],
+          [0, 0, 0],
           [0, 0, 1],
-          [0, 0, 0]
+          [0, 0, 2],
+          [0, 0, 3],
+          [0, 0, 4]
         ]
       },
       {
@@ -2695,21 +1074,21 @@
       {
         "id": "z:20",
         "cells": [
-          [2, 4, 4],
-          [2, 4, 3],
-          [2, 4, 2],
+          [2, 4, 0],
           [2, 4, 1],
-          [2, 4, 0]
+          [2, 4, 2],
+          [2, 4, 3],
+          [2, 4, 4]
         ]
       },
       {
         "id": "z:21",
         "cells": [
-          [4, 0, 0],
-          [4, 0, 1],
-          [4, 0, 2],
+          [4, 0, 4],
           [4, 0, 3],
-          [4, 0, 4]
+          [4, 0, 2],
+          [4, 0, 1],
+          [4, 0, 0]
         ]
       },
       {
@@ -2735,67 +1114,77 @@
     ]
   },
   {
-    "id": "mixed-003",
-    "name": "Twists 3",
+    "id": "cats-2026",
+    "releaseDate": "2026-12-06",
+    "collection": "regular",
     "category": "mixed",
     "type": "hollow-punched",
-    "seed": 3,
+    "seed": 0,
+    "theme": {
+      "title": "Cats",
+      "words": ["MEOWS", "MIAOW", "CLAWS", "FLOOF"],
+      "titleStyle": {
+        "pattern": "solid",
+        "colors": ["#ff8000"]
+      },
+      "celebrationShape": "cat"
+    },
     "cells": [
       {
         "position": [0, 0, 0],
-        "letter": "D"
+        "letter": "M"
       },
       {
         "position": [0, 0, 1],
-        "letter": "R"
-      },
-      {
-        "position": [0, 0, 2],
         "letter": "A"
       },
       {
+        "position": [0, 0, 2],
+        "letter": "C"
+      },
+      {
         "position": [0, 0, 3],
-        "letter": "G"
+        "letter": "H"
       },
       {
         "position": [0, 0, 4],
-        "letter": "S"
+        "letter": "O"
       },
       {
         "position": [0, 1, 0],
-        "letter": "I"
-      },
-      {
-        "position": [0, 1, 2],
-        "letter": "R"
-      },
-      {
-        "position": [0, 1, 4],
-        "letter": "T"
-      },
-      {
-        "position": [0, 2, 0],
-        "letter": "L"
-      },
-      {
-        "position": [0, 2, 1],
         "letter": "U"
       },
       {
+        "position": [0, 1, 2],
+        "letter": "I"
+      },
+      {
+        "position": [0, 1, 4],
+        "letter": "B"
+      },
+      {
+        "position": [0, 2, 0],
+        "letter": "F"
+      },
+      {
+        "position": [0, 2, 1],
+        "letter": "I"
+      },
+      {
         "position": [0, 2, 2],
-        "letter": "R"
+        "letter": "T"
       },
       {
         "position": [0, 2, 3],
-        "letter": "K"
+        "letter": "O"
       },
       {
         "position": [0, 2, 4],
-        "letter": "S"
+        "letter": "M"
       },
       {
         "position": [0, 3, 0],
-        "letter": "O"
+        "letter": "F"
       },
       {
         "position": [0, 3, 2],
@@ -2803,7 +1192,7 @@
       },
       {
         "position": [0, 3, 4],
-        "letter": "A"
+        "letter": "I"
       },
       {
         "position": [0, 4, 0],
@@ -2815,79 +1204,79 @@
       },
       {
         "position": [0, 4, 2],
-        "letter": "T"
+        "letter": "D"
       },
       {
         "position": [0, 4, 3],
-        "letter": "A"
+        "letter": "O"
       },
       {
         "position": [0, 4, 4],
-        "letter": "E"
+        "letter": "B"
       },
       {
         "position": [1, 0, 0],
-        "letter": "E"
+        "letter": "I"
       },
       {
         "position": [1, 0, 2],
-        "letter": "T"
+        "letter": "L"
       },
       {
         "position": [1, 0, 4],
-        "letter": "Y"
+        "letter": "W"
       },
       {
         "position": [1, 2, 0],
-        "letter": "E"
+        "letter": "L"
       },
       {
         "position": [1, 2, 4],
-        "letter": "H"
+        "letter": "E"
       },
       {
         "position": [1, 4, 0],
-        "letter": "T"
+        "letter": "K"
       },
       {
         "position": [1, 4, 2],
-        "letter": "U"
+        "letter": "I"
       },
       {
         "position": [1, 4, 4],
-        "letter": "L"
+        "letter": "R"
       },
       {
         "position": [2, 0, 0],
-        "letter": "L"
+        "letter": "A"
       },
       {
         "position": [2, 0, 1],
-        "letter": "A"
+        "letter": "V"
       },
       {
         "position": [2, 0, 2],
-        "letter": "T"
+        "letter": "A"
       },
       {
         "position": [2, 0, 3],
-        "letter": "A"
+        "letter": "I"
       },
       {
         "position": [2, 0, 4],
-        "letter": "N"
-      },
-      {
-        "position": [2, 1, 0],
         "letter": "L"
       },
       {
+        "position": [2, 1, 0],
+        "letter": "D"
+      },
+      {
         "position": [2, 1, 4],
-        "letter": "A"
+        "letter": "O"
       },
       {
         "position": [2, 2, 0],
-        "letter": "E"
+        "letter": "O"
       },
       {
         "position": [2, 2, 4],
@@ -2895,51 +1284,51 @@
       },
       {
         "position": [2, 3, 0],
-        "letter": "H"
+        "letter": "R"
       },
       {
         "position": [2, 3, 4],
-        "letter": "R"
-      },
-      {
-        "position": [2, 4, 0],
         "letter": "S"
       },
       {
+        "position": [2, 4, 0],
+        "letter": "N"
+      },
+      {
         "position": [2, 4, 1],
-        "letter": "E"
+        "letter": "I"
       },
       {
         "position": [2, 4, 2],
-        "letter": "P"
-      },
-      {
-        "position": [2, 4, 3],
-        "letter": "A"
-      },
-      {
-        "position": [2, 4, 4],
-        "letter": "G"
-      },
-      {
-        "position": [3, 0, 0],
-        "letter": "G"
-      },
-      {
-        "position": [3, 0, 2],
-        "letter": "U"
-      },
-      {
-        "position": [3, 0, 4],
         "letter": "C"
       },
       {
+        "position": [2, 4, 3],
+        "letter": "H"
+      },
+      {
+        "position": [2, 4, 4],
+        "letter": "E"
+      },
+      {
+        "position": [3, 0, 0],
+        "letter": "O"
+      },
+      {
+        "position": [3, 0, 2],
+        "letter": "W"
+      },
+      {
+        "position": [3, 0, 4],
+        "letter": "E"
+      },
+      {
         "position": [3, 2, 0],
-        "letter": "K"
+        "letter": "O"
       },
       {
         "position": [3, 2, 4],
-        "letter": "R"
+        "letter": "W"
       },
       {
         "position": [3, 4, 0],
@@ -2947,19 +1336,19 @@
       },
       {
         "position": [3, 4, 2],
-        "letter": "N"
+        "letter": "T"
       },
       {
         "position": [3, 4, 4],
-        "letter": "O"
+        "letter": "A"
       },
       {
         "position": [4, 0, 0],
-        "letter": "O"
+        "letter": "W"
       },
       {
         "position": [4, 0, 1],
-        "letter": "A"
+        "letter": "I"
       },
       {
         "position": [4, 0, 2],
@@ -2967,19 +1356,19 @@
       },
       {
         "position": [4, 0, 3],
-        "letter": "I"
+        "letter": "E"
       },
       {
         "position": [4, 0, 4],
-        "letter": "S"
+        "letter": "R"
       },
       {
         "position": [4, 1, 0],
-        "letter": "T"
+        "letter": "A"
       },
       {
         "position": [4, 1, 2],
-        "letter": "L"
+        "letter": "M"
       },
       {
         "position": [4, 1, 4],
@@ -2987,15 +1376,15 @@
       },
       {
         "position": [4, 2, 0],
-        "letter": "S"
+        "letter": "F"
       },
       {
         "position": [4, 2, 1],
-        "letter": "W"
+        "letter": "O"
       },
       {
         "position": [4, 2, 2],
-        "letter": "O"
+        "letter": "U"
       },
       {
         "position": [4, 2, 3],
@@ -3003,60 +1392,617 @@
       },
       {
         "position": [4, 2, 4],
-        "letter": "N"
+        "letter": "S"
       },
       {
         "position": [4, 3, 0],
-        "letter": "U"
+        "letter": "T"
       },
       {
         "position": [4, 3, 2],
-        "letter": "D"
+        "letter": "L"
       },
       {
         "position": [4, 3, 4],
-        "letter": "O"
-      },
-      {
-        "position": [4, 4, 0],
-        "letter": "G"
-      },
-      {
-        "position": [4, 4, 1],
-        "letter": "N"
-      },
-      {
-        "position": [4, 4, 2],
         "letter": "I"
       },
       {
+        "position": [4, 4, 0],
+        "letter": "S"
+      },
+      {
+        "position": [4, 4, 1],
+        "letter": "T"
+      },
+      {
+        "position": [4, 4, 2],
+        "letter": "A"
+      },
+      {
         "position": [4, 4, 3],
-        "letter": "E"
+        "letter": "O"
       },
       {
         "position": [4, 4, 4],
-        "letter": "B"
+        "letter": "M"
       }
     ],
     "slots": [
       {
         "id": "x:0",
         "cells": [
-          [4, 0, 0],
-          [3, 0, 0],
-          [2, 0, 0],
+          [0, 0, 0],
           [1, 0, 0],
-          [0, 0, 0]
+          [2, 0, 0],
+          [3, 0, 0],
+          [4, 0, 0]
         ]
       },
       {
         "id": "x:1",
         "cells": [
-          [4, 0, 2],
-          [3, 0, 2],
-          [2, 0, 2],
+          [0, 0, 2],
           [1, 0, 2],
-          [0, 0, 2]
+          [2, 0, 2],
+          [3, 0, 2],
+          [4, 0, 2]
+        ]
+      },
+      {
+        "id": "x:2",
+        "cells": [
+          [0, 0, 4],
+          [1, 0, 4],
+          [2, 0, 4],
+          [3, 0, 4],
+          [4, 0, 4]
+        ]
+      },
+      {
+        "id": "x:3",
+        "cells": [
+          [0, 2, 0],
+          [1, 2, 0],
+          [2, 2, 0],
+          [3, 2, 0],
+          [4, 2, 0]
+        ]
+      },
+      {
+        "id": "x:4",
+        "cells": [
+          [0, 2, 4],
+          [1, 2, 4],
+          [2, 2, 4],
+          [3, 2, 4],
+          [4, 2, 4]
+        ]
+      },
+      {
+        "id": "x:5",
+        "cells": [
+          [4, 4, 0],
+          [3, 4, 0],
+          [2, 4, 0],
+          [1, 4, 0],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "x:6",
+        "cells": [
+          [0, 4, 2],
+          [1, 4, 2],
+          [2, 4, 2],
+          [3, 4, 2],
+          [4, 4, 2]
+        ]
+      },
+      {
+        "id": "x:7",
+        "cells": [
+          [0, 4, 4],
+          [1, 4, 4],
+          [2, 4, 4],
+          [3, 4, 4],
+          [4, 4, 4]
+        ]
+      },
+      {
+        "id": "y:8",
+        "cells": [
+          [0, 0, 0],
+          [0, 1, 0],
+          [0, 2, 0],
+          [0, 3, 0],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "y:9",
+        "cells": [
+          [0, 0, 2],
+          [0, 1, 2],
+          [0, 2, 2],
+          [0, 3, 2],
+          [0, 4, 2]
+        ]
+      },
+      {
+        "id": "y:10",
+        "cells": [
+          [0, 4, 4],
+          [0, 3, 4],
+          [0, 2, 4],
+          [0, 1, 4],
+          [0, 0, 4]
+        ]
+      },
+      {
+        "id": "y:11",
+        "cells": [
+          [2, 0, 0],
+          [2, 1, 0],
+          [2, 2, 0],
+          [2, 3, 0],
+          [2, 4, 0]
+        ]
+      },
+      {
+        "id": "y:12",
+        "cells": [
+          [2, 0, 4],
+          [2, 1, 4],
+          [2, 2, 4],
+          [2, 3, 4],
+          [2, 4, 4]
+        ]
+      },
+      {
+        "id": "y:13",
+        "cells": [
+          [4, 0, 0],
+          [4, 1, 0],
+          [4, 2, 0],
+          [4, 3, 0],
+          [4, 4, 0]
+        ]
+      },
+      {
+        "id": "y:14",
+        "cells": [
+          [4, 4, 2],
+          [4, 3, 2],
+          [4, 2, 2],
+          [4, 1, 2],
+          [4, 0, 2]
+        ]
+      },
+      {
+        "id": "y:15",
+        "cells": [
+          [4, 4, 4],
+          [4, 3, 4],
+          [4, 2, 4],
+          [4, 1, 4],
+          [4, 0, 4]
+        ]
+      },
+      {
+        "id": "z:16",
+        "cells": [
+          [0, 0, 0],
+          [0, 0, 1],
+          [0, 0, 2],
+          [0, 0, 3],
+          [0, 0, 4]
+        ]
+      },
+      {
+        "id": "z:17",
+        "cells": [
+          [0, 2, 4],
+          [0, 2, 3],
+          [0, 2, 2],
+          [0, 2, 1],
+          [0, 2, 0]
+        ]
+      },
+      {
+        "id": "z:18",
+        "cells": [
+          [0, 4, 4],
+          [0, 4, 3],
+          [0, 4, 2],
+          [0, 4, 1],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "z:19",
+        "cells": [
+          [2, 0, 0],
+          [2, 0, 1],
+          [2, 0, 2],
+          [2, 0, 3],
+          [2, 0, 4]
+        ]
+      },
+      {
+        "id": "z:20",
+        "cells": [
+          [2, 4, 0],
+          [2, 4, 1],
+          [2, 4, 2],
+          [2, 4, 3],
+          [2, 4, 4]
+        ]
+      },
+      {
+        "id": "z:21",
+        "cells": [
+          [4, 0, 0],
+          [4, 0, 1],
+          [4, 0, 2],
+          [4, 0, 3],
+          [4, 0, 4]
+        ]
+      },
+      {
+        "id": "z:22",
+        "cells": [
+          [4, 2, 0],
+          [4, 2, 1],
+          [4, 2, 2],
+          [4, 2, 3],
+          [4, 2, 4]
+        ]
+      },
+      {
+        "id": "z:23",
+        "cells": [
+          [4, 4, 4],
+          [4, 4, 3],
+          [4, 4, 2],
+          [4, 4, 1],
+          [4, 4, 0]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dogs-2026",
+    "releaseDate": "2026-12-06",
+    "collection": "regular",
+    "category": "mixed",
+    "type": "hollow-punched",
+    "seed": 0,
+    "theme": {
+      "title": "Dogs",
+      "words": ["WOOFS", "PUPPY", "BARKS", "BONES"],
+      "titleStyle": {
+        "pattern": "solid",
+        "colors": ["#c49a6c"]
+      },
+      "celebrationShape": "paw"
+    },
+    "cells": [
+      {
+        "position": [0, 0, 0],
+        "letter": "W"
+      },
+      {
+        "position": [0, 0, 1],
+        "letter": "E"
+      },
+      {
+        "position": [0, 0, 2],
+        "letter": "B"
+      },
+      {
+        "position": [0, 0, 3],
+        "letter": "E"
+      },
+      {
+        "position": [0, 0, 4],
+        "letter": "R"
+      },
+      {
+        "position": [0, 1, 0],
+        "letter": "O"
+      },
+      {
+        "position": [0, 1, 2],
+        "letter": "L"
+      },
+      {
+        "position": [0, 1, 4],
+        "letter": "E"
+      },
+      {
+        "position": [0, 2, 0],
+        "letter": "B"
+      },
+      {
+        "position": [0, 2, 1],
+        "letter": "M"
+      },
+      {
+        "position": [0, 2, 2],
+        "letter": "U"
+      },
+      {
+        "position": [0, 2, 3],
+        "letter": "L"
+      },
+      {
+        "position": [0, 2, 4],
+        "letter": "P"
+      },
+      {
+        "position": [0, 3, 0],
+        "letter": "L"
+      },
+      {
+        "position": [0, 3, 2],
+        "letter": "E"
+      },
+      {
+        "position": [0, 3, 4],
+        "letter": "I"
+      },
+      {
+        "position": [0, 4, 0],
+        "letter": "E"
+      },
+      {
+        "position": [0, 4, 1],
+        "letter": "R"
+      },
+      {
+        "position": [0, 4, 2],
+        "letter": "D"
+      },
+      {
+        "position": [0, 4, 3],
+        "letter": "A"
+      },
+      {
+        "position": [0, 4, 4],
+        "letter": "P"
+      },
+      {
+        "position": [1, 0, 0],
+        "letter": "O"
+      },
+      {
+        "position": [1, 0, 2],
+        "letter": "A"
+      },
+      {
+        "position": [1, 0, 4],
+        "letter": "A"
+      },
+      {
+        "position": [1, 2, 0],
+        "letter": "O"
+      },
+      {
+        "position": [1, 2, 4],
+        "letter": "U"
+      },
+      {
+        "position": [1, 4, 0],
+        "letter": "R"
+      },
+      {
+        "position": [1, 4, 2],
+        "letter": "N"
+      },
+      {
+        "position": [1, 4, 4],
+        "letter": "A"
+      },
+      {
+        "position": [2, 0, 0],
+        "letter": "O"
+      },
+      {
+        "position": [2, 0, 1],
+        "letter": "G"
+      },
+      {
+        "position": [2, 0, 2],
+        "letter": "R"
+      },
+      {
+        "position": [2, 0, 3],
+        "letter": "A"
+      },
+      {
+        "position": [2, 0, 4],
+        "letter": "C"
+      },
+      {
+        "position": [2, 1, 0],
+        "letter": "T"
+      },
+      {
+        "position": [2, 1, 4],
+        "letter": "A"
+      },
+      {
+        "position": [2, 2, 0],
+        "letter": "N"
+      },
+      {
+        "position": [2, 2, 4],
+        "letter": "P"
+      },
+      {
+        "position": [2, 3, 0],
+        "letter": "E"
+      },
+      {
+        "position": [2, 3, 4],
+        "letter": "E"
+      },
+      {
+        "position": [2, 4, 0],
+        "letter": "C"
+      },
+      {
+        "position": [2, 4, 1],
+        "letter": "L"
+      },
+      {
+        "position": [2, 4, 2],
+        "letter": "E"
+      },
+      {
+        "position": [2, 4, 3],
+        "letter": "A"
+      },
+      {
+        "position": [2, 4, 4],
+        "letter": "R"
+      },
+      {
+        "position": [3, 0, 0],
+        "letter": "F"
+      },
+      {
+        "position": [3, 0, 2],
+        "letter": "K"
+      },
+      {
+        "position": [3, 0, 4],
+        "letter": "E"
+      },
+      {
+        "position": [3, 2, 0],
+        "letter": "E"
+      },
+      {
+        "position": [3, 2, 4],
+        "letter": "P"
+      },
+      {
+        "position": [3, 4, 0],
+        "letter": "U"
+      },
+      {
+        "position": [3, 4, 2],
+        "letter": "P"
+      },
+      {
+        "position": [3, 4, 4],
+        "letter": "R"
+      },
+      {
+        "position": [4, 0, 0],
+        "letter": "S"
+      },
+      {
+        "position": [4, 0, 1],
+        "letter": "T"
+      },
+      {
+        "position": [4, 0, 2],
+        "letter": "S"
+      },
+      {
+        "position": [4, 0, 3],
+        "letter": "U"
+      },
+      {
+        "position": [4, 0, 4],
+        "letter": "D"
+      },
+      {
+        "position": [4, 1, 0],
+        "letter": "I"
+      },
+      {
+        "position": [4, 1, 2],
+        "letter": "R"
+      },
+      {
+        "position": [4, 1, 4],
+        "letter": "R"
+      },
+      {
+        "position": [4, 2, 0],
+        "letter": "S"
+      },
+      {
+        "position": [4, 2, 1],
+        "letter": "E"
+      },
+      {
+        "position": [4, 2, 2],
+        "letter": "E"
+      },
+      {
+        "position": [4, 2, 3],
+        "letter": "D"
+      },
+      {
+        "position": [4, 2, 4],
+        "letter": "Y"
+      },
+      {
+        "position": [4, 3, 0],
+        "letter": "Y"
+      },
+      {
+        "position": [4, 3, 2],
+        "letter": "S"
+      },
+      {
+        "position": [4, 3, 4],
+        "letter": "L"
+      },
+      {
+        "position": [4, 4, 0],
+        "letter": "L"
+      },
+      {
+        "position": [4, 4, 1],
+        "letter": "O"
+      },
+      {
+        "position": [4, 4, 2],
+        "letter": "U"
+      },
+      {
+        "position": [4, 4, 3],
+        "letter": "S"
+      },
+      {
+        "position": [4, 4, 4],
+        "letter": "Y"
+      }
+    ],
+    "slots": [
+      {
+        "id": "x:0",
+        "cells": [
+          [0, 0, 0],
+          [1, 0, 0],
+          [2, 0, 0],
+          [3, 0, 0],
+          [4, 0, 0]
+        ]
+      },
+      {
+        "id": "x:1",
+        "cells": [
+          [0, 0, 2],
+          [1, 0, 2],
+          [2, 0, 2],
+          [3, 0, 2],
+          [4, 0, 2]
         ]
       },
       {
@@ -3112,11 +2058,11 @@
       {
         "id": "x:7",
         "cells": [
-          [4, 4, 4],
-          [3, 4, 4],
-          [2, 4, 4],
+          [0, 4, 4],
           [1, 4, 4],
-          [0, 4, 4]
+          [2, 4, 4],
+          [3, 4, 4],
+          [4, 4, 4]
         ]
       },
       {
@@ -3132,11 +2078,11 @@
       {
         "id": "y:9",
         "cells": [
-          [0, 4, 2],
-          [0, 3, 2],
-          [0, 2, 2],
+          [0, 0, 2],
           [0, 1, 2],
-          [0, 0, 2]
+          [0, 2, 2],
+          [0, 3, 2],
+          [0, 4, 2]
         ]
       },
       {
@@ -3157,6 +2103,563 @@
           [2, 2, 0],
           [2, 1, 0],
           [2, 0, 0]
+        ]
+      },
+      {
+        "id": "y:12",
+        "cells": [
+          [2, 0, 4],
+          [2, 1, 4],
+          [2, 2, 4],
+          [2, 3, 4],
+          [2, 4, 4]
+        ]
+      },
+      {
+        "id": "y:13",
+        "cells": [
+          [4, 4, 0],
+          [4, 3, 0],
+          [4, 2, 0],
+          [4, 1, 0],
+          [4, 0, 0]
+        ]
+      },
+      {
+        "id": "y:14",
+        "cells": [
+          [4, 4, 2],
+          [4, 3, 2],
+          [4, 2, 2],
+          [4, 1, 2],
+          [4, 0, 2]
+        ]
+      },
+      {
+        "id": "y:15",
+        "cells": [
+          [4, 0, 4],
+          [4, 1, 4],
+          [4, 2, 4],
+          [4, 3, 4],
+          [4, 4, 4]
+        ]
+      },
+      {
+        "id": "z:16",
+        "cells": [
+          [0, 0, 0],
+          [0, 0, 1],
+          [0, 0, 2],
+          [0, 0, 3],
+          [0, 0, 4]
+        ]
+      },
+      {
+        "id": "z:17",
+        "cells": [
+          [0, 2, 4],
+          [0, 2, 3],
+          [0, 2, 2],
+          [0, 2, 1],
+          [0, 2, 0]
+        ]
+      },
+      {
+        "id": "z:18",
+        "cells": [
+          [0, 4, 4],
+          [0, 4, 3],
+          [0, 4, 2],
+          [0, 4, 1],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "z:19",
+        "cells": [
+          [2, 0, 4],
+          [2, 0, 3],
+          [2, 0, 2],
+          [2, 0, 1],
+          [2, 0, 0]
+        ]
+      },
+      {
+        "id": "z:20",
+        "cells": [
+          [2, 4, 0],
+          [2, 4, 1],
+          [2, 4, 2],
+          [2, 4, 3],
+          [2, 4, 4]
+        ]
+      },
+      {
+        "id": "z:21",
+        "cells": [
+          [4, 0, 4],
+          [4, 0, 3],
+          [4, 0, 2],
+          [4, 0, 1],
+          [4, 0, 0]
+        ]
+      },
+      {
+        "id": "z:22",
+        "cells": [
+          [4, 2, 0],
+          [4, 2, 1],
+          [4, 2, 2],
+          [4, 2, 3],
+          [4, 2, 4]
+        ]
+      },
+      {
+        "id": "z:23",
+        "cells": [
+          [4, 4, 0],
+          [4, 4, 1],
+          [4, 4, 2],
+          [4, 4, 3],
+          [4, 4, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "birds-2026",
+    "releaseDate": "2026-12-06",
+    "collection": "regular",
+    "category": "mixed",
+    "type": "hollow-punched",
+    "seed": 0,
+    "theme": {
+      "title": "Birds",
+      "words": ["WINGS", "FLIES", "CHIRP", "PECKS"],
+      "titleStyle": {
+        "pattern": "solid",
+        "colors": ["#008000"]
+      },
+      "celebrationShape": "star"
+    },
+    "cells": [
+      {
+        "position": [0, 0, 0],
+        "letter": "P"
+      },
+      {
+        "position": [0, 0, 1],
+        "letter": "A"
+      },
+      {
+        "position": [0, 0, 2],
+        "letter": "W"
+      },
+      {
+        "position": [0, 0, 3],
+        "letter": "E"
+      },
+      {
+        "position": [0, 0, 4],
+        "letter": "D"
+      },
+      {
+        "position": [0, 1, 0],
+        "letter": "U"
+      },
+      {
+        "position": [0, 1, 2],
+        "letter": "O"
+      },
+      {
+        "position": [0, 1, 4],
+        "letter": "O"
+      },
+      {
+        "position": [0, 2, 0],
+        "letter": "F"
+      },
+      {
+        "position": [0, 2, 1],
+        "letter": "O"
+      },
+      {
+        "position": [0, 2, 2],
+        "letter": "L"
+      },
+      {
+        "position": [0, 2, 3],
+        "letter": "I"
+      },
+      {
+        "position": [0, 2, 4],
+        "letter": "C"
+      },
+      {
+        "position": [0, 3, 0],
+        "letter": "F"
+      },
+      {
+        "position": [0, 3, 2],
+        "letter": "G"
+      },
+      {
+        "position": [0, 3, 4],
+        "letter": "K"
+      },
+      {
+        "position": [0, 4, 0],
+        "letter": "Y"
+      },
+      {
+        "position": [0, 4, 1],
+        "letter": "P"
+      },
+      {
+        "position": [0, 4, 2],
+        "letter": "A"
+      },
+      {
+        "position": [0, 4, 3],
+        "letter": "O"
+      },
+      {
+        "position": [0, 4, 4],
+        "letter": "S"
+      },
+      {
+        "position": [1, 0, 0],
+        "letter": "E"
+      },
+      {
+        "position": [1, 0, 2],
+        "letter": "I"
+      },
+      {
+        "position": [1, 0, 4],
+        "letter": "I"
+      },
+      {
+        "position": [1, 2, 0],
+        "letter": "L"
+      },
+      {
+        "position": [1, 2, 4],
+        "letter": "H"
+      },
+      {
+        "position": [1, 4, 0],
+        "letter": "D"
+      },
+      {
+        "position": [1, 4, 2],
+        "letter": "R"
+      },
+      {
+        "position": [1, 4, 4],
+        "letter": "L"
+      },
+      {
+        "position": [2, 0, 0],
+        "letter": "C"
+      },
+      {
+        "position": [2, 0, 1],
+        "letter": "I"
+      },
+      {
+        "position": [2, 0, 2],
+        "letter": "N"
+      },
+      {
+        "position": [2, 0, 3],
+        "letter": "A"
+      },
+      {
+        "position": [2, 0, 4],
+        "letter": "M"
+      },
+      {
+        "position": [2, 1, 0],
+        "letter": "H"
+      },
+      {
+        "position": [2, 1, 4],
+        "letter": "O"
+      },
+      {
+        "position": [2, 2, 0],
+        "letter": "I"
+      },
+      {
+        "position": [2, 2, 4],
+        "letter": "I"
+      },
+      {
+        "position": [2, 3, 0],
+        "letter": "D"
+      },
+      {
+        "position": [2, 3, 4],
+        "letter": "D"
+      },
+      {
+        "position": [2, 4, 0],
+        "letter": "E"
+      },
+      {
+        "position": [2, 4, 1],
+        "letter": "U"
+      },
+      {
+        "position": [2, 4, 2],
+        "letter": "B"
+      },
+      {
+        "position": [2, 4, 3],
+        "letter": "M"
+      },
+      {
+        "position": [2, 4, 4],
+        "letter": "I"
+      },
+      {
+        "position": [3, 0, 0],
+        "letter": "K"
+      },
+      {
+        "position": [3, 0, 2],
+        "letter": "G"
+      },
+      {
+        "position": [3, 0, 4],
+        "letter": "E"
+      },
+      {
+        "position": [3, 2, 0],
+        "letter": "E"
+      },
+      {
+        "position": [3, 2, 4],
+        "letter": "R"
+      },
+      {
+        "position": [3, 4, 0],
+        "letter": "E"
+      },
+      {
+        "position": [3, 4, 2],
+        "letter": "O"
+      },
+      {
+        "position": [3, 4, 4],
+        "letter": "A"
+      },
+      {
+        "position": [4, 0, 0],
+        "letter": "S"
+      },
+      {
+        "position": [4, 0, 1],
+        "letter": "E"
+      },
+      {
+        "position": [4, 0, 2],
+        "letter": "S"
+      },
+      {
+        "position": [4, 0, 3],
+        "letter": "I"
+      },
+      {
+        "position": [4, 0, 4],
+        "letter": "R"
+      },
+      {
+        "position": [4, 1, 0],
+        "letter": "T"
+      },
+      {
+        "position": [4, 1, 2],
+        "letter": "D"
+      },
+      {
+        "position": [4, 1, 4],
+        "letter": "E"
+      },
+      {
+        "position": [4, 2, 0],
+        "letter": "S"
+      },
+      {
+        "position": [4, 2, 1],
+        "letter": "K"
+      },
+      {
+        "position": [4, 2, 2],
+        "letter": "I"
+      },
+      {
+        "position": [4, 2, 3],
+        "letter": "M"
+      },
+      {
+        "position": [4, 2, 4],
+        "letter": "P"
+      },
+      {
+        "position": [4, 3, 0],
+        "letter": "U"
+      },
+      {
+        "position": [4, 3, 2],
+        "letter": "A"
+      },
+      {
+        "position": [4, 3, 4],
+        "letter": "I"
+      },
+      {
+        "position": [4, 4, 0],
+        "letter": "R"
+      },
+      {
+        "position": [4, 4, 1],
+        "letter": "E"
+      },
+      {
+        "position": [4, 4, 2],
+        "letter": "R"
+      },
+      {
+        "position": [4, 4, 3],
+        "letter": "U"
+      },
+      {
+        "position": [4, 4, 4],
+        "letter": "P"
+      }
+    ],
+    "slots": [
+      {
+        "id": "x:0",
+        "cells": [
+          [0, 0, 0],
+          [1, 0, 0],
+          [2, 0, 0],
+          [3, 0, 0],
+          [4, 0, 0]
+        ]
+      },
+      {
+        "id": "x:1",
+        "cells": [
+          [0, 0, 2],
+          [1, 0, 2],
+          [2, 0, 2],
+          [3, 0, 2],
+          [4, 0, 2]
+        ]
+      },
+      {
+        "id": "x:2",
+        "cells": [
+          [0, 0, 4],
+          [1, 0, 4],
+          [2, 0, 4],
+          [3, 0, 4],
+          [4, 0, 4]
+        ]
+      },
+      {
+        "id": "x:3",
+        "cells": [
+          [0, 2, 0],
+          [1, 2, 0],
+          [2, 2, 0],
+          [3, 2, 0],
+          [4, 2, 0]
+        ]
+      },
+      {
+        "id": "x:4",
+        "cells": [
+          [0, 2, 4],
+          [1, 2, 4],
+          [2, 2, 4],
+          [3, 2, 4],
+          [4, 2, 4]
+        ]
+      },
+      {
+        "id": "x:5",
+        "cells": [
+          [4, 4, 0],
+          [3, 4, 0],
+          [2, 4, 0],
+          [1, 4, 0],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "x:6",
+        "cells": [
+          [0, 4, 2],
+          [1, 4, 2],
+          [2, 4, 2],
+          [3, 4, 2],
+          [4, 4, 2]
+        ]
+      },
+      {
+        "id": "x:7",
+        "cells": [
+          [4, 4, 4],
+          [3, 4, 4],
+          [2, 4, 4],
+          [1, 4, 4],
+          [0, 4, 4]
+        ]
+      },
+      {
+        "id": "y:8",
+        "cells": [
+          [0, 0, 0],
+          [0, 1, 0],
+          [0, 2, 0],
+          [0, 3, 0],
+          [0, 4, 0]
+        ]
+      },
+      {
+        "id": "y:9",
+        "cells": [
+          [0, 4, 2],
+          [0, 3, 2],
+          [0, 2, 2],
+          [0, 1, 2],
+          [0, 0, 2]
+        ]
+      },
+      {
+        "id": "y:10",
+        "cells": [
+          [0, 0, 4],
+          [0, 1, 4],
+          [0, 2, 4],
+          [0, 3, 4],
+          [0, 4, 4]
+        ]
+      },
+      {
+        "id": "y:11",
+        "cells": [
+          [2, 0, 0],
+          [2, 1, 0],
+          [2, 2, 0],
+          [2, 3, 0],
+          [2, 4, 0]
         ]
       },
       {
@@ -3222,11 +2725,11 @@
       {
         "id": "z:18",
         "cells": [
-          [0, 4, 0],
-          [0, 4, 1],
-          [0, 4, 2],
+          [0, 4, 4],
           [0, 4, 3],
-          [0, 4, 4]
+          [0, 4, 2],
+          [0, 4, 1],
+          [0, 4, 0]
         ]
       },
       {
@@ -3252,11 +2755,11 @@
       {
         "id": "z:21",
         "cells": [
-          [4, 0, 0],
-          [4, 0, 1],
-          [4, 0, 2],
+          [4, 0, 4],
           [4, 0, 3],
-          [4, 0, 4]
+          [4, 0, 2],
+          [4, 0, 1],
+          [4, 0, 0]
         ]
       },
       {

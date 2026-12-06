@@ -1,7 +1,9 @@
+import { particleTexture, type ParticleShape } from "./word-particles";
 import { createPuzzleCelebration } from "./puzzle-celebration";
 import * as THREE from "three";
 import { cellKey, type Slot } from "../guesses";
 export function createAnimation(options: {
+  shapeForSlot?: (slot: Slot) => ParticleShape;
   cube: THREE.Group;
   camera: THREE.PerspectiveCamera;
   blockLines: Map<string, THREE.LineSegments>;
@@ -60,20 +62,26 @@ export function createAnimation(options: {
     }
     transitions.length = 0;
   }
+  const particleLifetime = (2.8 * 2) / 3;
+  const gravity = new THREE.Vector3();
+  const inverseCubeWorld = new THREE.Matrix4();
   const celebrations: {
     start: number;
     slot: Slot;
     particles: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
     velocities: THREE.Vector3[];
+    perCell: number;
   }[] = [];
   function celebrate(slots: Slot[]) {
     if (reduceMotion.matches) return;
     for (const slot of slots) {
+      const shape = options.shapeForSlot?.(slot) ?? "spark";
+      const perCell = shape === "spark" ? 16 : 5;
       const positions: number[] = [],
         colors: number[] = [],
         velocities: THREE.Vector3[] = [];
       for (const position of slot.cells)
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < perCell; i++) {
           const origin = blockLines.get(cellKey(position))!.position;
           positions.push(origin.x, origin.y, origin.z);
           colors.push(...(i % 2 ? [0.1, 0.65, 1] : [0.2, 1, 0.5]));
@@ -97,18 +105,25 @@ export function createAnimation(options: {
       const particles = new THREE.Points(
         geometry,
         new THREE.PointsMaterial({
-          size: 0.15,
+          size: shape === "spark" ? 0.48 : 1.1,
+          map: particleTexture(shape),
+          alphaTest: 0.01,
+          depthWrite: false,
           vertexColors: true,
           transparent: true,
           depthTest: false,
         }),
       );
+      // Positions expand every frame: the initial bounding sphere is invalid.
+      particles.frustumCulled = false;
+      particles.renderOrder = 100;
       cube.add(particles);
       celebrations.push({
         start: performance.now(),
         slot,
         particles,
         velocities,
+        perCell,
       });
     }
     schedule();
@@ -137,6 +152,15 @@ export function createAnimation(options: {
     for (const meshes of glyphs.values())
       for (const glyph of meshes)
         glyph.position.copy(glyph.userData.basePosition as THREE.Vector3);
+    // Particle positions belong to the cube; gravity follows the camera's down
+    // direction even while the cube or camera rotates.
+    options.camera.updateWorldMatrix(true, false);
+    cube.updateWorldMatrix(true, false);
+    inverseCubeWorld.copy(cube.matrixWorld).invert();
+    gravity
+      .set(0, -1, 0)
+      .transformDirection(options.camera.matrixWorld)
+      .transformDirection(inverseCubeWorld);
     for (const effect of [...celebrations]) {
       const age = (now - effect.start) / 1000;
       effect.slot.cells.forEach((position, i) => {
@@ -152,20 +176,26 @@ export function createAnimation(options: {
       const positions = effect.particles.geometry.getAttribute("position");
       effect.velocities.forEach((velocity, i) => {
         const origin = blockLines.get(
-          cellKey(effect.slot.cells[Math.floor(i / 16)]),
+          cellKey(effect.slot.cells[Math.floor(i / effect.perCell)]),
         )!.position;
         const particleAge = age;
-        if (particleAge < 0 || particleAge > 2.8) {
+        if (particleAge < 0 || particleAge > particleLifetime) {
           positions.setXYZ(i, 10000, 10000, 10000);
           return;
         }
         positions.setXYZ(
           i,
-          origin.x + velocity.x * particleAge,
-          origin.y + velocity.y * particleAge - particleAge * particleAge * 0.7,
-          origin.z + velocity.z * particleAge,
+          origin.x +
+            velocity.x * particleAge +
+            gravity.x * particleAge ** 2 * 0.7,
+          origin.y +
+            velocity.y * particleAge +
+            gravity.y * particleAge ** 2 * 0.7,
+          origin.z +
+            velocity.z * particleAge +
+            gravity.z * particleAge ** 2 * 0.7,
         );
-        const brightness = Math.max(0, 1 - particleAge / 2.8);
+        const brightness = Math.max(0, 1 - particleAge / particleLifetime);
         effect.particles.geometry
           .getAttribute("color")
           .setXYZ(
@@ -177,9 +207,10 @@ export function createAnimation(options: {
       });
       positions.needsUpdate = true;
       effect.particles.geometry.getAttribute("color").needsUpdate = true;
-      if (age >= 2.8 || reduceMotion.matches) {
+      if (age >= particleLifetime || reduceMotion.matches) {
         cube.remove(effect.particles);
         effect.particles.geometry.dispose();
+        effect.particles.material.map?.dispose();
         effect.particles.material.dispose();
         celebrations.splice(celebrations.indexOf(effect), 1);
       }
@@ -197,13 +228,22 @@ export function createAnimation(options: {
   function schedule() {
     if (!disposed && !frame) frame = requestAnimationFrame(tick);
   }
+  let hiddenAt: number | undefined;
   document.addEventListener(
     "visibilitychange",
     () => {
       if (document.hidden) {
+        hiddenAt = performance.now();
         cancelAnimationFrame(frame);
         frame = 0;
-      } else schedule();
+      } else {
+        if (hiddenAt !== undefined) {
+          const pause = performance.now() - hiddenAt;
+          for (const effect of celebrations) effect.start += pause;
+          hiddenAt = undefined;
+        }
+        schedule();
+      }
     },
     { signal: lifecycle.signal },
   );
@@ -216,6 +256,7 @@ export function createAnimation(options: {
     for (const effect of celebrations) {
       cube.remove(effect.particles);
       effect.particles.geometry.dispose();
+      effect.particles.material.map?.dispose();
       effect.particles.material.dispose();
     }
     celebrations.length = 0;

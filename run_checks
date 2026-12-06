@@ -7,6 +7,7 @@ if ! command -v cargo >/dev/null 2>&1 && [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
 uv sync --locked
+pnpm --dir frontend install --frozen-lockfile
 cargo fmt --manifest-path rust/Cargo.toml --check
 cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
 cargo test --locked --manifest-path rust/Cargo.toml
@@ -14,3 +15,4 @@ uv run --locked ruff format --check .
 uv run --locked ruff check .
 uv run --locked ty check
 uv run --locked pytest
+pnpm --dir frontend check

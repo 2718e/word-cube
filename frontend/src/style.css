@@ -41,6 +41,7 @@ button:disabled {
 }
 
 header {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 8px 12px;
@@ -49,6 +50,7 @@ header {
 }
 
 header button {
+  flex-shrink: 0;
   border: 0;
   background: transparent;
   min-height: 40px;
@@ -61,6 +63,8 @@ header button {
 }
 
 .brand {
+  flex: 1;
+  min-width: 0;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.7px;
@@ -77,7 +81,7 @@ header button {
 }
 
 #debug {
-  margin-left: auto;
+  margin-left: 0;
   color: #69caff;
   font-size: 13px;
 }
@@ -392,24 +396,32 @@ dialog .dialog-close {
 }
 
 #help {
-  margin-left: auto;
+  margin-left: 0;
+}
+
+.content-modal {
+  max-height: 88dvh;
+  padding: 0;
+  overflow: hidden;
 }
 
 #help-dialog {
   width: 620px;
   max-width: 94vw;
-  max-height: 88dvh;
   height: min(760px, 88dvh);
-  padding: 0;
-  overflow: hidden;
 }
 
-#help-dialog[open] {
+#settings {
+  width: 380px;
+}
+
+.content-modal[open] {
   display: flex;
   flex-direction: column;
 }
 
-.help-header {
+.modal-header {
+  position: relative;
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -418,19 +430,19 @@ dialog .dialog-close {
   border-bottom: 1px solid #444;
 }
 
-.help-header h1 {
+.modal-header h1 {
   margin: 0;
   padding: 0;
 }
 
-#help-dialog .dialog-close {
+.modal-header .dialog-close {
   position: static;
   flex: 0 0 40px;
   height: 40px;
   margin-left: auto;
 }
 
-.help-scroll {
+.modal-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -651,4 +663,58 @@ dialog .dialog-close {
 
 #debug-dialog button {
   margin: 5px;
+}
+
+.shields {
+  color: #60a5fa;
+}
+
+.shields svg {
+  vertical-align: middle;
+}
+
+.theme-progress {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.theme-progress > span {
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: middle;
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  color: white;
+}
+
+.theme-title-fill {
+  position: absolute;
+  inset: 0;
+  background-clip: text !important;
+  color: transparent;
+}
+
+.brand.theme-progress span {
+  font-weight: 700;
+}
+
+#puzzle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#puzzle-list button {
+  text-align: left;
+}
+
+#puzzle-list button[aria-pressed="true"] {
+  border-color: #69caff;
+  background: #142633;
+}
+
+.help-misses {
+  color: #bbb;
 }

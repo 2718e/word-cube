@@ -23,7 +23,6 @@ describe("build-time puzzle", () => {
 it("maps every catalog lane to its defined reading direction and accepts its answer", async () => {
   const { puzzles } = await import("./puzzle");
   const { createPuzzleEvaluator, cellKey } = await import("./guesses");
-  const { isValidWord } = await import("./words");
   for (const entry of puzzles) {
     const evaluator = createPuzzleEvaluator(entry);
     const letters = new Map(
@@ -45,7 +44,7 @@ it("maps every catalog lane to its defined reading direction and accepts its ans
           const answer = slot.cells
             .map((p) => letters.get(cellKey(p)))
             .join("");
-          expect(isValidWord(answer)).toBe(true);
+          expect(evaluator.isValidGuess(answer)).toBe(true);
           expect(evaluator.feedback(answer, slot)).toEqual(
             Array(5).fill("correct"),
           );

@@ -1,28 +1,80 @@
-"""Generate the six curated frontend puzzles using Crossword Composer."""
+"""Generate the themed frontend puzzles using Crossword Composer."""
 
+import argparse
 import json
+import time
 from pathlib import Path
 from typing import Any
 
 from src.generate import load_words
 from src.model import Cube
+from src.puzzle_metadata import validate_metadata
 from src.solvers import solve
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build_puzzles() -> list[dict[str, Any]]:
+HOLIDAYS = [
+    (
+        "christmas-2026",
+        "Christmas",
+        "2026-12-25",
+        ["MERRY", "JOLLY", "SANTA", "GIFTS", "JESUS"],
+        "stripes",
+        ["#ff0000", "#008000"],
+        "star",
+    ),
+    (
+        "halloween-2026",
+        "Halloween",
+        "2026-10-31",
+        ["GHOST", "GHOUL", "TRICK", "TREAT"],
+        "solid",
+        ["#ff8000"],
+        "skull",
+    ),
+]
+
+
+THEMES = HOLIDAYS + [
+    (
+        "cats-2026",
+        "Cats",
+        "2026-12-06",
+        ["MEOWS", "MIAOW", "CLAWS", "FLOOF"],
+        "solid",
+        ["#ff8000"],
+        "cat",
+    ),
+    (
+        "dogs-2026",
+        "Dogs",
+        "2026-12-06",
+        ["WOOFS", "PUPPY", "BARKS", "BONES"],
+        "solid",
+        ["#c49a6c"],
+        "paw",
+    ),
+    (
+        "birds-2026",
+        "Birds",
+        "2026-12-06",
+        ["WINGS", "FLIES", "CHIRP", "PECKS"],
+        "solid",
+        ["#008000"],
+        "star",
+    ),
+]
+
+
+def build_themed_puzzles(themes=THEMES) -> list[dict[str, Any]]:
     words = load_words(ROOT / "curated_wordlist.md")
-    vocabulary = set(words)
     cube = Cube.geometry("hollow-punched")
-    puzzles = []
-    for mode in ("consistent", "mixed"):
-        candidates = (
-            words
-            if mode == "consistent"
-            else sorted(vocabulary | {word[::-1] for word in words})
-        )
-        count = 0
+    result = []
+    for identity, title, date, required, pattern, colors, shape in themes:
+        started = time.monotonic()
+        vocabulary = set(words) | {word.lower() for word in required}
+        candidates = sorted(vocabulary | {word[::-1] for word in vocabulary})
         for seed in range(100):
             status, solution = solve(
                 cube,
@@ -30,61 +82,77 @@ def build_puzzles() -> list[dict[str, Any]]:
                 encoding="composer",
                 distinct=True,
                 seed=seed,
-                time_limit=20,
+                time_limit=300,
+                required_words=required,
             )
-            print(f"{mode} seed {seed}: {status}", flush=True)
+            print(
+                f"{identity} seed {seed}: {status} in {time.monotonic() - started:.3f}s",
+                flush=True,
+            )
             if solution is None:
                 continue
-            slots = []
+            slots: list[dict[str, Any]] = []
             answers = []
-            reversed_count = 0
-            for index, line in enumerate(cube.lines):
-                cells = line.cells
+            for i, line in enumerate(cube.lines):
                 answer = solution.word(line)
-                if answer not in vocabulary:
-                    cells = cells[::-1]
-                    answer = answer[::-1]
-                    reversed_count += 1
-                answers.append(answer)
-                slots.append({"id": f"{line.axis}:{index}", "cells": cells})
-            # Reversed candidates represent the same answer: reject duplicate
-            # answers after decoding rather than publishing a repeated word.
-            if len(set(answers)) != len(answers):
-                continue
-            if mode == "mixed" and not 0 < reversed_count < len(slots):
-                continue
-            signature = sorted(solution.letters.items())
-            if any(
-                p["cells"]
-                == [
-                    {"position": list(cell), "letter": letter.upper()}
-                    for cell, letter in signature
-                ]
-                for p in puzzles
+                reverse = answer not in vocabulary
+                answers.append(answer[::-1] if reverse else answer)
+                slots.append(
+                    {
+                        "id": f"{line.axis}:{i}",
+                        "cells": line.cells[::-1] if reverse else line.cells,
+                    }
+                )
+            if len(set(answers)) == len(answers) and any(
+                slot["cells"][0] > slot["cells"][-1] for slot in slots
             ):
-                continue
-            count += 1
-            puzzles.append(
-                {
-                    "id": f"{mode}-{count:03}",
-                    "name": f"{'Steady' if mode == 'consistent' else 'Twists'} {count}",
-                    "category": mode,
-                    "type": "hollow-punched",
-                    "seed": seed,
-                    "cells": [
-                        {"position": list(cell), "letter": letter.upper()}
-                        for cell, letter in signature
-                    ],
-                    "slots": slots,
-                }
-            )
-            if count == 3:
                 break
-        if count != 3:
-            raise RuntimeError(f"Could not generate three {mode} puzzles")
-    return puzzles
+        else:
+            raise RuntimeError(f"Could not generate {identity}: {status}")
+        assert solution is not None
+        puzzle = {
+            "id": identity,
+            "releaseDate": date,
+            "collection": "regular",
+            "category": "mixed",
+            "type": "hollow-punched",
+            "seed": seed,
+            "theme": {
+                "title": title,
+                "words": required,
+                "titleStyle": {"pattern": pattern, "colors": colors},
+                "celebrationShape": shape,
+            },
+            "cells": [
+                {"position": list(cell), "letter": letter.upper()}
+                for cell, letter in sorted(solution.letters.items())
+            ],
+            "slots": slots,
+        }
+        puzzle.update(validate_metadata(puzzle, {answer.upper() for answer in answers}))
+        result.append(puzzle)
+    return result
+
+
+def build_holidays() -> list[dict[str, Any]]:
+    return build_themed_puzzles(HOLIDAYS)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--holidays",
+        action="store_true",
+        help="Regenerate holidays while retaining other themed entries",
+    )
+    args = parser.parse_args()
     output = ROOT / "frontend/src/puzzles.json"
-    output.write_text(json.dumps(build_puzzles(), indent=2) + "\n")
+    if args.holidays:
+        existing = json.loads(output.read_text())
+        identities = {holiday[0] for holiday in HOLIDAYS}
+        puzzles = [
+            p for p in existing if "theme" in p and p["id"] not in identities
+        ] + build_holidays()
+    else:
+        puzzles = build_themed_puzzles()
+    output.write_text(json.dumps(puzzles, indent=2) + "\n")

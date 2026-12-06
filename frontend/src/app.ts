@@ -7,22 +7,26 @@ import {
   type Slot,
 } from "./guesses";
 import { createGuessStorage } from "./guess-storage";
-import { isValidWord } from "./words";
 import { createCube, type Cube } from "./cube/cube";
 import { mountLayout } from "./ui/layout";
 import { createKeyboard } from "./ui/keyboard";
 import { createDialogs } from "./ui/dialogs";
 import { showExpandedTile } from "./ui/expanded-tile";
+import { createThemeProgress } from "./ui/theme-progress";
+import type { Catalog } from "./catalog";
 export function startApp(
   root: HTMLElement,
   puzzle: Puzzle,
   onSelectPuzzle?: (id: string) => void,
+  catalog?: Catalog,
+  onCatalogChange?: () => void,
 ) {
   const evaluator = createPuzzleEvaluator(puzzle);
   const {
     completedSlots,
     excludedLetters,
-    missCount,
+    gameplayState,
+    isValidGuess,
     correctCells,
     yellowFaceCells,
     yellowAxes,
@@ -30,13 +34,17 @@ export function startApp(
   } = evaluator;
   const lifecycle = new AbortController();
   const host = mountLayout(root, puzzle);
+  const themeProgress = createThemeProgress(root, puzzle.theme);
   const storage = createGuessStorage(puzzle);
   let guesses: Guess[] = storage.load();
+  themeProgress.update(gameplayState(guesses).theme);
   let draft = "";
   let direction: Direction = "horizontal";
   let cube: Cube | undefined;
   let keyboardState = "";
   const dialogs = createDialogs(root, {
+    catalog,
+    onCatalogChange,
     signal: lifecycle.signal,
     onSelectPuzzle: (id) => onSelectPuzzle?.(id),
     onAnimationDuration: (seconds) => cube?.setAnimationDuration(seconds),
@@ -50,11 +58,12 @@ export function startApp(
       storage.clear();
       input("Escape");
       cube.setGuesses(guesses);
-      keyboard.setMisses(missCount(guesses));
+      updateGameplay();
     },
   });
   const keyboard = createKeyboard(root, {
     signal: lifecycle.signal,
+    isValidGuess,
     onInput: input,
     onDirection() {
       if (!cube) return;
@@ -64,9 +73,14 @@ export function startApp(
     },
     isDialogOpen: dialogs.isOpen,
   });
+  function updateGameplay() {
+    const state = gameplayState(guesses);
+    keyboard.setGameplay(state);
+    themeProgress.update(state.theme);
+  }
   function input(key: string) {
     if (key === "Enter") {
-      if (isValidWord(draft)) submitGuess();
+      if (isValidGuess(draft)) submitGuess();
       return;
     }
     const next = key === "Escape" ? "" : editGuess(draft, key);
@@ -77,7 +91,7 @@ export function startApp(
     cube?.setDraft(draft, direction, starting);
   }
   function submitGuess() {
-    if (!cube || !isValidWord(draft)) return;
+    if (!cube || !isValidGuess(draft)) return;
     const previous = [...guesses];
     const before = new Set(completedSlots(guesses).map(slotKey));
     guesses.push({ word: draft, slots: cube.selectedSlots() });
@@ -91,7 +105,7 @@ export function startApp(
       completedSlots(guesses).length === puzzle.slots.length &&
       before.size < puzzle.slots.length;
     if (complete) cube.celebratePuzzle();
-    keyboard.setMisses(missCount(guesses));
+    updateGameplay();
     input("Escape");
     keyboard.setStatus(
       saved
@@ -140,7 +154,7 @@ export function startApp(
       },
     });
     cube.setGuesses(guesses);
-    keyboard.setMisses(missCount(guesses));
+    updateGameplay();
   } catch {
     host.innerHTML =
       '<p class="fallback">3D rendering requires WebGL. Please try a compatible browser.</p>';

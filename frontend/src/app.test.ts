@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({
 }));
 vi.mock("./cube/cube", () => ({
   createCube: () => ({
+    reset: vi.fn(),
     setGuesses: vi.fn(),
     setDraft: vi.fn(),
     applyGuess: vi.fn(),
@@ -45,5 +46,56 @@ it("celebrates the transition to complete only, and does not replay on reload", 
   app.dispose();
   app = startApp(root, puzzle);
   expect(state.celebrate).toHaveBeenCalledOnce();
+  app.dispose();
+});
+
+it("submits out-of-dictionary themed answers and restores, resets and isolates shields", () => {
+  const custom = structuredClone(puzzle);
+  custom.id = "shield-test";
+  custom.cells.forEach((cell) => {
+    cell.letter = "Z";
+  });
+  custom.theme = {
+    title: "Z",
+    words: ["ZZZZZ"],
+    titleStyle: { pattern: "solid", colors: ["#123456"] },
+    celebrationShape: "star",
+  };
+  const root = document.createElement("div");
+  document.body.append(root);
+  state.selected = [custom.slots[0] as Slot];
+  let app = startApp(root, custom);
+  for (const key of "ZZZZZ")
+    window.dispatchEvent(new KeyboardEvent("keydown", { key }));
+  expect(root.querySelector<HTMLButtonElement>("#submit")!.disabled).toBe(
+    false,
+  );
+  root.querySelector<HTMLButtonElement>("#submit")!.click();
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("1");
+  expect(root.querySelector("#shield-count")!.textContent).toBe("1");
+  app.dispose();
+  app = startApp(root, custom);
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("1");
+  expect(root.querySelector("#shield-count")!.textContent).toBe("1");
+  root.querySelector<HTMLButtonElement>("#reset-puzzle")!.click();
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("0");
+  expect(root.querySelector("#shield-count")!.textContent).toBe("0");
+  app.dispose();
+  app = startApp(root, custom);
+  expect(
+    root.querySelector("header .theme-progress")!.getAttribute("aria-valuenow"),
+  ).toBe("0");
+  expect(root.querySelector("#shield-count")!.textContent).toBe("0");
+  app.dispose();
+  app = startApp(root, { ...puzzle, theme: undefined });
+  expect(root.querySelector(".theme-progress")).toBeNull();
+  expect(root.querySelector("#miss-count")!.textContent).toBe("0");
+  expect(root.querySelector("#shield-count")!.textContent).toBe("0");
   app.dispose();
 });
