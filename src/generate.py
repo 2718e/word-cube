@@ -34,6 +34,12 @@ def load_words(path: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--words", type=Path, default=DEFAULT_WORDS)
+    parser.add_argument(
+        "--required-word",
+        action="append",
+        default=[],
+        help="Required five-letter answer (repeatable; composer only)",
+    )
     parser.add_argument("--distinct", action="store_true")
     parser.add_argument("--time-limit", type=float, default=60)
     parser.add_argument("--seed", type=int, default=0)
@@ -58,6 +64,7 @@ def main() -> int:
             cube,
             words,
             distinct=args.distinct,
+            required_words=args.required_word,
             time_limit=args.time_limit,
             seed=args.seed,
             workers=args.workers,

@@ -1,6 +1,17 @@
-import puzzles from "./puzzles.json";
-export { puzzles };
-export type Puzzle = (typeof puzzles)[number];
+import rawPuzzles from "./puzzles.json";
+import { parsePuzzleMetadata, type PuzzleMetadata } from "./puzzle-metadata";
+export type Puzzle = Omit<(typeof rawPuzzles)[number], "name"> & PuzzleMetadata;
+export const puzzles: Puzzle[] = rawPuzzles.map((raw) => {
+  const letters = new Map(
+    raw.cells.map((cell) => [cell.position.join(","), cell.letter]),
+  );
+  const answers = new Set(
+    raw.slots.map((slot) =>
+      slot.cells.map((cell) => letters.get(cell.join(","))).join(""),
+    ),
+  );
+  return { ...raw, ...parsePuzzleMetadata(raw, answers) };
+});
 export const puzzle = puzzles[0];
 export const faces = [
   "Front",

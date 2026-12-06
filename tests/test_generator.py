@@ -153,3 +153,25 @@ def test_composer_seed_randomizes_candidate_order():
     assert first == repeat
     assert first[0] == other[0] == "FEASIBLE"
     assert first[1] != other[1]
+
+
+def test_required_words_outside_dictionary():
+    cube = Cube.from_cells((x, y, 0) for y in (0, 2) for x in range(5))
+    status, solution = solve(
+        cube, ["apple"], encoding="composer", required_words=["JOLLY", "SANTA", "jolly"]
+    )
+    assert status == "FEASIBLE"
+    assert solution is not None
+    assert {solution.word(line) for line in cube.lines} == {"jolly", "santa"}
+
+
+def test_required_words_are_not_best_effort():
+    cube = Cube.from_cells((x, 0, 0) for x in range(5))
+    assert solve(
+        cube, ["apple"], encoding="composer", required_words=["jolly", "santa"]
+    ) == ("INFEASIBLE", None)
+    for required in (["bad"], ["caféé"]):
+        with pytest.raises(ValueError):
+            solve(cube, ["apple"], encoding="composer", required_words=required)
+    with pytest.raises(ValueError, match="composer"):
+        solve(cube, ["apple"], required_words=["jolly"])
