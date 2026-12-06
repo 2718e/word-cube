@@ -119,7 +119,8 @@ Each turn earns one shield per newly completed theme word plus one per completed
 slot after the first. A turn completing no new slots spends a shield before
 adding a miss. `missCount` delegates to this state for compatibility.
 
-The returned theme progress is available for the subsequent theme header UI.
+`ui/theme-progress.ts` renders the optional theme heading and live count from this progress.
+`cube/word-particles.ts` owns ordered-answer shape selection and procedural sprite textures.
 The evaluator remains independent of DOM and storage. No counters are persisted:
 load, reset and puzzle selection derive all state from that puzzle's guesses.
 `isValidGuess(word)` accepts the standard vocabulary or explicit theme words;

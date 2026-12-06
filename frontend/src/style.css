@@ -660,3 +660,21 @@ dialog .dialog-close {
 .shields svg {
   vertical-align: middle;
 }
+
+.theme-progress {
+  text-align: center;
+}
+
+.theme-progress h1 {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  color: white;
+}
+
+.theme-title-fill {
+  position: absolute;
+  inset: 0;
+  background-clip: text !important;
+  color: transparent;
+}

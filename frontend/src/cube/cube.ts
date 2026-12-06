@@ -1,3 +1,4 @@
+import { completionShape } from "./word-particles";
 import * as THREE from "three";
 import type { Puzzle } from "../puzzle";
 import {
@@ -67,6 +68,7 @@ export function createCube(
   const currentFrame = () =>
     draft ? activeFrame : guessFrame(cube.quaternion);
   const animation = createAnimation({
+    shapeForSlot: (slot) => completionShape(puzzle, slot),
     cube,
     camera,
     blockLines,

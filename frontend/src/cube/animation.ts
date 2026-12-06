@@ -1,7 +1,9 @@
+import { particleTexture, type ParticleShape } from "./word-particles";
 import { createPuzzleCelebration } from "./puzzle-celebration";
 import * as THREE from "three";
 import { cellKey, type Slot } from "../guesses";
 export function createAnimation(options: {
+  shapeForSlot?: (slot: Slot) => ParticleShape;
   cube: THREE.Group;
   camera: THREE.PerspectiveCamera;
   blockLines: Map<string, THREE.LineSegments>;
@@ -65,15 +67,18 @@ export function createAnimation(options: {
     slot: Slot;
     particles: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
     velocities: THREE.Vector3[];
+    perCell: number;
   }[] = [];
   function celebrate(slots: Slot[]) {
     if (reduceMotion.matches) return;
     for (const slot of slots) {
+      const shape = options.shapeForSlot?.(slot) ?? "spark";
+      const perCell = shape === "spark" ? 16 : 5;
       const positions: number[] = [],
         colors: number[] = [],
         velocities: THREE.Vector3[] = [];
       for (const position of slot.cells)
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < perCell; i++) {
           const origin = blockLines.get(cellKey(position))!.position;
           positions.push(origin.x, origin.y, origin.z);
           colors.push(...(i % 2 ? [0.1, 0.65, 1] : [0.2, 1, 0.5]));
@@ -97,18 +102,25 @@ export function createAnimation(options: {
       const particles = new THREE.Points(
         geometry,
         new THREE.PointsMaterial({
-          size: 0.15,
+          size: shape === "spark" ? 0.24 : 0.55,
+          map: particleTexture(shape),
+          alphaTest: 0.01,
+          depthWrite: false,
           vertexColors: true,
           transparent: true,
           depthTest: false,
         }),
       );
+      // Positions expand every frame: the initial bounding sphere is invalid.
+      particles.frustumCulled = false;
+      particles.renderOrder = 100;
       cube.add(particles);
       celebrations.push({
         start: performance.now(),
         slot,
         particles,
         velocities,
+        perCell,
       });
     }
     schedule();
@@ -152,7 +164,7 @@ export function createAnimation(options: {
       const positions = effect.particles.geometry.getAttribute("position");
       effect.velocities.forEach((velocity, i) => {
         const origin = blockLines.get(
-          cellKey(effect.slot.cells[Math.floor(i / 16)]),
+          cellKey(effect.slot.cells[Math.floor(i / effect.perCell)]),
         )!.position;
         const particleAge = age;
         if (particleAge < 0 || particleAge > 2.8) {
@@ -180,6 +192,7 @@ export function createAnimation(options: {
       if (age >= 2.8 || reduceMotion.matches) {
         cube.remove(effect.particles);
         effect.particles.geometry.dispose();
+        effect.particles.material.map?.dispose();
         effect.particles.material.dispose();
         celebrations.splice(celebrations.indexOf(effect), 1);
       }
@@ -197,13 +210,22 @@ export function createAnimation(options: {
   function schedule() {
     if (!disposed && !frame) frame = requestAnimationFrame(tick);
   }
+  let hiddenAt: number | undefined;
   document.addEventListener(
     "visibilitychange",
     () => {
       if (document.hidden) {
+        hiddenAt = performance.now();
         cancelAnimationFrame(frame);
         frame = 0;
-      } else schedule();
+      } else {
+        if (hiddenAt !== undefined) {
+          const pause = performance.now() - hiddenAt;
+          for (const effect of celebrations) effect.start += pause;
+          hiddenAt = undefined;
+        }
+        schedule();
+      }
     },
     { signal: lifecycle.signal },
   );
@@ -216,6 +238,7 @@ export function createAnimation(options: {
     for (const effect of celebrations) {
       cube.remove(effect.particles);
       effect.particles.geometry.dispose();
+      effect.particles.material.map?.dispose();
       effect.particles.material.dispose();
     }
     celebrations.length = 0;
