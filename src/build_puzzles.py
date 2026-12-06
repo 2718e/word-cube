@@ -1,4 +1,4 @@
-"""Generate the six curated frontend puzzles using Crossword Composer."""
+"""Generate the regular and holiday frontend puzzles using Crossword Composer."""
 
 import argparse
 import json

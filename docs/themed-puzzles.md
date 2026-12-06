@@ -57,7 +57,7 @@ puzzles by descending date (stable source order for ties), seven per page, with
 Newer/Older controls and direction category alongside date and optional name or
 theme-title fallback. Release visibility uses the device's local calendar date.
 Debug's Show future puzzles is session-only, survives puzzle switches and clears
-when debug is disabled. Stage 5 still owns holiday puzzle generation.
+when debug is disabled. The holiday entries below exercise both release states.
 
 ## Published holidays (stage 5)
 

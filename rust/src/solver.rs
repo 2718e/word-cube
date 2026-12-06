@@ -296,6 +296,22 @@ mod tests {
     }
 
     #[test]
+    fn required_search_respects_crossings_distinctness_and_deadlines() {
+        let grid = Grid::new(vec![vec![0, 1, 2, 3, 4], vec![0, 5, 6, 7, 8]]);
+        let dict = Dictionary::from_vec(vec!["apple".into(), "berry".into()]);
+        let deadline = Instant::now() + Duration::from_secs(1);
+        // Repetition can satisfy both crossing slots, but cannot place both
+        // required words: their first letters conflict.
+        assert!(solve(&grid, &dict, false, deadline, &[0]).0.is_some());
+        assert_eq!(solve(&grid, &dict, false, deadline, &[0, 1]), (None, false));
+        assert_eq!(solve(&grid, &dict, true, deadline, &[0]), (None, false));
+        assert_eq!(
+            solve(&grid, &dict, false, Instant::now(), &[0]),
+            (None, true)
+        );
+    }
+
+    #[test]
     fn expired_deadline_is_not_infeasible() {
         let grid = Grid::new(vec![vec![0, 1, 2, 3, 4]]);
         let dict = Dictionary::from_vec(vec!["apple".into()]);
