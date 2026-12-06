@@ -108,3 +108,19 @@ Board clues describe letter membership; guess history retains duplicate-aware
 feedback for the submitted word. Existing saved guesses are re-evaluated with
 these rules when loaded. The CRANE/PLANT help example uses a shared small puzzle
 fixture and the gameplay evaluator for its TONAL/LANDS result grid and dots.
+
+## Shields and theme progress
+
+`PuzzleEvaluator.gameplayState(guesses)` replays chronological history and returns
+`{ misses, shields, theme: { completedWords, completed, total } }`. Theme words
+use explicit metadata membership and answers read in each puzzle slot's order.
+Completion through crossing letters counts; a theme word rewards only once.
+Each turn earns one shield per newly completed theme word plus one per completed
+slot after the first. A turn completing no new slots spends a shield before
+adding a miss. `missCount` delegates to this state for compatibility.
+
+The returned theme progress is available for the subsequent theme header UI.
+The evaluator remains independent of DOM and storage. No counters are persisted:
+load, reset and puzzle selection derive all state from that puzzle's guesses.
+`isValidGuess(word)` accepts the standard vocabulary or explicit theme words;
+the app passes it to the keyboard so button and physical-key submissions agree.

@@ -652,3 +652,11 @@ dialog .dialog-close {
 #debug-dialog button {
   margin: 5px;
 }
+
+.shields {
+  color: #60a5fa;
+}
+
+.shields svg {
+  vertical-align: middle;
+}

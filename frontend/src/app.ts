@@ -7,7 +7,6 @@ import {
   type Slot,
 } from "./guesses";
 import { createGuessStorage } from "./guess-storage";
-import { isValidWord } from "./words";
 import { createCube, type Cube } from "./cube/cube";
 import { mountLayout } from "./ui/layout";
 import { createKeyboard } from "./ui/keyboard";
@@ -22,7 +21,8 @@ export function startApp(
   const {
     completedSlots,
     excludedLetters,
-    missCount,
+    gameplayState,
+    isValidGuess,
     correctCells,
     yellowFaceCells,
     yellowAxes,
@@ -50,11 +50,12 @@ export function startApp(
       storage.clear();
       input("Escape");
       cube.setGuesses(guesses);
-      keyboard.setMisses(missCount(guesses));
+      keyboard.setGameplay(gameplayState(guesses));
     },
   });
   const keyboard = createKeyboard(root, {
     signal: lifecycle.signal,
+    isValidGuess,
     onInput: input,
     onDirection() {
       if (!cube) return;
@@ -66,7 +67,7 @@ export function startApp(
   });
   function input(key: string) {
     if (key === "Enter") {
-      if (isValidWord(draft)) submitGuess();
+      if (isValidGuess(draft)) submitGuess();
       return;
     }
     const next = key === "Escape" ? "" : editGuess(draft, key);
@@ -77,7 +78,7 @@ export function startApp(
     cube?.setDraft(draft, direction, starting);
   }
   function submitGuess() {
-    if (!cube || !isValidWord(draft)) return;
+    if (!cube || !isValidGuess(draft)) return;
     const previous = [...guesses];
     const before = new Set(completedSlots(guesses).map(slotKey));
     guesses.push({ word: draft, slots: cube.selectedSlots() });
@@ -91,7 +92,7 @@ export function startApp(
       completedSlots(guesses).length === puzzle.slots.length &&
       before.size < puzzle.slots.length;
     if (complete) cube.celebratePuzzle();
-    keyboard.setMisses(missCount(guesses));
+    keyboard.setGameplay(gameplayState(guesses));
     input("Escape");
     keyboard.setStatus(
       saved
@@ -140,7 +141,7 @@ export function startApp(
       },
     });
     cube.setGuesses(guesses);
-    keyboard.setMisses(missCount(guesses));
+    keyboard.setGameplay(gameplayState(guesses));
   } catch {
     host.innerHTML =
       '<p class="fallback">3D rendering requires WebGL. Please try a compatible browser.</p>';
