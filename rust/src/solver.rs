@@ -139,6 +139,119 @@ fn solve_step(
     }
 }
 
+// Required answers are global constraints: branch on their possible placements
+// as well as ordinary slot domains, propagating crossings after every choice.
+fn solve_required(
+    grid: &Grid,
+    dict: &Dictionary,
+    distinct: bool,
+    deadline: Instant,
+    required: &[usize],
+) -> (Option<Vec<char>>, bool) {
+    let words = &dict.words[&grid.words[0].len()];
+    let domains = vec![(0..words.len()).collect::<Vec<_>>(); grid.num_words()];
+    fn search(
+        grid: &Grid,
+        words: &[Vec<char>],
+        mut domains: Vec<Vec<usize>>,
+        distinct: bool,
+        deadline: Instant,
+        required: &[usize],
+    ) -> (Option<Vec<char>>, bool) {
+        if Instant::now() >= deadline {
+            return (None, true);
+        }
+        loop {
+            let mut changed = false;
+            for a in 0..domains.len() {
+                if domains[a].is_empty() {
+                    return (None, false);
+                }
+                for b in 0..domains.len() {
+                    if a == b {
+                        continue;
+                    }
+                    let crossings: Vec<_> = grid.words[a]
+                        .iter()
+                        .enumerate()
+                        .flat_map(|(i, c)| {
+                            grid.words[b]
+                                .iter()
+                                .enumerate()
+                                .filter_map(move |(j, d)| (c == d).then_some((i, j)))
+                        })
+                        .collect();
+                    if crossings.is_empty() && !(distinct && domains[b].len() == 1) {
+                        continue;
+                    }
+                    let allowed: Vec<_> = domains[a]
+                        .iter()
+                        .copied()
+                        .filter(|x| {
+                            domains[b].iter().any(|y| {
+                                (!distinct || x != y)
+                                    && crossings
+                                        .iter()
+                                        .all(|(i, j)| words[*x][*i] == words[*y][*j])
+                            })
+                        })
+                        .collect();
+                    changed |= allowed.len() != domains[a].len();
+                    domains[a] = allowed;
+                }
+            }
+            if !changed {
+                break;
+            }
+            if Instant::now() >= deadline {
+                return (None, true);
+            }
+        }
+        let mut choices = domains
+            .iter()
+            .enumerate()
+            .filter(|(_, d)| d.len() > 1)
+            .min_by_key(|(_, d)| d.len())
+            .map(|(s, d)| d.iter().map(|w| (s, *w)).collect::<Vec<_>>());
+        for word in required {
+            if domains.iter().any(|d| d.len() == 1 && d[0] == *word) {
+                continue;
+            }
+            let placements: Vec<_> = domains
+                .iter()
+                .enumerate()
+                .filter(|(_, d)| d.contains(word))
+                .map(|(s, _)| (s, *word))
+                .collect();
+            if placements.is_empty() {
+                return (None, false);
+            }
+            if choices.as_ref().is_none_or(|c| placements.len() < c.len()) {
+                choices = Some(placements);
+            }
+        }
+        let Some(choices) = choices else {
+            let mut letters = vec![' '; grid.slots];
+            for (s, d) in domains.iter().enumerate() {
+                for (c, l) in grid.words[s].iter().zip(&words[d[0]]) {
+                    letters[*c] = *l;
+                }
+            }
+            return (Some(letters), false);
+        };
+        for (slot, word) in choices {
+            let mut next = domains.clone();
+            next[slot] = vec![word];
+            let result = search(grid, words, next, distinct, deadline, required);
+            if result.0.is_some() || result.1 {
+                return result;
+            }
+        }
+        (None, false)
+    }
+    search(grid, words, domains, distinct, deadline, required)
+}
+
 pub fn solve(
     grid: &Grid,
     dict: &Dictionary,
@@ -146,6 +259,9 @@ pub fn solve(
     deadline: Instant,
     required: &[usize],
 ) -> (Option<Vec<char>>, bool) {
+    if !required.is_empty() && !grid.words.is_empty() {
+        return solve_required(grid, dict, distinct, deadline, required);
+    }
     let mut state: SolverState = SolverState::new(grid);
     let steps = generate_solver_steps(grid, dict);
 
@@ -177,6 +293,22 @@ mod tests {
         let deadline = Instant::now() + Duration::from_secs(1);
         assert!(solve(&grid, &dict, false, deadline, &[]).0.is_some());
         assert_eq!(solve(&grid, &dict, true, deadline, &[]), (None, false));
+    }
+
+    #[test]
+    fn required_search_respects_crossings_distinctness_and_deadlines() {
+        let grid = Grid::new(vec![vec![0, 1, 2, 3, 4], vec![0, 5, 6, 7, 8]]);
+        let dict = Dictionary::from_vec(vec!["apple".into(), "berry".into()]);
+        let deadline = Instant::now() + Duration::from_secs(1);
+        // Repetition can satisfy both crossing slots, but cannot place both
+        // required words: their first letters conflict.
+        assert!(solve(&grid, &dict, false, deadline, &[0]).0.is_some());
+        assert_eq!(solve(&grid, &dict, false, deadline, &[0, 1]), (None, false));
+        assert_eq!(solve(&grid, &dict, true, deadline, &[0]), (None, false));
+        assert_eq!(
+            solve(&grid, &dict, false, Instant::now(), &[0]),
+            (None, true)
+        );
     }
 
     #[test]
