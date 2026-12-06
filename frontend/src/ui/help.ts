@@ -45,7 +45,7 @@ const topics = [
   [
     "Misses and finishing",
     "",
-    "A submitted guess costs one miss unless it completes at least one new word. Challenge is to complete the puzzle with the fewest misses",
+    "A guess that completes no new words spends one shield, or adds one miss if you have no shields. Completing a themed word earns one shield. Completing multiple words in one guess earns one extra shield per word after the first, stacking with theme rewards. Crossing letters count too. Complete the puzzle with the fewest misses.",
   ],
   [
     "Choose a puzzle",

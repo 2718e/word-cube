@@ -1,4 +1,5 @@
 import { puzzle as defaultPuzzle, type Puzzle } from "./puzzle";
+import { isValidWord } from "./words";
 import { normals, type Face } from "./view";
 
 export type Position = [number, number, number];
@@ -178,15 +179,59 @@ export function createPuzzleEvaluator(puzzle: Puzzle) {
       slot.cells.every((position) => correct.has(cellKey(position))),
     );
   }
-  function missCount(guesses: Guess[]): number {
+  const themedWords = new Set(puzzle.theme?.words ?? []);
+  const answers = allSlots.map((slot) =>
+    slot.cells.map((position) => solution.get(cellKey(position))!).join(""),
+  );
+  function isValidGuess(word: string): boolean {
+    return isValidWord(word) || themedWords.has(word);
+  }
+  function gameplayState(guesses: Guess[]) {
     let misses = 0;
-    let completed = 0;
-    guesses.forEach((_, index) => {
-      const next = completedSlots(guesses.slice(0, index + 1)).length;
-      if (next === completed) misses++;
-      completed = next;
-    });
-    return misses;
+    let shields = 0;
+    const correct = new Set<string>();
+    const completed = new Set<number>();
+    const completedThemeWords = new Set<string>();
+    for (const guess of guesses) {
+      for (const slot of guess.slots)
+        slot.cells.forEach((position, index) => {
+          const key = cellKey(position);
+          if (solution.get(key) === guess.word[index]) correct.add(key);
+        });
+      let newlyCompleted = 0;
+      let themeBonus = 0;
+      allSlots.forEach((slot, index) => {
+        if (
+          completed.has(index) ||
+          !slot.cells.every((p) => correct.has(cellKey(p)))
+        )
+          return;
+        completed.add(index);
+        newlyCompleted++;
+        const answer = answers[index];
+        if (themedWords.has(answer) && !completedThemeWords.has(answer)) {
+          completedThemeWords.add(answer);
+          themeBonus++;
+        }
+      });
+      if (newlyCompleted) shields += themeBonus + newlyCompleted - 1;
+      else if (shields) shields--;
+      else misses++;
+    }
+    return {
+      misses,
+      shields,
+      theme: {
+        completedWords: [...themedWords].filter((word) =>
+          completedThemeWords.has(word),
+        ),
+        completed: completedThemeWords.size,
+        total: themedWords.size,
+      },
+    };
+  }
+  function missCount(guesses: Guess[]): number {
+    return gameplayState(guesses).misses;
   }
   function slotHistory(
     guesses: Guess[],
@@ -236,6 +281,8 @@ export function createPuzzleEvaluator(puzzle: Puzzle) {
     slotKey,
     completedSlots,
     missCount,
+    gameplayState,
+    isValidGuess,
     slotHistory,
     excludedLetters,
   };
